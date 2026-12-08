@@ -1,0 +1,25 @@
+/* Self-hosted, SIL Open Font Licence. Licence texts sit next to the files in /fonts. */
+
+@font-face {
+	font-family: 'Plus Jakarta Sans';
+	src: url('/fonts/PlusJakartaSans.ttf') format('truetype');
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	src: url('/fonts/DMSans.ttf') format('truetype');
+	font-weight: 100 1000;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('/fonts/JetBrainsMono.ttf') format('truetype');
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: swap;
+}
