@@ -1,0 +1,64 @@
+/*
+ * Design tokens. Every value comes from docs/style-direction.md, section 3 and 4.
+ * Light only: there is no dark mode on purpose.
+ */
+
+:root {
+	/* Palette (brand book v1.0) */
+	--color-cream: #f6f1e7; /* Warm Sanctuary Cream, page canvas */
+	--color-sand: #efe7d8; /* Soft Linen Sand, section bands and panels */
+	--color-alabaster: #faf7f2; /* Pure Alabaster, cards */
+	--color-divider: #ded4c2; /* Warm Sand Divider, 1px borders */
+	--color-teal: #235d63; /* Deep Sanctuary Teal, primary CTA and headings */
+	--color-sage: #4e8a88; /* Calm Sage Teal, non-text only */
+	--color-ochre: #d39b38; /* Warm Hearth Ochre, accents; never white text on it */
+	--color-charcoal: #1b2422; /* Deep Forest Charcoal, body ink */
+	--color-olive: #525e5b; /* Warm Slate Olive, subtitles and captions */
+	--color-moss: #2e6f5e; /* Moss Calm, success / all quiet */
+	--color-terracotta: #b84a39; /* offline / action needed */
+
+	/* Type */
+	--font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+	--font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+	--text-body: 1.125rem; /* 18px */
+	--leading-body: 1.6;
+	--text-caption: 1rem; /* 16px minimum */
+	--text-mono: 0.875rem; /* 14px minimum for JetBrains Mono */
+	--text-h1: clamp(2.25rem, 1.2rem + 4.5vw, 3.25rem); /* 36px to 52px */
+	--leading-h1: 1.12;
+	--text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); /* 28px to 36px */
+	--leading-h2: 1.2;
+	--text-h3: 1.5rem;
+	--leading-h3: 1.3;
+
+	/* Shape and space */
+	--radius-card: 20px;
+	--radius-control: 12px;
+	--radius-pill: 999px;
+	--border: 1px solid var(--color-divider);
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+	--space-9: 96px;
+	--space-10: 128px;
+	--container: 1200px;
+	--gutter: 20px;
+	--header-height: 64px;
+	--header-height-desktop: 72px;
+
+	/* Motion: hover lift on cards only */
+	--lift: translateY(-3px);
+	--lift-shadow: 0 10px 24px rgba(27, 36, 34, 0.08);
+	--lift-duration: 160ms;
+
+	/* Accessibility */
+	--focus-ring: 2px solid var(--color-teal);
+	--touch-target: 48px;
+}

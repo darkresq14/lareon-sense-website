@@ -1,0 +1,143 @@
+<script lang="ts">
+	import type { Dictionary, Language } from '#lib/i18n';
+	import LanguageSwitch from './LanguageSwitch.svelte';
+	import { sectionIds } from '#lib/i18n';
+
+	let { lang, t }: { lang: Language; t: Dictionary } = $props();
+</script>
+
+<footer class="footer">
+	<div class="container">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<a class="footer__wordmark" href="/{lang}/">
+					<img src="/brand/lareon-sense-logo.svg" width="36" height="36" alt="" />
+					<span>Lareon Sense</span>
+				</a>
+				<p>{t.footer.companyLine}</p>
+				<p class="footer__status">{t.footer.statusLine}</p>
+			</div>
+
+			<nav class="footer__col" aria-label={t.footer.contactTitle}>
+				<h2 class="mono footer__title">{t.footer.contactTitle}</h2>
+				<ul>
+					<li><a href="/{lang}/#{sectionIds.contact}">{t.who.contactTitle}</a></li>
+				</ul>
+			</nav>
+
+			<div class="footer__col">
+				<h2 class="mono footer__title">{t.footer.legalTitle}</h2>
+				<ul>
+					{#each t.footer.legalItems as item (item.label)}
+						<li class="footer__legal">
+							<span>{item.label}</span>
+							<span class="mono footer__planned">{item.planned}</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+
+			<div class="footer__col">
+				<h2 class="mono footer__title">{t.footer.langTitle}</h2>
+				<LanguageSwitch {lang} label={t.footer.langTitle} variant="footer" />
+			</div>
+		</div>
+
+		<p class="footer__disclaimer">{t.footer.disclaimer}</p>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		background: var(--color-sand);
+		border-top: var(--border);
+		padding-block: var(--space-8) var(--space-6);
+	}
+
+	.footer__grid {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.footer__brand {
+		display: grid;
+		gap: var(--space-2);
+		align-content: start;
+	}
+
+	.footer__wordmark {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-3);
+		font-family: var(--font-display);
+		font-weight: 700;
+		color: var(--color-teal);
+		text-decoration: none;
+		min-height: var(--touch-target);
+	}
+
+	.footer__brand p {
+		font-size: var(--text-caption);
+		color: var(--color-charcoal);
+	}
+
+	.footer__status {
+		color: var(--color-olive);
+	}
+
+	.footer__col {
+		display: grid;
+		gap: var(--space-2);
+		align-content: start;
+	}
+
+	.footer__title {
+		margin-bottom: var(--space-1);
+	}
+
+	.footer__col ul {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.footer__col a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--touch-target);
+		font-size: var(--text-caption);
+	}
+
+	.footer__legal {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--touch-target);
+		font-size: var(--text-caption);
+		color: var(--color-olive);
+	}
+
+	.footer__planned {
+		font-size: 0.75rem;
+		padding: 2px 8px;
+		border: var(--border);
+		border-radius: var(--radius-pill);
+		background: var(--color-alabaster);
+	}
+
+	.footer__disclaimer {
+		margin-top: var(--space-8);
+		padding-top: var(--space-5);
+		border-top: var(--border);
+		max-width: 72ch;
+		font-size: var(--text-caption);
+		color: var(--color-olive);
+	}
+
+	@media (min-width: 900px) {
+		.footer__grid {
+			grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+			gap: var(--space-7);
+		}
+	}
+</style>

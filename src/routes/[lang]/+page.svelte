@@ -1,0 +1,43 @@
+<script lang="ts">
+	import Header from '#lib/components/Header.svelte';
+	import Hero from '#lib/components/Hero.svelte';
+	import AudienceTiles from '#lib/components/AudienceTiles.svelte';
+	import FallSteps from '#lib/components/FallSteps.svelte';
+	import WhyCards from '#lib/components/WhyCards.svelte';
+	import Abroad from '#lib/components/Abroad.svelte';
+	import Routes from '#lib/components/Routes.svelte';
+	import WhoWeAre from '#lib/components/WhoWeAre.svelte';
+	import Faq from '#lib/components/Faq.svelte';
+	import Footer from '#lib/components/Footer.svelte';
+	import { sectionIds } from '#lib/i18n';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	const { lang, t } = data;
+	const other: 'ro' | 'en' = lang === 'ro' ? 'en' : 'ro';
+</script>
+
+<svelte:head>
+	<html lang={lang}></html>
+	<title>{t.meta.title}</title>
+	<meta name="description" content={t.meta.description} />
+	<link rel="canonical" href="/{lang}/" />
+	<link rel="alternate" hreflang={lang} href="/{lang}/" />
+	<link rel="alternate" hreflang={other} href="/{other}/" />
+	<link rel="alternate" hreflang="x-default" href="/" />
+</svelte:head>
+
+<Header {lang} {t}>
+	<main id="main">
+		<Hero {lang} {t} />
+		<AudienceTiles {lang} {t} />
+		<FallSteps {t} />
+		<WhyCards {t} />
+		<Abroad {t} />
+		<Routes {lang} {t} />
+		<WhoWeAre {lang} {t} />
+		<Faq {t} />
+	</main>
+</Header>
+
+<Footer {lang} {t} />
