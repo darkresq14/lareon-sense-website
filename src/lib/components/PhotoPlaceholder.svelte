@@ -49,6 +49,6 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--color-olive);
-		max-width: 28ch;
+		max-width: 44ch;
 	}
 </style>

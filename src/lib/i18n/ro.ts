@@ -148,6 +148,7 @@ export const ro: Dictionary = {
 				text: 'La cerere.'
 			}
 		],
+		carePhoto: 'ECRAN · DASHBOARD, TOATE CAMERELE',
 		cta: 'Vorbiți cu noi'
 	},
 	who: {

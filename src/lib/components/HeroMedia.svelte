@@ -84,7 +84,7 @@
 
 	.hero-toggle {
 		position: absolute;
-		right: var(--space-4);
+		left: var(--space-4);
 		bottom: var(--space-4);
 		min-height: 40px;
 		padding: 0 var(--space-4);

@@ -25,6 +25,9 @@
 						<PhotoPlaceholder {label} ratio="4 / 3" compact />
 					{/each}
 				</div>
+				<div class="route__photos">
+					<PhotoPlaceholder label={t.routes.carePhoto} ratio="16 / 9" compact />
+				</div>
 				<a class="button button--secondary" href={contactHref}>{t.routes.cta}</a>
 			</article>
 
@@ -42,6 +45,9 @@
 						</div>
 					{/each}
 				</dl>
+				<div class="route__photos">
+					<PhotoPlaceholder label={t.routes.carePhoto} ratio="16 / 9" compact />
+				</div>
 				<a class="button button--secondary" href={contactHref}>{t.routes.cta}</a>
 			</article>
 		</div>

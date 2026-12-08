@@ -83,6 +83,7 @@ export interface Dictionary {
 		homePhotos: string[];
 		careTitle: string;
 		careItems: { label: string; text: string }[];
+		carePhoto: string;
 		cta: string;
 	};
 	who: {

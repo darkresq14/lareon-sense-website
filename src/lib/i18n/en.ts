@@ -148,6 +148,7 @@ export const en: Dictionary = {
 				text: 'Price on request.'
 			}
 		],
+		carePhoto: 'SCREEN · DASHBOARD, ALL ROOMS',
 		cta: 'Talk to us'
 	},
 	who: {

@@ -129,6 +129,8 @@
 		color: var(--color-teal);
 		text-decoration: none;
 		min-height: var(--touch-target);
+		white-space: nowrap;
+		flex: none;
 	}
 
 	.brand img {
@@ -144,7 +146,8 @@
 	.header__actions {
 		display: flex;
 		align-items: center;
-		gap: var(--space-3);
+		gap: var(--space-2);
+		flex: none;
 	}
 
 	.menu {
@@ -234,6 +237,12 @@
 	@media (max-width: 1199px) {
 		.header__cta {
 			padding-inline: var(--space-4);
+		}
+	}
+
+	@media (max-width: 359px) {
+		.brand span {
+			display: none;
 		}
 	}
 </style>

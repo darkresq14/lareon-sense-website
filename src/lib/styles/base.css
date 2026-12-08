@@ -115,6 +115,7 @@ strong {
 }
 
 .section__intro {
+	margin-top: var(--space-4);
 	max-width: 60ch;
 	color: var(--color-olive);
 	font-size: var(--text-caption);
