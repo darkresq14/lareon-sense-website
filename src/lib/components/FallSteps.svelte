@@ -48,7 +48,7 @@
 		font-weight: 500;
 		font-size: 1.25rem;
 		line-height: 1.2;
-		color: var(--color-ochre);
+		color: var(--color-terracotta);
 	}
 
 	.step__title {

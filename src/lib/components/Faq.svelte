@@ -49,7 +49,7 @@
 						aria-labelledby="faq-button-{index}"
 						hidden={!openIndex}
 					>
-						<p>{item.a}</p>
+						<p class="faq__text">{item.a}</p>
 					</div>
 				</li>
 			{/each}

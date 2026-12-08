@@ -18,7 +18,14 @@
 			<path d="M40 40 L62 18" stroke="#4E8A88" stroke-width="2" stroke-linecap="round" />
 		</svg>
 	{/if}
-	<span class="photo__label">{label}</span>
+	<span class="photo__label">
+		{#each label.split(' · ') as part, i (part + i)}{#if i > 0}<span
+					class="photo__sep"
+					aria-hidden="true"
+				>
+					·
+				</span>{/if}<span class="photo__part">{part}</span>{/each}
+	</span>
 </div>
 
 <style>
