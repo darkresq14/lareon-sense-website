@@ -1,7 +1,10 @@
 <script lang="ts">
 	// Brand badge icon from the brand book (static/brand). Decorative by default.
-	let { name, size = 48, class: klass = '' }: { name: string; size?: number; class?: string } =
-		$props();
+	let {
+		name,
+		size = 48,
+		class: klass = ''
+	}: { name: string; size?: number; class?: string } = $props();
 </script>
 
 <img

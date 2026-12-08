@@ -72,11 +72,15 @@
 		<ul class="founders">
 			<li class="founder">
 				<PhotoPlaceholder label={t.who.founderPhoto} ratio="4 / 5" compact />
-				<p class="founder__name">{t.who.founderName}, <span class="founder__role">{t.who.founderRole}</span></p>
+				<p class="founder__name">
+					{t.who.founderName}, <span class="founder__role">{t.who.founderRole}</span>
+				</p>
 			</li>
 			<li class="founder">
 				<PhotoPlaceholder label={t.who.founderPhoto} ratio="4 / 5" compact />
-				<p class="founder__name">{t.who.founderName}, <span class="founder__role">{t.who.founderRole}</span></p>
+				<p class="founder__name">
+					{t.who.founderName}, <span class="founder__role">{t.who.founderRole}</span>
+				</p>
 			</li>
 		</ul>
 

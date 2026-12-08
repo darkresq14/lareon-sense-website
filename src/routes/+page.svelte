@@ -25,7 +25,7 @@
 	</p>
 	<ul>
 		{#each languages as lang (lang)}
-			<li><a href="/{lang}/" hreflang={lang} lang={lang}>{languageNames[lang]}</a></li>
+			<li><a href="/{lang}/" hreflang={lang} {lang}>{languageNames[lang]}</a></li>
 		{/each}
 	</ul>
 </main>
@@ -33,7 +33,7 @@
 <noscript>
 	<ul>
 		{#each languages as lang (lang)}
-			<li><a href="/{lang}/" hreflang={lang} lang={lang}>{languageNames[lang]}</a></li>
+			<li><a href="/{lang}/" hreflang={lang} {lang}>{languageNames[lang]}</a></li>
 		{/each}
 	</ul>
 </noscript>

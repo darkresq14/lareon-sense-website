@@ -159,9 +159,11 @@ export const en: Dictionary = {
 		founderName: 'Name Surname',
 		founderRole: 'role',
 		madeIn: 'BLZ LABS SRL · Made in Sibiu',
-		dasText: 'The pilot runs with DAS Sibiu (Direcția de Asistență Socială), in the first 5 homes, in 2026.',
+		dasText:
+			'The pilot runs with DAS Sibiu (Direcția de Asistență Socială), in the first 5 homes, in 2026.',
 		contactTitle: 'Talk to us',
-		contactIntro: 'For a parent at home, for a care home, or for a question. We answer within one working day.',
+		contactIntro:
+			'For a parent at home, for a care home, or for a question. We answer within one working day.',
 		draftNote: 'DRAFT SITE: THIS FORM DOES NOT SEND YET.',
 		form: {
 			name: 'Your name',

@@ -4,11 +4,7 @@
 	import type { Dictionary, Language } from '#lib/i18n';
 	import LanguageSwitch from './LanguageSwitch.svelte';
 
-	let {
-		lang,
-		t,
-		children
-	}: { lang: Language; t: Dictionary; children: Snippet } = $props();
+	let { lang, t, children }: { lang: Language; t: Dictionary; children: Snippet } = $props();
 
 	const navItems = $derived([
 		{ id: sectionIds.home, label: t.nav.home },
@@ -94,7 +90,9 @@
 				{#each navItems as item (item.id)}
 					<li><a href="/{lang}/#{item.id}" onclick={closeMenu}>{item.label}</a></li>
 				{/each}
-				<li><a class="button button--primary" href={talkHref} onclick={closeMenu}>{t.nav.talk}</a></li>
+				<li>
+					<a class="button button--primary" href={talkHref} onclick={closeMenu}>{t.nav.talk}</a>
+				</li>
 			</ul>
 		</nav>
 	</div>

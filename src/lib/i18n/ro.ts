@@ -159,7 +159,8 @@ export const ro: Dictionary = {
 		founderName: 'Nume Prenume',
 		founderRole: 'rol',
 		madeIn: 'BLZ LABS SRL · Făcut în Sibiu',
-		dasText: 'Pilotul rulează cu DAS Sibiu (Direcția de Asistență Socială), în primele 5 locuințe, în 2026.',
+		dasText:
+			'Pilotul rulează cu DAS Sibiu (Direcția de Asistență Socială), în primele 5 locuințe, în 2026.',
 		contactTitle: 'Vorbiți cu noi',
 		contactIntro:
 			'Pentru un părinte acasă, pentru un cămin sau pentru o întrebare. Vă răspundem într-o zi lucrătoare.',

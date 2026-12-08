@@ -10,7 +10,11 @@
 <section class="section routes" aria-label="{t.routes.homeTitle} · {t.routes.careTitle}">
 	<div class="container">
 		<div class="routes__grid">
-			<article class="card card--lift route" id={sectionIds.home} aria-labelledby="route-home-title">
+			<article
+				class="card card--lift route"
+				id={sectionIds.home}
+				aria-labelledby="route-home-title"
+			>
 				<h2 class="route__title" id="route-home-title">{t.routes.homeTitle}</h2>
 				<dl class="route__list">
 					{#each t.routes.homeItems as item (item.label)}

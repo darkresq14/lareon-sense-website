@@ -37,7 +37,6 @@
 			clearTimeout(timer);
 		};
 	});
-
 </script>
 
 <figure class="hero-media">

@@ -1,56 +1,32 @@
-# sv
+# Lareon Sense website
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Static presentation site for Lareon Sense (BLZ LABS SRL, Sibiu). Romanian and English home page, built with SvelteKit and TypeScript.
 
-## Creating a project
+## Commands
 
-If you're seeing this, you've probably already done this step. Congrats!
+| Command            | Action                                   |
+| ------------------ | ---------------------------------------- |
+| `pnpm install`     | Install dependencies                     |
+| `pnpm run dev`     | Start the dev server at `localhost:5173` |
+| `pnpm run build`   | Build the static site into `build/`      |
+| `pnpm run preview` | Serve the `build/` folder locally        |
+| `pnpm run check`   | Type-check with `svelte-check`           |
+| `pnpm run format`  | Format with Prettier                     |
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Structure
 
-To recreate this project with the same configuration:
+- `/` detects the browser language in the client and redirects to `/ro/` or `/en/`. Without JavaScript it shows links to both.
+- `/ro/`, `/en/` are the same page rendered from a per-language dictionary (`src/lib/i18n/`). Section ids are shared, so `#faq` works on both.
+- `src/lib/components/` holds one component per page block, in the order they appear.
+- `src/lib/styles/` holds the design tokens, self-hosted fonts and base styles. The design direction is in `docs/style-direction.md`.
+- `static/brand/` holds the logo and icons. `static/fonts/` holds the variable fonts with their OFL licence files.
 
-```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template minimal --types ts --install pnpm .
-```
+## Editing content
 
-## Adding features
+All copy lives in `src/lib/i18n/ro.ts` and `src/lib/i18n/en.ts`. The shape is `src/lib/i18n/types.ts`; add a key there first and the compiler will ask for it in both languages.
 
-Add features to your project with `sv add`:
+## Before launch
 
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- The contact form does not send anything. Connect it to a backend or a form service before launch.
+- Phone number, email address, founder cards and the legal pages in the footer are placeholders. Search for `PLACEHOLDER`.
+- Every build must pass `pnpm run check` and `pnpm run build`. CI runs both on every pull request.

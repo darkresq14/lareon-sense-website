@@ -22,8 +22,13 @@
 			</div>
 
 			<ul class="hero__anchors" aria-label="Fără camere · Date locale">
-				<li class="anchor"><span class="anchor__dot" aria-hidden="true"></span>{t.hero.anchorNoCameras}</li>
-				<li class="anchor"><span class="anchor__dot anchor__dot--ochre" aria-hidden="true"></span>{t.hero.anchorLocalData}</li>
+				<li class="anchor">
+					<span class="anchor__dot" aria-hidden="true"></span>{t.hero.anchorNoCameras}
+				</li>
+				<li class="anchor">
+					<span class="anchor__dot anchor__dot--ochre" aria-hidden="true"></span>{t.hero
+						.anchorLocalData}
+				</li>
 			</ul>
 
 			<p class="status">
