@@ -18,19 +18,23 @@
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) return () => (cancelled = true);
 
-		const raf = requestAnimationFrame(() =>
-			requestAnimationFrame(() => {
-				if (cancelled || !video) return;
-				ready = true;
-				video.preload = 'auto';
-				const attempt = video.play();
-				if (attempt) attempt.catch(() => (canPlay = false));
-				canPlay = true;
-			})
-		);
+		let started = false;
+		const start = () => {
+			if (started || cancelled || !video) return;
+			started = true;
+			ready = true;
+			video.preload = 'auto';
+			const attempt = video.play();
+			if (attempt) attempt.catch(() => (canPlay = false));
+			canPlay = true;
+		};
+		const raf = requestAnimationFrame(() => requestAnimationFrame(start));
+		// requestAnimationFrame does not fire in a hidden tab; the timeout is the fallback.
+		const timer = setTimeout(start, 500);
 		return () => {
 			cancelled = true;
 			cancelAnimationFrame(raf);
+			clearTimeout(timer);
 		};
 	});
 

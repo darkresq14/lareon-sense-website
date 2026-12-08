@@ -64,7 +64,7 @@
 	.fall__notes {
 		display: grid;
 		gap: var(--space-3);
-		margin-top: var(--space-8);
+		margin-top: var(--space-7);
 		padding: var(--space-5) var(--space-6);
 		background: var(--color-alabaster);
 		border: var(--border);

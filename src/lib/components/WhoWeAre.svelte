@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
+	import { tick } from 'svelte';
 	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
@@ -18,6 +19,7 @@
 	let errors = $state<{ name?: string; contact?: string; audience?: string }>({});
 	let submitted = $state(false);
 	let form: HTMLFormElement | undefined = $state();
+	let panel: HTMLDivElement | undefined = $state();
 
 	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 	const phonePattern = /^\+?[\d\s().-]{6,}$/;
@@ -44,6 +46,7 @@
 		}
 		// Nothing is sent anywhere in this first version of the site.
 		submitted = true;
+		void tick().then(() => panel?.focus());
 	}
 
 	function reset() {
@@ -102,7 +105,7 @@
 
 			<div class="contact__form-wrap">
 				{#if submitted}
-					<div class="confirmation" role="status" tabindex="-1">
+					<div class="confirmation" role="status" tabindex="-1" bind:this={panel}>
 						<h3 class="confirmation__title">{t.who.form.confirmationTitle}</h3>
 						<p>{t.who.form.confirmationText}</p>
 						<button type="button" class="button button--secondary" onclick={reset}>
@@ -365,6 +368,7 @@
 
 	.confirmation {
 		display: grid;
+		scroll-margin-top: var(--space-6);
 		gap: var(--space-4);
 		justify-items: start;
 	}

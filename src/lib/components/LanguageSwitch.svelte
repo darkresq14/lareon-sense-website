@@ -23,6 +23,8 @@
 				<li>
 					<a
 						href="/{code}/{hash}"
+					onfocus={() => (hash = window.location.hash)}
+					onmouseenter={() => (hash = window.location.hash)}
 						hreflang={code}
 						lang={code}
 						aria-current={code === lang ? 'page' : undefined}
@@ -41,6 +43,8 @@
 				<li>
 					<a
 						href="/{code}/{hash}"
+					onfocus={() => (hash = window.location.hash)}
+					onmouseenter={() => (hash = window.location.hash)}
 						hreflang={code}
 						lang={code}
 						aria-current={code === lang ? 'page' : undefined}

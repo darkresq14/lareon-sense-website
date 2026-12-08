@@ -11,6 +11,8 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// Static output: every route is prerendered, nothing runs on a server.
+			// Pages live at /ro and /en (no trailing slash): absolute asset paths resolve from there.
+			paths: { relative: false },
 			adapter: adapter({
 				pages: 'build',
 				assets: 'build',
