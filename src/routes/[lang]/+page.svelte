@@ -13,12 +13,12 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	const { lang, t } = data;
+	const lang = $derived(data.lang);
+	const t = $derived(data.t);
 	const other: 'ro' | 'en' = lang === 'ro' ? 'en' : 'ro';
 </script>
 
 <svelte:head>
-	<html lang={lang}></html>
 	<title>{t.meta.title}</title>
 	<meta name="description" content={t.meta.description} />
 	<link rel="canonical" href="/{lang}/" />

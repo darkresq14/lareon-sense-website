@@ -6,10 +6,10 @@
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
 
 	// Contact details are not public yet: the placeholders below say so, in mono.
-	const contactDetails = [
+	const contactDetails = $derived([
 		{ label: t.who.phoneLabel, value: '+40 ··· ··· ···', note: 'PLACEHOLDER' },
 		{ label: t.who.emailLabel, value: 'contact@lareon-sense.example', note: 'PLACEHOLDER' }
-	];
+	]);
 
 	let name = $state('');
 	let contact = $state('');

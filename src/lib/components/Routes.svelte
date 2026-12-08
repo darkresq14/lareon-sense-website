@@ -4,7 +4,7 @@
 	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
-	const contactHref = `/${lang}/#{sectionIds.contact}`;
+	const contactHref = $derived(`/${lang}/#{sectionIds.contact}`);
 </script>
 
 <section class="section routes" aria-label="{t.routes.homeTitle} · {t.routes.careTitle}">

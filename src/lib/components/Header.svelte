@@ -10,13 +10,13 @@
 		children
 	}: { lang: Language; t: Dictionary; children: Snippet } = $props();
 
-	const navItems = [
+	const navItems = $derived([
 		{ id: sectionIds.home, label: t.nav.home },
 		{ id: sectionIds.care, label: t.nav.care },
 		{ id: sectionIds.how, label: t.nav.how },
 		{ id: sectionIds.who, label: t.nav.who }
-	];
-	const talkHref = `/${lang}/#{sectionIds.contact}`;
+	]);
+	const talkHref = $derived(`/${lang}/#{sectionIds.contact}`);
 
 	let menuOpen = $state(false);
 	let menuButton: HTMLButtonElement | undefined = $state();
