@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import Header from '#lib/components/Header.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import AudienceTiles from '#lib/components/AudienceTiles.svelte';
@@ -20,10 +21,10 @@
 <svelte:head>
 	<title>{t.meta.title}</title>
 	<meta name="description" content={t.meta.description} />
-	<link rel="canonical" href="/{lang}/" />
-	<link rel="alternate" hreflang={lang} href="/{lang}/" />
-	<link rel="alternate" hreflang={other} href="/{other}/" />
-	<link rel="alternate" hreflang="x-default" href="/" />
+	<link rel="canonical" href={resolve('/[lang]', { lang }) + '/'} />
+	<link rel="alternate" hreflang={lang} href={resolve('/[lang]', { lang }) + '/'} />
+	<link rel="alternate" hreflang={other} href={resolve('/[lang]', { lang: other }) + '/'} />
+	<link rel="alternate" hreflang="x-default" href={resolve('/')} />
 </svelte:head>
 
 <Header {lang} {t}>

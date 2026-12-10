@@ -4,7 +4,7 @@ export const ro: Dictionary = {
 	meta: {
 		title: 'Lareon Sense · Simte o cădere. Nu vede nimic.',
 		description:
-			'Radar în cameră, fără cameră video, nimic de purtat. Lareon Sense detectează căderile și învață rutina zilnică pentru unul sau doi seniori, acasă sau în cămine private. În pilot cu DAS Sibiu, 2026.',
+			'Radar în cameră, fără cameră video, nimic de purtat. Lareon Sense detectează căderile și învață rutina zilnică pentru unul sau doi seniori, acasă sau în cămine private. În pilot cu un partener de îngrijire, 2026.',
 		langSwitchLabel: 'Schimbă limba'
 	},
 	skipLink: 'Sari la conținut',
@@ -21,7 +21,7 @@ export const ro: Dictionary = {
 	hero: {
 		title: 'Simte o cădere. Nu vede nimic.',
 		sub: 'Radar în cameră pentru unul sau doi părinți, fără cameră video, nimic de purtat. Alerta ajunge pe telefonul tău.',
-		status: 'PILOT · 5 LOCUINȚE CU DAS SIBIU · 2026',
+		status: 'PILOT · 5 LOCUINȚE · 2026',
 		primary: 'Pentru părinți acasă',
 		secondary: 'Pentru un cămin',
 		anchorNoCameras: 'Fără camere',
@@ -171,7 +171,7 @@ export const ro: Dictionary = {
 		founderRole: 'rol',
 		madeIn: 'BLZ LABS SRL · Făcut în Sibiu',
 		dasText:
-			'Pilotul rulează cu DAS Sibiu (Direcția de Asistență Socială), în primele 5 locuințe, în 2026.',
+			'Pilotul rulează cu un partener de îngrijire (numele va fi anunțat aici), în primele 5 locuințe, în 2026.',
 		contactTitle: 'Vorbiți cu noi',
 		contactIntro:
 			'Pentru un părinte acasă, pentru un cămin sau pentru o întrebare. Vă răspundem într-o zi lucrătoare.',

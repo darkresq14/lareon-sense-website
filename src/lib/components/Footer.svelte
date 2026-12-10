@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import LanguageSwitch from './LanguageSwitch.svelte';
 	import { sectionIds } from '#lib/i18n';
@@ -10,8 +11,8 @@
 	<div class="container">
 		<div class="footer__grid">
 			<div class="footer__brand">
-				<a class="footer__wordmark" href="/{lang}/">
-					<img src="/brand/lareon-sense-logo.svg" width="36" height="36" alt="" />
+				<a class="footer__wordmark" href={resolve('/[lang]', { lang }) + '/'}>
+					<img src={asset('brand/lareon-sense-logo.svg')} width="36" height="36" alt="" />
 					<span>Lareon Sense</span>
 				</a>
 				<p>{t.footer.companyLine}</p>
@@ -21,7 +22,11 @@
 			<nav class="footer__col" aria-label={t.footer.contactTitle}>
 				<h2 class="mono footer__title">{t.footer.contactTitle}</h2>
 				<ul>
-					<li><a href="/{lang}/#{sectionIds.contact}">{t.who.contactTitle}</a></li>
+					<li>
+						<a href={resolve('/[lang]', { lang }) + '/#' + sectionIds.contact}>
+							{t.who.contactTitle}
+						</a>
+					</li>
 				</ul>
 			</nav>
 

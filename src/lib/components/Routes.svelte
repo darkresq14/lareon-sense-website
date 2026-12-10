@@ -1,17 +1,18 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
-	const contactHref = $derived(`/${lang}/#${sectionIds.contact}`);
+	const contactHref = $derived(resolve('/[lang]', { lang }) + '/#' + sectionIds.contact);
 </script>
 
 <section class="section routes" aria-label="{t.routes.homeTitle} · {t.routes.careTitle}">
 	<div class="container">
 		<div class="routes__grid">
 			<article
-				id={sectionIds.home}
+				id={sectionIds.contact}
 				class="card card--lift route"
 				aria-labelledby="route-home-title"
 			>
@@ -36,7 +37,7 @@
 			</article>
 
 			<article
-				id={sectionIds.care}
+				id={sectionIds.contact}
 				class="card card--lift route"
 				aria-labelledby="route-care-title"
 			>

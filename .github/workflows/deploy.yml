@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+# Builds the static site and publishes it to https://darkresq14.github.io/lareon-sense-website/.
+# Type checks and formatting are covered by ci.yml; this workflow only builds and deploys.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Permissions required by actions/deploy-pages.
+permissions:
+  pages: write
+  id-token: write
+  contents: read
+
+# Only one deployment at a time; a new push replaces a queued or running one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the static site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the static site
+        run: pnpm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

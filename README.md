@@ -26,6 +26,15 @@ Static presentation site for Lareon Sense (BLZ LABS SRL, Sibiu). Romanian and En
 
 All copy lives in `src/lib/i18n/ro.ts` and `src/lib/i18n/en.ts`. The shape is `src/lib/i18n/types.ts`; add a key there first and the compiler will ask for it in both languages.
 
+## Publishing
+
+The site is published with GitHub Pages at **https://darkresq14.github.io/lareon-sense-website/**. No domain is attached, so it lives under the `/lareon-sense-website/` base path.
+
+- Every push to `master` runs `.github/workflows/deploy.yml`: it installs, runs `pnpm run build` and uploads `build/` with `actions/deploy-pages`. Merging a pull request is therefore a deployment. The workflow can also be started by hand (`workflow_dispatch`).
+- The base path is set in one place, `paths.base` in `vite.config.ts`. Links and asset URLs in the components go through `resolve()` and `asset()` from `$app/paths`, so they pick the prefix up from there. `trailingSlash: 'always'` in `src/routes/+layout.ts` makes the build emit `ro/index.html` and `en/index.html`, which GitHub Pages needs for `/ro/` and `/en/`.
+- When the repository moves to the `blz-labs` org, the URL becomes `https://blz-labs.github.io/lareon-sense-website/` and nothing changes here, as long as the repository keeps its name. With a user or org site (`blz-labs.github.io`) or a custom domain the base path goes away: set `paths.base` to `''` in `vite.config.ts` and the links follow. The workflow stays as it is; set the domain in the repository's Pages settings.
+- To check the build the way Pages serves it, run `pnpm run build` and `pnpm run preview`, then open `http://localhost:4173/lareon-sense-website/`.
+
 ## Before launch
 
 - The contact form does not send anything. Connect it to a backend or a form service before launch.
