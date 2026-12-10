@@ -1,8 +1,63 @@
 <script lang="ts">
-	import type { Dictionary } from '#lib/i18n';
+	import type { Dictionary, WellnessProfile } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 
 	let { t }: { t: Dictionary } = $props();
+
+	let selectedId = $state<'a' | 'b'>('b');
+	const uid = $props.id();
+
+	const profile = $derived<WellnessProfile>(
+		t.wellness.mockup.profiles.find((p) => p.id === selectedId) ?? t.wellness.mockup.profiles[0]
+	);
+
+	// Semi-circle gauge geometry (radius 84, center 110,104)
+	const gaugeR = 84;
+	const gaugeArcLen = Math.PI * gaugeR;
+	const gaugeDashOffset = $derived(gaugeArcLen * (1 - profile.score / 100));
+	const gaugeTheta = $derived(Math.PI * (profile.score / 100));
+	const gaugeKnobX = $derived(110 - gaugeR * Math.cos(gaugeTheta));
+	const gaugeKnobY = $derived(104 - gaugeR * Math.sin(gaugeTheta));
+
+	// Gait chart mapping (SVG 220 x 84, plot area x: 10..210, y: 12..62)
+	const gaitMin = 0.68;
+	const gaitMax = 1.0;
+
+	function mapGaitX(index: number, count: number): number {
+		if (count <= 1) return 110;
+		return 12 + (index / (count - 1)) * 196;
+	}
+
+	function mapGaitY(value: number): number {
+		const clamped = Math.max(gaitMin, Math.min(gaitMax, value));
+		const ratio = (clamped - gaitMin) / (gaitMax - gaitMin);
+		return 60 - ratio * 46;
+	}
+
+	const gaitCoords = $derived(
+		profile.gait.points.map((v, i, arr) => ({
+			x: mapGaitX(i, arr.length),
+			y: mapGaitY(v)
+		}))
+	);
+
+	const gaitLinePath = $derived(
+		gaitCoords
+			.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+			.join(' ')
+	);
+
+	const gaitAreaPath = $derived(
+		gaitCoords.length > 0
+			? `${gaitLinePath} L ${gaitCoords[gaitCoords.length - 1].x.toFixed(1)} 64 L ${gaitCoords[0].x.toFixed(1)} 64 Z`
+			: ''
+	);
+
+	const gaitBaseY = $derived(mapGaitY(profile.gait.baselineValue));
+
+	// Night bars mapping (SVG 220 x 84, 7 bars, y: 14..64)
+	const nightMaxCount = 5;
+	const nightBaseY = $derived(64 - (profile.night.baselineCount / nightMaxCount) * 48);
 </script>
 
 <section
@@ -29,84 +84,253 @@
 				{/each}
 			</ol>
 
-			<aside class="card mockup" aria-label={t.wellness.mockup.title}>
+			<aside class="card mockup" aria-label={profile.title}>
 				<div class="mockup__top">
 					<span class="mono mockup__eyebrow">{t.wellness.mockup.eyebrow}</span>
-					<span class="mono mockup__badge">{t.wellness.mockup.residentBadge}</span>
+					<div class="mockup__badges">
+						<span class="mono mockup__badge">{t.wellness.mockup.residentBadge}</span>
+						<span class="mono mockup__badge mockup__badge--muted">
+							{t.wellness.mockup.periodBadge}
+						</span>
+					</div>
 				</div>
 
-				<div class="mockup__residents" aria-hidden="true">
-					<span class="resident-pill resident-pill--muted">
-						<span class="dot dot--teal"></span>
-						{t.wellness.mockup.residentA}
-					</span>
-					<span class="resident-pill resident-pill--active">
-						<span class="dot dot--ochre"></span>
-						{t.wellness.mockup.residentB}
-					</span>
-				</div>
-
-				<h3 class="mockup__title">{t.wellness.mockup.title}</h3>
-
-				<ul class="mockup__metrics">
-					{#each t.wellness.mockup.metrics as metric (metric.label)}
-						<li class="mockup__metric">
-							<div class="mockup__metric-line">
-								<span class="dot dot--{metric.tone}" aria-hidden="true"></span>
-								<p>
-									<strong>{metric.label}:</strong>
-									{metric.text}
-								</p>
-							</div>
-
-							{#if metric === t.wellness.mockup.metrics[0]}
-								<div class="sparkline" aria-hidden="true">
-									<svg viewBox="0 0 220 34" width="220" height="34">
-										<defs>
-											<linearGradient id="gait-grad" x1="0" y1="0" x2="1" y2="0">
-												<stop offset="0" stop-color="#235D63" />
-												<stop offset="0.65" stop-color="#D39B38" />
-												<stop offset="1" stop-color="#B84A39" />
-											</linearGradient>
-										</defs>
-										<path
-											d="M4 9 C 42 10, 68 8, 96 14 C 126 20, 158 22, 214 28"
-											fill="none"
-											stroke="url(#gait-grad)"
-											stroke-width="3"
-											stroke-linecap="round"
-										/>
-										<circle cx="214" cy="28" r="4" fill="#B84A39" />
-									</svg>
-								</div>
-							{:else if metric === t.wellness.mockup.metrics[2]}
-								<div class="activity-bar" aria-hidden="true">
-									<div class="activity-bar__track">
-										{#each t.wellness.mockup.activityStates as state (state.label)}
-											<span
-												class="activity-bar__seg activity-bar__seg--{state.kind}"
-												style="width: {state.pct}%"
-											></span>
-										{/each}
-									</div>
-									<ul class="activity-bar__legend">
-										{#each t.wellness.mockup.activityStates as state (state.label)}
-											<li class="activity-bar__item">
-												<span class="legend-dot legend-dot--{state.kind}"></span>
-												<span>{state.label}</span>
-											</li>
-										{/each}
-									</ul>
-								</div>
-							{/if}
-						</li>
+				<div class="mockup__residents" role="group" aria-label={t.wellness.mockup.eyebrow}>
+					{#each t.wellness.mockup.profiles as item (item.id)}
+						<button
+							type="button"
+							class="resident-pill"
+							class:resident-pill--active={item.id === profile.id}
+							class:resident-pill--watch={item.id === profile.id && item.tone === 'ochre'}
+							class:resident-pill--calm={item.id === profile.id && item.tone === 'moss'}
+							aria-pressed={item.id === profile.id}
+							onclick={() => (selectedId = item.id)}
+						>
+							<span class="dot dot--{item.tone}" aria-hidden="true"></span>
+							<span>{item.tabLabel}</span>
+						</button>
 					{/each}
-				</ul>
+				</div>
 
-				<div class="mockup__rec">
+				<div class="gauge-panel">
+					<div class="gauge-wrap" aria-hidden="true">
+						<svg class="gauge-svg" viewBox="0 0 220 122" width="220" height="122">
+							<!-- Soft inner guide arc -->
+							<path
+								d="M 40 104 A 70 70 0 0 1 180 104"
+								fill="none"
+								stroke="#DED4C2"
+								stroke-width="1.5"
+								stroke-dasharray="3 5"
+							/>
+							<!-- Track arc -->
+							<path
+								d="M 26 104 A 84 84 0 0 1 194 104"
+								fill="none"
+								stroke="#EFE7D8"
+								stroke-width="16"
+								stroke-linecap="round"
+							/>
+							<!-- Active score arc -->
+							<path
+								class="gauge-arc"
+								d="M 26 104 A 84 84 0 0 1 194 104"
+								fill="none"
+								stroke={profile.tone === 'ochre' ? '#D39B38' : '#2E6F5E'}
+								stroke-width="16"
+								stroke-linecap="round"
+								stroke-dasharray={gaugeArcLen}
+								stroke-dashoffset={gaugeDashOffset}
+							/>
+							<!-- Endpoint indicator -->
+							<circle
+								cx={gaugeKnobX}
+								cy={gaugeKnobY}
+								r="6"
+								fill="#FAF7F2"
+								stroke={profile.tone === 'ochre' ? '#B84A39' : '#235D63'}
+								stroke-width="3"
+							/>
+							<!-- Scale ticks -->
+							<text x="16" y="119" class="gauge-tick">0</text>
+							<text x="103" y="14" class="gauge-tick">50</text>
+							<text x="188" y="119" class="gauge-tick">100</text>
+						</svg>
+						<div class="gauge-center">
+							<div class="gauge-score">
+								<span class="gauge-score__num">{profile.score}</span>
+								<span class="gauge-score__den">/100</span>
+							</div>
+							<span class="gauge-label">{profile.scoreLabel}</span>
+						</div>
+					</div>
+
+					<div class="gauge-summary">
+						<div class="gauge-summary__pills">
+							<span class="status-chip status-chip--{profile.tone}">
+								<span class="dot dot--{profile.tone}" aria-hidden="true"></span>
+								{profile.statusLabel}
+							</span>
+							<span class="mono delta-tag">{profile.deltaLabel}</span>
+						</div>
+						<p class="gauge-summary__text">{profile.summary}</p>
+					</div>
+				</div>
+
+				<div class="plots-grid">
+					<div class="plot-card">
+						<div class="plot-card__head">
+							<span class="plot-card__title">{profile.gait.title}</span>
+							<span class="mono delta-pill delta-pill--{profile.gait.deltaTone}">
+								{profile.gait.delta}
+							</span>
+						</div>
+						<div class="plot-card__kpi">
+							<span class="kpi-value">{profile.gait.value}</span>
+							<span class="kpi-unit">{profile.gait.unit}</span>
+						</div>
+						<svg class="plot-svg" viewBox="0 0 220 84" width="220" height="84" aria-hidden="true">
+							<defs>
+								<linearGradient id="{uid}-gait-area" x1="0" y1="0" x2="0" y2="1">
+									<stop
+										offset="0"
+										stop-color={profile.gait.deltaTone === 'terracotta' ? '#D39B38' : '#2E6F5E'}
+										stop-opacity="0.22"
+									/>
+									<stop
+										offset="1"
+										stop-color={profile.gait.deltaTone === 'terracotta' ? '#D39B38' : '#2E6F5E'}
+										stop-opacity="0.02"
+									/>
+								</linearGradient>
+							</defs>
+							<!-- Baseline dashed guide -->
+							<line
+								x1="10"
+								y1={gaitBaseY}
+								x2="210"
+								y2={gaitBaseY}
+								stroke="#DED4C2"
+								stroke-width="1.5"
+								stroke-dasharray="4 4"
+							/>
+							<text x="210" y={gaitBaseY - 4} text-anchor="end" class="plot-axis-label">
+								{profile.gait.baselineLabel}
+							</text>
+							<!-- Area + line -->
+							<path d={gaitAreaPath} fill="url(#{uid}-gait-area)" />
+							<path
+								d={gaitLinePath}
+								fill="none"
+								stroke={profile.gait.deltaTone === 'terracotta' ? '#B84A39' : '#2E6F5E'}
+								stroke-width="2.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+							{#each gaitCoords as pt, idx (idx)}
+								<circle
+									cx={pt.x}
+									cy={pt.y}
+									r={idx === gaitCoords.length - 1 ? 4.2 : 2.2}
+									fill={idx === gaitCoords.length - 1
+										? profile.gait.deltaTone === 'terracotta'
+											? '#B84A39'
+											: '#2E6F5E'
+										: '#FAF7F2'}
+									stroke={profile.gait.deltaTone === 'terracotta' ? '#B84A39' : '#2E6F5E'}
+									stroke-width="1.8"
+								/>
+							{/each}
+							<text x="12" y="79" text-anchor="start" class="plot-axis-label">
+								{profile.gait.xLabels[0]}
+							</text>
+							<text x="110" y="79" text-anchor="middle" class="plot-axis-label">
+								{profile.gait.xLabels[1]}
+							</text>
+							<text x="208" y="79" text-anchor="end" class="plot-axis-label">
+								{profile.gait.xLabels[2]}
+							</text>
+						</svg>
+						<p class="plot-card__caption">{profile.gait.caption}</p>
+					</div>
+
+					<div class="plot-card">
+						<div class="plot-card__head">
+							<span class="plot-card__title">{profile.night.title}</span>
+							<span class="mono delta-pill delta-pill--{profile.night.deltaTone}">
+								{profile.night.delta}
+							</span>
+						</div>
+						<div class="plot-card__kpi">
+							<span class="kpi-value">{profile.night.value}</span>
+							<span class="mono kpi-sub">{profile.night.sleepDuration}</span>
+						</div>
+						<svg class="plot-svg" viewBox="0 0 220 84" width="220" height="84" aria-hidden="true">
+							<line
+								x1="10"
+								y1={nightBaseY}
+								x2="210"
+								y2={nightBaseY}
+								stroke="#DED4C2"
+								stroke-width="1.5"
+								stroke-dasharray="4 4"
+							/>
+							<text x="210" y={nightBaseY - 4} text-anchor="end" class="plot-axis-label">
+								{profile.night.baselineLabel}
+							</text>
+							{#each profile.night.bars as bar, idx (idx)}
+								{@const barW = 16}
+								{@const step = 28}
+								{@const bx = 18 + idx * step}
+								{@const bh = Math.max(6, (bar.count / nightMaxCount) * 48)}
+								{@const by = 64 - bh}
+								<rect
+									x={bx}
+									y={by}
+									width={barW}
+									height={bh}
+									rx="4"
+									fill={bar.elevated ? (bar.count >= 4 ? '#B84A39' : '#D39B38') : '#4E8A88'}
+								/>
+								<text x={bx + barW / 2} y="79" text-anchor="middle" class="plot-axis-label">
+									{bar.day}
+								</text>
+							{/each}
+						</svg>
+						<p class="plot-card__caption">{profile.night.caption}</p>
+					</div>
+				</div>
+
+				<div class="activity-box">
+					<div class="activity-box__head">
+						<span class="plot-card__title">{profile.activityTitle}</span>
+						<span class="mono activity-box__delta">{profile.activityDelta}</span>
+					</div>
+					<div class="activity-bar__track" aria-hidden="true">
+						{#each profile.activityStates as state (state.label)}
+							<span
+								class="activity-bar__seg activity-bar__seg--{state.kind}"
+								style="width: {state.pct}%"
+							></span>
+						{/each}
+					</div>
+					<ul class="activity-bar__legend">
+						{#each profile.activityStates as state (state.label)}
+							<li class="activity-bar__item">
+								<span class="legend-dot legend-dot--{state.kind}" aria-hidden="true"></span>
+								<span class="legend-name">{state.label}</span>
+								<span class="mono legend-val">{state.pct}%</span>
+								<span class="legend-hours">({state.hours})</span>
+							</li>
+						{/each}
+					</ul>
+				</div>
+
+				<div class="mockup__rec mockup__rec--{profile.tone}">
+					<span class="dot dot--{profile.tone}" aria-hidden="true"></span>
 					<p>
-						<strong>{t.wellness.mockup.recommendationLabel}:</strong>
-						{t.wellness.mockup.recommendationText}
+						<strong>{profile.recommendationLabel}:</strong>
+						{profile.recommendationText}
 					</p>
 				</div>
 
@@ -168,8 +392,9 @@
 	.mockup {
 		display: grid;
 		gap: var(--space-4);
-		padding: var(--space-6);
-		box-shadow: 0 12px 28px rgba(27, 36, 34, 0.06);
+		padding: var(--space-5);
+		box-shadow: 0 14px 32px rgba(27, 36, 34, 0.06);
+		container-type: inline-size;
 	}
 
 	.mockup__top {
@@ -182,6 +407,13 @@
 
 	.mockup__eyebrow {
 		color: var(--color-teal);
+		font-size: 0.875rem;
+	}
+
+	.mockup__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	.mockup__badge {
@@ -191,6 +423,11 @@
 		border-radius: var(--radius-pill);
 		font-size: 0.75rem;
 		color: var(--color-charcoal);
+	}
+
+	.mockup__badge--muted {
+		background: var(--color-cream);
+		color: var(--color-olive);
 	}
 
 	.mockup__residents {
@@ -203,94 +440,275 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
-		padding: 6px 12px;
+		min-height: 40px;
+		padding: 6px 14px;
 		border-radius: var(--radius-pill);
 		border: var(--border);
-		font-size: 0.875rem;
-		font-weight: 500;
-	}
-
-	.resident-pill--muted {
 		background: var(--color-cream);
 		color: var(--color-olive);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition:
+			background-color var(--lift-duration) ease,
+			border-color var(--lift-duration) ease;
+	}
+
+	.resident-pill:hover {
+		background: var(--color-sand);
+		color: var(--color-charcoal);
 	}
 
 	.resident-pill--active {
 		background: var(--color-sand);
-		border-color: var(--color-ochre);
 		color: var(--color-charcoal);
 		font-weight: 700;
 	}
 
-	.mockup__title {
-		font-size: 1.25rem;
-		line-height: 1.3;
+	.resident-pill--watch {
+		border-color: var(--color-ochre);
 	}
 
-	.mockup__metrics {
+	.resident-pill--calm {
+		border-color: var(--color-moss);
+	}
+
+	.gauge-panel {
 		display: grid;
 		gap: var(--space-4);
-		padding-top: var(--space-3);
-		border-top: var(--border);
+		align-items: center;
+		padding: var(--space-4);
+		background: var(--color-cream);
+		border: var(--border);
+		border-radius: var(--radius-control);
 	}
 
-	.mockup__metric {
-		display: grid;
-		gap: var(--space-2);
+	.gauge-wrap {
+		position: relative;
+		width: 210px;
+		margin-inline: auto;
 	}
 
-	.mockup__metric-line {
+	.gauge-svg {
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	.gauge-arc {
+		transition:
+			stroke-dashoffset 280ms ease,
+			stroke 200ms ease;
+	}
+
+	.gauge-tick {
+		font-family: var(--font-mono);
+		font-size: 10px;
+		fill: var(--color-olive);
+	}
+
+	.gauge-center {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 8px;
 		display: grid;
-		grid-template-columns: 10px 1fr;
-		gap: var(--space-3);
-		align-items: start;
-		font-size: var(--text-caption);
+		justify-items: center;
+		line-height: 1.1;
+	}
+
+	.gauge-score {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 2px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.gauge-score__num {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 2rem;
 		color: var(--color-charcoal);
 	}
 
-	.mockup__metric-line .dot {
-		margin-top: 8px;
+	.gauge-score__den {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		color: var(--color-olive);
 	}
 
-	.dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		flex: none;
+	.gauge-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-olive);
+		margin-top: 2px;
 	}
 
-	.dot--teal {
-		background: var(--color-teal);
+	.gauge-summary {
+		display: grid;
+		gap: var(--space-2);
 	}
 
-	.dot--ochre {
-		background: var(--color-ochre);
+	.gauge-summary__pills {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
 	}
 
-	.dot--terracotta {
-		background: var(--color-terracotta);
+	.status-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 10px;
+		border-radius: var(--radius-pill);
+		font-size: 0.875rem;
+		font-weight: 700;
+		color: var(--color-charcoal);
 	}
 
-	.sparkline {
-		padding-left: 22px;
+	.status-chip--ochre {
+		background: #f5e6c8;
+		border: 1px solid #d39b38;
 	}
 
-	.sparkline svg {
+	.status-chip--moss {
+		background: #dfece6;
+		border: 1px solid #2e6f5e;
+	}
+
+	.delta-tag {
+		font-size: 0.8125rem;
+		color: var(--color-olive);
+	}
+
+	.gauge-summary__text {
+		font-size: var(--text-caption);
+		color: var(--color-charcoal);
+		line-height: 1.45;
+	}
+
+	.plots-grid {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.plot-card {
+		display: grid;
+		gap: var(--space-2);
+		padding: var(--space-4);
+		background: var(--color-cream);
+		border: var(--border);
+		border-radius: var(--radius-control);
+	}
+
+	.plot-card__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+
+	.plot-card__title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 0.9375rem;
+		color: var(--color-teal);
+	}
+
+	.delta-pill {
+		padding: 2px 8px;
+		border-radius: var(--radius-pill);
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.delta-pill--terracotta {
+		background: #f6e0dc;
+		color: #8f3426;
+	}
+
+	.delta-pill--ochre {
+		background: #f5e6c8;
+		color: #1b2422;
+	}
+
+	.delta-pill--moss {
+		background: #dfece6;
+		color: #215345;
+	}
+
+	.plot-card__kpi {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-2);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.kpi-value {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.375rem;
+		line-height: 1.2;
+		color: var(--color-charcoal);
+	}
+
+	.kpi-unit {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		color: var(--color-olive);
+	}
+
+	.kpi-sub {
+		font-size: 0.75rem;
+		color: var(--color-olive);
+		margin-left: auto;
+	}
+
+	.plot-svg {
 		width: 100%;
-		max-width: 220px;
 		height: auto;
 	}
 
-	.activity-bar {
+	.plot-axis-label {
+		font-family: var(--font-mono);
+		font-size: 10px;
+		fill: var(--color-olive);
+	}
+
+	.plot-card__caption {
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--color-olive);
+	}
+
+	.activity-box {
 		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		background: var(--color-cream);
+		border: var(--border);
+		border-radius: var(--radius-control);
+	}
+
+	.activity-box__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
 		gap: var(--space-2);
-		padding-left: 22px;
+	}
+
+	.activity-box__delta {
+		font-size: 0.75rem;
+		color: var(--color-olive);
 	}
 
 	.activity-bar__track {
 		display: flex;
 		gap: 3px;
-		height: 10px;
+		height: 12px;
 	}
 
 	.activity-bar__seg {
@@ -316,9 +734,9 @@
 	}
 
 	.activity-bar__legend {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-4);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-2) var(--space-3);
 		font-size: 0.875rem;
 		color: var(--color-olive);
 	}
@@ -327,12 +745,29 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.legend-name {
+		color: var(--color-charcoal);
+		font-weight: 500;
+	}
+
+	.legend-val {
+		font-size: 0.8125rem;
+		color: var(--color-charcoal);
+	}
+
+	.legend-hours {
+		font-size: 0.8125rem;
+		color: var(--color-olive);
 	}
 
 	.legend-dot {
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
+		flex: none;
 	}
 
 	.legend-dot--active {
@@ -351,14 +786,48 @@
 		background: var(--color-divider);
 	}
 
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		flex: none;
+	}
+
+	.dot--teal {
+		background: var(--color-teal);
+	}
+
+	.dot--ochre {
+		background: var(--color-ochre);
+	}
+
+	.dot--moss {
+		background: var(--color-moss);
+	}
+
 	.mockup__rec {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: start;
+		gap: var(--space-3);
 		padding: var(--space-4);
-		background: var(--color-sand);
-		border: var(--border);
-		border-left: 4px solid var(--color-ochre);
 		border-radius: var(--radius-control);
 		font-size: var(--text-caption);
 		color: var(--color-charcoal);
+	}
+
+	.mockup__rec .dot {
+		margin-top: 8px;
+	}
+
+	.mockup__rec--ochre {
+		background: #f5ebd6;
+		border: 1px solid #d39b38;
+	}
+
+	.mockup__rec--moss {
+		background: #e6f0ec;
+		border: 1px solid #2e6f5e;
 	}
 
 	.mockup__footer {
@@ -366,15 +835,39 @@
 		color: var(--color-olive);
 	}
 
+	@container (min-width: 470px) {
+		.gauge-panel {
+			grid-template-columns: 200px 1fr;
+			gap: var(--space-5);
+		}
+
+		.gauge-wrap {
+			width: 200px;
+			margin-inline: 0;
+		}
+
+		.plots-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
 	@media (min-width: 960px) {
 		.wellness__grid {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			gap: var(--space-8);
+			grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+			gap: var(--space-7);
 		}
 
 		.mockup {
+			padding: var(--space-6);
 			position: sticky;
 			top: calc(var(--header-height-desktop) + 24px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gauge-arc,
+		.resident-pill {
+			transition: none;
 		}
 	}
 </style>

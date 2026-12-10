@@ -4,7 +4,7 @@ export const ro: Dictionary = {
 	meta: {
 		title: 'Lareon Sense · Îngrijire ambientală inteligentă pentru seniori',
 		description:
-			'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește doi seniori în aceeași încăpere — fără camere video și cu procesare locală.',
+			'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește doi seniori în aceeași încăpere, fără camere video și cu procesare locală.',
 		langSwitchLabel: 'Schimbă limba'
 	},
 	skipLink: 'Sari la conținut',
@@ -19,7 +19,7 @@ export const ro: Dictionary = {
 		menuClose: 'Închide meniul'
 	},
 	hero: {
-		title: 'Îngrijire ambientală inteligentă pentru seniori — singuri sau câte doi.',
+		title: 'Îngrijire ambientală inteligentă pentru seniori: singuri sau câte doi.',
 		sub: 'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește cu grijă doi seniori în aceeași încăpere.',
 		primary: 'Pentru acasă',
 		secondary: 'Pentru cămine',
@@ -51,12 +51,12 @@ export const ro: Dictionary = {
 	tiles: {
 		homeTitle: 'Acasă',
 		homeText:
-			'Siguranța care le permite părinților tăi să îmbătrânească armonios și independent, în confortul propriei case. Senzorul veghează discret, recunoaște căderile și schimbările de rutină — fără camere video, fără brățări și fără să le schimbe felul în care trăiesc.',
+			'Siguranța care le permite părinților tăi să îmbătrânească armonios și independent, în confortul propriei case. Senzorul veghează discret, recunoaște căderile și schimbările de rutină, fără camere video, fără brățări și fără să le schimbe felul în care trăiesc.',
 		homeLink: 'Vezi cum funcționează acasă →',
 		homePhoto: 'FOTO · SUFRAGERIE, SENZOR PE PERETE',
 		careTitle: 'Într-un cămin',
 		careText:
-			'Un aliat discret pentru echipa de îngrijire, zi și noapte. Date în timp real inclusiv pentru camerele duble, alerte imediate la cădere și semnale timpurii de fragilitate — pentru intervenții și mai rapide și un standard superior de îngrijire.',
+			'Un aliat discret pentru echipa de îngrijire, zi și noapte. Date în timp real inclusiv pentru camerele duble, alerte imediate la cădere și semnale timpurii de fragilitate, pentru intervenții și mai rapide și un standard superior de îngrijire.',
 		careLink: 'Vezi soluția pentru cămine →',
 		carePhoto: 'FOTO · CAMERĂ DUBLĂ DE CĂMIN, DOI REZIDENȚI, SENZOR PE PERETE',
 		scene3d: {
@@ -86,7 +86,7 @@ export const ro: Dictionary = {
 		steps: [
 			{
 				title: 'Căderea este detectată instant',
-				text: 'Senzorul radar recunoaște imediat pierderea echilibrului și impactul — chiar și în întuneric, în baie sau dacă persoana nu poate striga după ajutor.'
+				text: 'Senzorul radar recunoaște imediat pierderea echilibrului și impactul, chiar și în întuneric, în baie sau dacă persoana nu poate striga după ajutor.'
 			},
 			{
 				title: 'Verificare automată, fără alarme false',
@@ -98,7 +98,7 @@ export const ro: Dictionary = {
 			},
 			{
 				title: 'Intervenție la timp',
-				text: 'Ajutorul ajunge în minute, nu după ore — reducând riscul complicațiilor care apar atunci când un senior rămâne căzut fără sprijin.'
+				text: 'Ajutorul ajunge în minute, nu după ore, reducând riscul complicațiilor care apar atunci când un senior rămâne căzut fără sprijin.'
 			}
 		],
 		closingTitle: 'Fiecare minut contează.',
@@ -109,11 +109,11 @@ export const ro: Dictionary = {
 	wellness: {
 		title: 'Dincolo de urgențe: cum anticipăm riscul de cădere',
 		intro:
-			'Cele mai multe căderi nu apar din senin — rutina zilnică dă semne cu zile sau săptămâni înainte.',
+			'Cele mai multe căderi nu apar din senin: rutina zilnică dă semne cu zile sau săptămâni înainte.',
 		steps: [
 			{
 				title: 'Învață rutina firească (separat pentru fiecare senior)',
-				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: cele 4 stări de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină — excluzând automat musafirii, îngrijitorii sau animalele de companie.'
+				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: cele 4 stări de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină, excluzând automat musafirii, îngrijitorii sau animalele de companie.'
 			},
 			{
 				title: 'Observă schimbările subtile în timp',
@@ -125,41 +125,121 @@ export const ro: Dictionary = {
 			},
 			{
 				title: 'Atenționare timpurie, acțiune preventivă',
-				text: 'Familia sau echipa căminului primește un rezumat clar înainte de un incident — timp suficient pentru un telefon, un control preventiv sau ajustarea sprijinului zilnic.'
+				text: 'Familia sau echipa căminului primește un rezumat clar înainte de un incident: timp suficient pentru un telefon, un control preventiv sau ajustarea sprijinului zilnic.'
 			}
 		],
 		mockup: {
 			eyebrow: 'SEPARARE A/B · PROFIL INDIVIDUAL',
 			residentBadge: '2 REZIDENȚI ÎN CAMERĂ',
-			residentA: 'Rezidentul A',
-			residentB: 'Rezidenta B (Elena)',
-			title: 'Tendință de rutină · Rezidenta B (Elena)',
-			metrics: [
+			periodBadge: 'ULTIMELE 14 ZILE',
+			profiles: [
 				{
-					label: 'Mers',
-					text: 'ritm mai lent în ultimele 10 zile',
-					tone: 'terracotta'
+					id: 'a',
+					tabLabel: 'Rezidentul A (Ion)',
+					title: 'Rezidentul A (Ion) · Rutină zilnică',
+					tone: 'moss',
+					score: 88,
+					scoreLabel: 'Stabilitate',
+					statusLabel: 'Rutină stabilă',
+					deltaLabel: '+2 pct vs. medie',
+					summary: 'Ritmul lui Ion este constant, cu mers vioi și somn odihnitor.',
+					gait: {
+						title: 'Viteză de mers',
+						value: '0.94',
+						unit: 'm/s',
+						delta: '+2%',
+						deltaTone: 'moss',
+						baselineLabel: 'Medie 0.92',
+						caption: 'Pași constanți față de profilul obișnuit.',
+						points: [0.91, 0.92, 0.93, 0.92, 0.94, 0.93, 0.94, 0.94],
+						baselineValue: 0.92,
+						xLabels: ['Z1', 'Z7', 'Azi']
+					},
+					night: {
+						title: 'Vizite nocturne',
+						value: '1.4 / noapte',
+						sleepDuration: '7h 45m somn',
+						delta: 'Normal',
+						deltaTone: 'moss',
+						baselineLabel: 'Max 2',
+						caption: 'Nopți liniștite, fără treziri dese.',
+						bars: [
+							{ day: 'L', count: 1 },
+							{ day: 'M', count: 2 },
+							{ day: 'M', count: 1 },
+							{ day: 'J', count: 2 },
+							{ day: 'V', count: 1 },
+							{ day: 'S', count: 2 },
+							{ day: 'D', count: 1 }
+						],
+						baselineCount: 2
+					},
+					activityTitle: 'Distribuție activitate (24h)',
+					activityDelta: 'În grafic',
+					activityStates: [
+						{ label: 'Activ', pct: 41, hours: '9.8h', kind: 'active' },
+						{ label: 'Repaus', pct: 36, hours: '8.6h', kind: 'rest' },
+						{ label: 'Staționar', pct: 14, hours: '3.4h', kind: 'still' },
+						{ label: 'Absent', pct: 9, hours: '2.2h', kind: 'away' }
+					],
+					recommendationLabel: 'Stare',
+					recommendationText:
+						'Nicio abatere semnificativă: ritmul zilnic rămâne în limitele obișnuite.'
 				},
 				{
-					label: 'Noapte',
-					text: 'somn mai fragmentat și vizite nocturne mai dese față de media obișnuită',
-					tone: 'ochre'
-				},
-				{
-					label: 'Activitate',
-					text: 'mai mult timp în starea Repaus',
-					tone: 'teal'
+					id: 'b',
+					tabLabel: 'Rezidenta B (Elena)',
+					title: 'Rezidenta B (Elena) · Rutină zilnică',
+					tone: 'ochre',
+					score: 62,
+					scoreLabel: 'Stabilitate',
+					statusLabel: 'Atenție preventivă',
+					deltaLabel: '-14 pct vs. medie',
+					summary: 'Ritmul Elenei a încetinit treptat în ultimele 10 zile.',
+					gait: {
+						title: 'Viteză de mers',
+						value: '0.74',
+						unit: 'm/s',
+						delta: '-16%',
+						deltaTone: 'terracotta',
+						baselineLabel: 'Medie 0.88',
+						caption: 'Deplasare mai lentă decât media de 0.88 m/s.',
+						points: [0.89, 0.88, 0.87, 0.84, 0.81, 0.79, 0.76, 0.74],
+						baselineValue: 0.88,
+						xLabels: ['Z1', 'Z7', 'Azi']
+					},
+					night: {
+						title: 'Vizite nocturne',
+						value: '3.8 / noapte',
+						sleepDuration: '6h 10m somn',
+						delta: '+1.9 / noapte',
+						deltaTone: 'ochre',
+						baselineLabel: 'Medie 2',
+						caption: 'Somn fragmentat și ridicări mai dese.',
+						bars: [
+							{ day: 'L', count: 2 },
+							{ day: 'M', count: 2 },
+							{ day: 'M', count: 3, elevated: true },
+							{ day: 'J', count: 3, elevated: true },
+							{ day: 'V', count: 4, elevated: true },
+							{ day: 'S', count: 4, elevated: true },
+							{ day: 'D', count: 4, elevated: true }
+						],
+						baselineCount: 2
+					},
+					activityTitle: 'Distribuție activitate (24h)',
+					activityDelta: 'Repaus +14%',
+					activityStates: [
+						{ label: 'Activ', pct: 24, hours: '5.8h', kind: 'active' },
+						{ label: 'Repaus', pct: 52, hours: '12.5h', kind: 'rest' },
+						{ label: 'Staționar', pct: 18, hours: '4.3h', kind: 'still' },
+						{ label: 'Absent', pct: 6, hours: '1.4h', kind: 'away' }
+					],
+					recommendationLabel: 'Recomandare',
+					recommendationText:
+						'Risc crescut de oboseală și instabilitate: merită o verificare preventivă.'
 				}
 			],
-			activityStates: [
-				{ label: 'Activ', pct: 24, kind: 'active' },
-				{ label: 'Repaus', pct: 52, kind: 'rest' },
-				{ label: 'Staționar', pct: 18, kind: 'still' },
-				{ label: 'Absent', pct: 6, kind: 'away' }
-			],
-			recommendationLabel: 'Recomandare',
-			recommendationText:
-				'Risc crescut de oboseală și instabilitate — merită o verificare preventivă.',
 			footerNote: 'INDICE NON-MEDICAL · PROCESAT LOCAL PE HOME HUB'
 		}
 	},
@@ -169,7 +249,7 @@ export const ro: Dictionary = {
 		cards: [
 			{
 				title: 'Radar, nu cameră video',
-				text: 'Senzorul nu filmează și nu înregistrează sunet. Detectează doar mișcare, postură și ritm prin unde radar — nimic din ce ar putea expune intimitatea cuiva, nici măcar în dormitor sau în baie.',
+				text: 'Senzorul nu filmează și nu înregistrează sunet. Detectează doar mișcare, postură și ritm prin unde radar: nimic din ce ar putea expune intimitatea cuiva, nici măcar în dormitor sau în baie.',
 				proof: '60 GHz mmWave · 0 IMAGINI'
 			},
 			{
@@ -192,11 +272,11 @@ export const ro: Dictionary = {
 	abroad: {
 		title: 'Departe de România?',
 		subtitle: 'Grija nu ține cont de fusul orar.',
-		text: 'Când ești la mii de kilometri distanță, un telefon fără răspuns poate strica o zi întreagă. Lareon Sense îți oferă liniștea de a ști că părinții tăi sunt bine — cu respect deplin pentru independența și intimitatea lor.',
+		text: 'Când ești la mii de kilometri distanță, un telefon fără răspuns poate strica o zi întreagă. Lareon Sense îți oferă liniștea de a ști că părinții tăi sunt bine, cu respect deplin pentru independența și intimitatea lor.',
 		cards: [
 			{
 				title: 'Nu răspunde la telefon când îl suni',
-				text: 'Arunci o privire în aplicație și vezi imediat că totul este în regulă, în ritmul obișnuit al zilei — poate telefonul a rămas doar în altă cameră sau pe silențios.',
+				text: 'Arunci o privire în aplicație și vezi imediat că totul este în regulă, în ritmul obișnuit al zilei: poate telefonul a rămas doar în altă cameră sau pe silențios.',
 				tone: 'moss'
 			},
 			{
@@ -206,7 +286,7 @@ export const ro: Dictionary = {
 			},
 			{
 				title: 'O săptămână mai grea, observată din timp',
-				text: 'Vezi din timp dacă somnul e mai agitat sau ritmul zilnic s-a schimbat — și știi exact când e momentul pentru un telefon mai lung sau o vizită.',
+				text: 'Vezi din timp dacă somnul e mai agitat sau ritmul zilnic s-a schimbat, și știi exact când e momentul pentru un telefon mai lung sau o vizită.',
 				tone: 'ochre'
 			}
 		]
@@ -217,7 +297,7 @@ export const ro: Dictionary = {
 		homeItems: [
 			{
 				label: 'Un singur abonament pe familie, mai multe telefoane conectate',
-				text: 'Copii, frați sau rude apropiate — toți cei implicați pot primi alertele și pot urmări starea de bine direct de pe telefonul lor.'
+				text: 'Copii, frați sau rude apropiate: toți cei implicați pot primi alertele și pot urmări starea de bine direct de pe telefonul lor.'
 			},
 			{
 				label: 'Montaj discret, fără renovări',
@@ -237,7 +317,18 @@ export const ro: Dictionary = {
 			}
 		],
 		homePackages: ['Pachet 1 · 1 cameră', 'Pachet 2 · Apartament', 'Pachet 3 · Casă'],
-		homePhotos: ['RENDER · SENZOR V1', 'RENDER · HOME HUB'],
+		homeMedia: [
+			{
+				image: 'products/family-app-ro.webp',
+				caption: 'Aplicația familiei · Interfață pilot (RO)',
+				alt: 'Telefon pe o masă de lemn afișând aplicația Lareon Sense cu starea de bine pentru Mama și Tata'
+			},
+			{
+				image: 'products/home-living-calm.webp',
+				caption: 'Acasă, fără camere · Aceeași liniște zilnică',
+				alt: 'Sufragerie luminoasă și liniștită cu fotoliu confortabil, lumină naturală și atmosferă caldă de acasă'
+			}
+		],
 		homeCta: 'Solicită un apel',
 		careTitle: 'Pentru un cămin',
 		careSubtitle:
@@ -261,7 +352,11 @@ export const ro: Dictionary = {
 			}
 		],
 		carePackages: ['Program Pilot · Camere dedicate'],
-		carePhoto: 'ECRAN · DASHBOARD, TOATE CAMERELE',
+		careMedia: {
+			image: 'products/care-dashboard-ro.webp',
+			caption: 'Interfață pilot · Stație îngrijire cu nume și status pe camere',
+			alt: 'Tabletă pe biroul stației de îngrijire afișând dashboard-ul Lareon Sense cu 9 camere, numele rezidenților și statusul fiecăruia'
+		},
 		careCta: 'Solicită o demonstrație'
 	},
 	who: {
@@ -269,7 +364,11 @@ export const ro: Dictionary = {
 		headline: 'O prezență invizibilă, născută dintr-o grijă foarte personală.',
 		paragraphs: [
 			'Misiunea noastră este să protejăm liniștea și independența seniorilor prin monitorizare radar inteligentă: o prezență invizibilă care le poartă de grijă.',
-			'Am pornit Lareon Sense dintr-o nevoie pe care o trăim și noi zi de zi: vrem să știm că părinții noștri sunt în siguranță, lăsându-i să îmbătrânească armonios și independent, în confortul propriei case. În același timp, știm cât de importantă și solicitantă este grija pentru seniori în cămine — de aceea construim un aliat discret pentru echipele de îngrijire, care să le facă munca mai ușoară și să le sprijine în menținerea unui standard superior de îngrijire.'
+			'Am pornit Lareon Sense dintr-o nevoie pe care o trăim și noi zi de zi: vrem să știm că părinții noștri sunt în siguranță, lăsându-i să îmbătrânească armonios și independent, în confortul propriei case. În același timp, știm cât de importantă și solicitantă este grija pentru seniori în cămine. De aceea construim un aliat discret pentru echipele de îngrijire, care să le facă munca mai ușoară și să le sprijine în menținerea unui standard superior de îngrijire.'
+		],
+		stats: [
+			{ value: '25+ ani', label: 'experiență combinată în AI și inginerie' },
+			{ value: '100% local', label: 'proiectat și construit în Sibiu' }
 		],
 		principlesTitle: 'Principiile după care construim',
 		principles: [
@@ -289,22 +388,26 @@ export const ro: Dictionary = {
 		foundersLabel: 'Oamenii din spatele Lareon Sense',
 		founders: [
 			{
-				photoLabel: 'FOTO · MIHAELA-DANIELA BIELZ',
+				image: 'team/daniela.webp',
+				photoAlt: 'Portret Mihaela-Daniela Bielz, Co-Fondator și CEO Lareon Sense',
 				name: 'Mihaela-Daniela Bielz',
 				role: 'Co-Fondator și CEO',
-				bio: 'A construit de la zero modelele AI ale Lareon Sense — de la detecția căderilor și a rutinei zilnice, până la separarea a doi seniori în aceeași cameră. Cu 13 ani de experiență în machine learning și leadership tehnic, coordonează produsul și parteneriatele de pilot din teren.'
+				highlight: '13 ani · Machine Learning & Leadership',
+				bio: 'A construit de la zero modelele AI ale Lareon Sense: de la detecția căderilor și a rutinei zilnice, până la separarea a doi seniori în aceeași cameră. Cu 13 ani de experiență în machine learning și leadership tehnic, coordonează produsul și parteneriatele de pilot din teren.'
 			},
 			{
-				photoLabel: 'FOTO · RĂZVAN BIELZ',
+				image: 'team/razvan.webp',
+				photoAlt: 'Portret Răzvan Bielz, Co-Fondator și CTO Lareon Sense',
 				name: 'Răzvan Bielz',
 				role: 'Co-Fondator și CTO',
+				highlight: '12 ani · Hardware, Software & Edge AI',
 				bio: 'A proiectat și construit prima versiune hardware și infrastructura locală (Home Hub), astfel încât datele să rămână procesate sigur în locuință. Cu 12 ani în inginerie software și arhitectură AI, transformă tehnologia complexă într-un sistem simplu și de încredere, zi de zi.'
 			}
 		],
 		madeIn: 'BLZ LABS SRL · Sibiu, România',
 		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
-			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi — fără call center și fără obligații.',
+			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
 		draftNote: 'SIT ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
 		phoneLabel: 'Telefon',
 		phoneValue: '+40 ··· ··· ···',
@@ -312,7 +415,7 @@ export const ro: Dictionary = {
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Program',
-		hoursValue: 'Luni – Vineri, 09:00 – 18:00',
+		hoursValue: 'Luni - Vineri, 09:00 - 18:00',
 		form: {
 			name: 'Nume',
 			namePlaceholder: 'Numele tău',
@@ -352,7 +455,7 @@ export const ro: Dictionary = {
 				a: 'Senzorul se fixează discret pe perete, la înălțime, și comunică cu Home Hub-ul din locuință. Totul se conectează la o priză obișnuită și la internet, fără cabluri trase prin pereți și fără modificări în casă.'
 			},
 			{
-				q: 'Ce se întâmplă dacă locuiesc două persoane în aceeași cameră — sau dacă vin musafiri ori există animale de companie?',
+				q: 'Ce se întâmplă dacă locuiesc două persoane în aceeași cameră, sau dacă vin musafiri ori există animale de companie?',
 				a: 'Sistemul este construit special pentru a separa două persoane (părinți sau colegi de cameră într-un cămin), urmărind separat rutina fiecăreia și excluzând automat musafirii, îngrijitorii sau animalele domestice.'
 			},
 			{
@@ -367,7 +470,7 @@ export const ro: Dictionary = {
 	},
 	footer: {
 		tagline:
-			'Lareon Sense — O prezență invizibilă care le poartă de grijă: monitorizare radar inteligentă, fără camere video și cu procesare locală.',
+			'Lareon Sense: o prezență invizibilă care le poartă de grijă, cu monitorizare radar inteligentă, fără camere video și cu procesare locală.',
 		companyLine: 'BLZ LABS SRL · Sibiu, România',
 		navTitle: 'Navigație',
 		legalTitle: 'Legal',

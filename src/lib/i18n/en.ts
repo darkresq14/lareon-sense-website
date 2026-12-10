@@ -4,7 +4,7 @@ export const en: Dictionary = {
 	meta: {
 		title: 'Lareon Sense · Intelligent ambient care for seniors',
 		description:
-			'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and tells two seniors apart in the same room — camera-free and processed locally.',
+			'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and tells two seniors apart in the same room, camera-free and processed locally.',
 		langSwitchLabel: 'Switch language'
 	},
 	skipLink: 'Skip to content',
@@ -19,7 +19,7 @@ export const en: Dictionary = {
 		menuClose: 'Close menu'
 	},
 	hero: {
-		title: 'Intelligent ambient care for seniors — living alone or together.',
+		title: 'Intelligent ambient care for seniors: living alone or together.',
 		sub: 'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and gently distinguishes two seniors in the same room.',
 		primary: 'For home',
 		secondary: 'For care homes',
@@ -51,12 +51,12 @@ export const en: Dictionary = {
 	tiles: {
 		homeTitle: 'At home',
 		homeText:
-			'Safety that lets your parents age gracefully and independently in the comfort of their own home. The sensor watches discreetly, notices falls and routine shifts — without cameras, bracelets, or changing how they live.',
+			'Safety that lets your parents age gracefully and independently in the comfort of their own home. The sensor watches discreetly, notices falls and routine shifts, without cameras, bracelets, or changing how they live.',
 		homeLink: 'See how it works at home →',
 		homePhoto: 'PHOTO · LIVING ROOM, SENSOR ON WALL',
 		careTitle: 'In a care home',
 		careText:
-			'A discreet ally for the care team, day and night. Real-time insights including for double rooms, instant fall alerts, and early frailty signals — supporting faster response and a higher standard of care.',
+			'A discreet ally for the care team, day and night. Real-time insights including for double rooms, instant fall alerts, and early frailty signals, supporting faster response and a higher standard of care.',
 		careLink: 'See the care-home solution →',
 		carePhoto: 'PHOTO · CARE HOME DOUBLE ROOM, TWO RESIDENTS, SENSOR ON WALL',
 		scene3d: {
@@ -86,7 +86,7 @@ export const en: Dictionary = {
 		steps: [
 			{
 				title: 'The fall is detected instantly',
-				text: 'The radar sensor immediately recognizes a loss of balance and impact — even in the dark, in the bathroom, or if the person cannot call out for help.'
+				text: 'The radar sensor immediately recognizes a loss of balance and impact, even in the dark, in the bathroom, or if the person cannot call out for help.'
 			},
 			{
 				title: 'Automatic check, no false alarms',
@@ -98,7 +98,7 @@ export const en: Dictionary = {
 			},
 			{
 				title: 'Timely intervention',
-				text: 'Help arrives in minutes rather than hours — reducing the risk of complications when a senior remains on the floor without support.'
+				text: 'Help arrives in minutes rather than hours, reducing the risk of complications when a senior remains on the floor without support.'
 			}
 		],
 		closingTitle: 'Every minute counts.',
@@ -109,11 +109,11 @@ export const en: Dictionary = {
 	wellness: {
 		title: 'Beyond emergencies: anticipating fall risk early',
 		intro:
-			'Most falls do not happen out of nowhere — daily routine shows warning signs days or weeks ahead.',
+			'Most falls do not happen out of nowhere: daily routine shows warning signs days or weeks ahead.',
 		steps: [
 			{
 				title: 'Learns normal routine (separately for each senior)',
-				text: 'In the first weeks, the system builds an individual baseline for each person: the 4 activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and routine shifts — automatically excluding visitors, carers, or pets.'
+				text: 'In the first weeks, the system builds an individual baseline for each person: the 4 activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and routine shifts, automatically excluding visitors, carers, or pets.'
 			},
 			{
 				title: 'Notices subtle changes over time',
@@ -125,41 +125,120 @@ export const en: Dictionary = {
 			},
 			{
 				title: 'Early warning, preventive action',
-				text: 'The family or care team receives a clear summary before an incident happens — enough time for a call, a preventive check-up, or adjusting daily support.'
+				text: 'The family or care team receives a clear summary before an incident happens: enough time for a call, a preventive check-up, or adjusting daily support.'
 			}
 		],
 		mockup: {
 			eyebrow: 'A/B SEPARATION · INDIVIDUAL PROFILE',
 			residentBadge: '2 RESIDENTS IN ROOM',
-			residentA: 'Resident A',
-			residentB: 'Resident B (Elena)',
-			title: 'Routine trend · Resident B (Elena)',
-			metrics: [
+			periodBadge: 'LAST 14 DAYS',
+			profiles: [
 				{
-					label: 'Gait',
-					text: 'slower walking pace over the past 10 days',
-					tone: 'terracotta'
+					id: 'a',
+					tabLabel: 'Resident A (Ion)',
+					title: 'Resident A (Ion) · Daily routine',
+					tone: 'moss',
+					score: 88,
+					scoreLabel: 'Stability',
+					statusLabel: 'Stable routine',
+					deltaLabel: '+2 pts vs. baseline',
+					summary: "Ion's daily rhythm is steady, with brisk walking and restful sleep.",
+					gait: {
+						title: 'Walking speed',
+						value: '0.94',
+						unit: 'm/s',
+						delta: '+2%',
+						deltaTone: 'moss',
+						baselineLabel: 'Avg 0.92',
+						caption: 'Steady steps compared with usual baseline.',
+						points: [0.91, 0.92, 0.93, 0.92, 0.94, 0.93, 0.94, 0.94],
+						baselineValue: 0.92,
+						xLabels: ['D1', 'D7', 'Today']
+					},
+					night: {
+						title: 'Night visits',
+						value: '1.4 / night',
+						sleepDuration: '7h 45m sleep',
+						delta: 'Normal',
+						deltaTone: 'moss',
+						baselineLabel: 'Max 2',
+						caption: 'Calm nights without frequent wake-ups.',
+						bars: [
+							{ day: 'M', count: 1 },
+							{ day: 'T', count: 2 },
+							{ day: 'W', count: 1 },
+							{ day: 'T', count: 2 },
+							{ day: 'F', count: 1 },
+							{ day: 'S', count: 2 },
+							{ day: 'S', count: 1 }
+						],
+						baselineCount: 2
+					},
+					activityTitle: 'Activity split (24h)',
+					activityDelta: 'On track',
+					activityStates: [
+						{ label: 'Active', pct: 41, hours: '9.8h', kind: 'active' },
+						{ label: 'Resting', pct: 36, hours: '8.6h', kind: 'rest' },
+						{ label: 'Stationary', pct: 14, hours: '3.4h', kind: 'still' },
+						{ label: 'Away', pct: 9, hours: '2.2h', kind: 'away' }
+					],
+					recommendationLabel: 'Status',
+					recommendationText: 'No meaningful drift: daily rhythm remains comfortably on baseline.'
 				},
 				{
-					label: 'Night',
-					text: 'more fragmented sleep and more frequent night visits vs. baseline',
-					tone: 'ochre'
-				},
-				{
-					label: 'Activity',
-					text: 'more time spent in the Resting state',
-					tone: 'teal'
+					id: 'b',
+					tabLabel: 'Resident B (Elena)',
+					title: 'Resident B (Elena) · Daily routine',
+					tone: 'ochre',
+					score: 62,
+					scoreLabel: 'Stability',
+					statusLabel: 'Preventive watch',
+					deltaLabel: '-14 pts vs. baseline',
+					summary: "Elena's pace has gradually slowed over the past 10 days.",
+					gait: {
+						title: 'Walking speed',
+						value: '0.74',
+						unit: 'm/s',
+						delta: '-16%',
+						deltaTone: 'terracotta',
+						baselineLabel: 'Avg 0.88',
+						caption: 'Slower walking pace than 0.88 m/s baseline.',
+						points: [0.89, 0.88, 0.87, 0.84, 0.81, 0.79, 0.76, 0.74],
+						baselineValue: 0.88,
+						xLabels: ['D1', 'D7', 'Today']
+					},
+					night: {
+						title: 'Night visits',
+						value: '3.8 / night',
+						sleepDuration: '6h 10m sleep',
+						delta: '+1.9 / night',
+						deltaTone: 'ochre',
+						baselineLabel: 'Avg 2',
+						caption: 'More fragmented sleep and night trips.',
+						bars: [
+							{ day: 'M', count: 2 },
+							{ day: 'T', count: 2 },
+							{ day: 'W', count: 3, elevated: true },
+							{ day: 'T', count: 3, elevated: true },
+							{ day: 'F', count: 4, elevated: true },
+							{ day: 'S', count: 4, elevated: true },
+							{ day: 'S', count: 4, elevated: true }
+						],
+						baselineCount: 2
+					},
+					activityTitle: 'Activity split (24h)',
+					activityDelta: 'Resting +14%',
+					activityStates: [
+						{ label: 'Active', pct: 24, hours: '5.8h', kind: 'active' },
+						{ label: 'Resting', pct: 52, hours: '12.5h', kind: 'rest' },
+						{ label: 'Stationary', pct: 18, hours: '4.3h', kind: 'still' },
+						{ label: 'Away', pct: 6, hours: '1.4h', kind: 'away' }
+					],
+					recommendationLabel: 'Recommendation',
+					recommendationText:
+						'Increased risk of fatigue and instability: worth a preventive check-in.'
 				}
 			],
-			activityStates: [
-				{ label: 'Active', pct: 24, kind: 'active' },
-				{ label: 'Resting', pct: 52, kind: 'rest' },
-				{ label: 'Stationary', pct: 18, kind: 'still' },
-				{ label: 'Away', pct: 6, kind: 'away' }
-			],
-			recommendationLabel: 'Recommendation',
-			recommendationText:
-				'Increased risk of fatigue and instability — worth a preventive check-in.',
 			footerNote: 'NON-MEDICAL INDEX · PROCESSED LOCALLY ON HOME HUB'
 		}
 	},
@@ -169,7 +248,7 @@ export const en: Dictionary = {
 		cards: [
 			{
 				title: 'Radar, not a camera',
-				text: 'The sensor never films or records sound. It only senses movement, posture, and rhythm via radar waves — nothing that could expose personal privacy, even in the bedroom or bathroom.',
+				text: 'The sensor never films or records sound. It only senses movement, posture, and rhythm via radar waves: nothing that could expose personal privacy, even in the bedroom or bathroom.',
 				proof: '60 GHz mmWave · 0 IMAGES'
 			},
 			{
@@ -192,11 +271,11 @@ export const en: Dictionary = {
 	abroad: {
 		title: 'Far from Romania?',
 		subtitle: 'Care knows no time zone.',
-		text: 'When you are thousands of kilometres away, an unanswered phone call can derail your entire day. Lareon Sense gives you peace of mind knowing your parents are well — with full respect for their independence and privacy.',
+		text: 'When you are thousands of kilometres away, an unanswered phone call can derail your entire day. Lareon Sense gives you peace of mind knowing your parents are well, with full respect for their independence and privacy.',
 		cards: [
 			{
 				title: 'No answer when you call',
-				text: 'Glance at the app and see right away that everything is in its usual daily rhythm — the phone may simply be in another room or on silent.',
+				text: 'Glance at the app and see right away that everything is in its usual daily rhythm: the phone may simply be in another room or on silent.',
 				tone: 'moss'
 			},
 			{
@@ -206,7 +285,7 @@ export const en: Dictionary = {
 			},
 			{
 				title: 'A tougher week, spotted early',
-				text: 'See early if sleep becomes restless or daily rhythm shifts — so you know right when it is time for a longer call or a visit.',
+				text: 'See early if sleep becomes restless or daily rhythm shifts, so you know right when it is time for a longer call or a visit.',
 				tone: 'ochre'
 			}
 		]
@@ -217,7 +296,7 @@ export const en: Dictionary = {
 		homeItems: [
 			{
 				label: 'One family subscription, multiple phones connected',
-				text: 'Children, siblings, or close relatives — everyone involved can receive alerts and follow wellbeing directly from their own phone.'
+				text: 'Children, siblings, or close relatives: everyone involved can receive alerts and follow wellbeing directly from their own phone.'
 			},
 			{
 				label: 'Discreet mounting, no renovations',
@@ -237,7 +316,18 @@ export const en: Dictionary = {
 			}
 		],
 		homePackages: ['Package 1 · 1 room', 'Package 2 · Apartment', 'Package 3 · House'],
-		homePhotos: ['RENDER · SENSOR V1', 'RENDER · HOME HUB'],
+		homeMedia: [
+			{
+				image: 'products/family-app-en.webp',
+				caption: 'Family app · Pilot interface',
+				alt: 'Smartphone on a wooden table displaying the Lareon Sense family app showing Mum and Dad are fine'
+			},
+			{
+				image: 'products/home-living-calm.webp',
+				caption: 'At home, camera-free · The same everyday calm',
+				alt: 'Sunlit peaceful living room with a comfortable armchair, natural daylight, and warm home atmosphere'
+			}
+		],
 		homeCta: 'Request a call',
 		careTitle: 'For a care home',
 		careSubtitle:
@@ -261,7 +351,11 @@ export const en: Dictionary = {
 			}
 		],
 		carePackages: ['Pilot Program · Dedicated rooms'],
-		carePhoto: 'SCREEN · DASHBOARD, ALL ROOMS',
+		careMedia: {
+			image: 'products/care-dashboard-en.webp',
+			caption: 'Pilot interface · Care station with room names and live status',
+			alt: 'Tablet at a care station desk displaying the Lareon Sense multi-room dashboard with 9 rooms, resident names, and live status'
+		},
 		careCta: 'Request a demo'
 	},
 	who: {
@@ -269,7 +363,11 @@ export const en: Dictionary = {
 		headline: 'An invisible presence, born from a deeply personal concern.',
 		paragraphs: [
 			'Our mission is to protect the peace of mind and independence of seniors through intelligent radar sensing: an invisible presence that watches over them.',
-			'We started Lareon Sense from a need we experience every day ourselves: wanting to know our parents are safe while letting them age gracefully and independently in the comfort of their own home. At the same time, we know how vital and demanding care work is in senior homes — so we are building a discreet ally for care teams that makes their work easier and supports a higher standard of care.'
+			'We started Lareon Sense from a need we experience every day ourselves: wanting to know our parents are safe while letting them age gracefully and independently in the comfort of their own home. At the same time, we know how vital and demanding care work is in senior homes, so we are building a discreet ally for care teams that makes their work easier and supports a higher standard of care.'
+		],
+		stats: [
+			{ value: '25+ years', label: 'combined AI & engineering experience' },
+			{ value: '100% local', label: 'designed and built in Sibiu' }
 		],
 		principlesTitle: 'The principles we build by',
 		principles: [
@@ -289,22 +387,26 @@ export const en: Dictionary = {
 		foundersLabel: 'The people behind Lareon Sense',
 		founders: [
 			{
-				photoLabel: 'PHOTO · MIHAELA-DANIELA BIELZ',
+				image: 'team/daniela.webp',
+				photoAlt: 'Portrait of Mihaela-Daniela Bielz, Co-Founder and CEO of Lareon Sense',
 				name: 'Mihaela-Daniela Bielz',
 				role: 'Co-Founder & CEO',
-				bio: "Built Lareon Sense's AI models from scratch — from fall detection and daily routine tracking to separating two seniors in the same room. With 13 years in machine learning and technical leadership, she leads product direction and field pilot partnerships."
+				highlight: '13 years · Machine Learning & Leadership',
+				bio: "Built Lareon Sense's AI models from scratch: from fall detection and daily routine tracking to separating two seniors in the same room. With 13 years in machine learning and technical leadership, she leads product direction and field pilot partnerships."
 			},
 			{
-				photoLabel: 'PHOTO · RĂZVAN BIELZ',
+				image: 'team/razvan.webp',
+				photoAlt: 'Portrait of Răzvan Bielz, Co-Founder and CTO of Lareon Sense',
 				name: 'Răzvan Bielz',
 				role: 'Co-Founder & CTO',
+				highlight: '12 years · Hardware, Software & Edge AI',
 				bio: 'Designed and built the first hardware version and local Edge infrastructure (Home Hub) so all data stays safely processed inside the home. With 12 years in software engineering and AI architecture, he turns complex sensing into a simple, dependable daily system.'
 			}
 		],
 		madeIn: 'BLZ LABS SRL · Sibiu, Romania',
 		contactTitle: 'Talk directly with us',
 		contactIntro:
-			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us — no call centre and no obligation.',
+			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us, with no call centre and no obligation.',
 		draftNote: 'DRAFT SITE: THIS FORM DOES NOT SEND YET.',
 		phoneLabel: 'Phone',
 		phoneValue: '+40 ··· ··· ···',
@@ -312,7 +414,7 @@ export const en: Dictionary = {
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Hours',
-		hoursValue: 'Monday – Friday, 09:00 – 18:00',
+		hoursValue: 'Monday to Friday, 09:00 - 18:00',
 		form: {
 			name: 'Name',
 			namePlaceholder: 'Your name',
@@ -348,7 +450,7 @@ export const en: Dictionary = {
 				a: 'The sensor mounts discreetly high on a wall and communicates with the Home Hub inside the residence. Everything plugs into a standard power outlet and connects to the internet, with no cables run through walls and no home modifications.'
 			},
 			{
-				q: 'What if two people live in the same room — or visitors or pets are present?',
+				q: 'What if two people live in the same room, or visitors or pets are present?',
 				a: 'The system is purpose-built to separate two people (parents or roommates in a care home), tracking each routine independently while automatically excluding visitors, carers, or domestic pets.'
 			},
 			{
@@ -363,7 +465,7 @@ export const en: Dictionary = {
 	},
 	footer: {
 		tagline:
-			'Lareon Sense — An invisible presence that watches over them: intelligent radar monitoring, camera-free and locally processed.',
+			'Lareon Sense: an invisible presence that watches over them, with intelligent radar monitoring, camera-free and locally processed.',
 		companyLine: 'BLZ LABS SRL · Sibiu, Romania',
 		navTitle: 'Navigation',
 		legalTitle: 'Legal',

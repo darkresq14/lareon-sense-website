@@ -1,10 +1,14 @@
 <script lang="ts">
+	import type { AssetPath } from '$app/types';
+	import { asset } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import { tick } from 'svelte';
-	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
+	import Icon from './Icon.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
+
+	const principleIcons = ['camera-free', 'local-data', 'peace-at-home'];
 
 	let name = $state('');
 	let contact = $state('');
@@ -60,41 +64,65 @@
 <section class="section section--sand who" id={sectionIds.who} aria-labelledby="who-title">
 	<div class="container">
 		<h2 id="who-title">{t.who.title}</h2>
-		<p class="who__headline">{t.who.headline}</p>
 
-		<div class="who__story">
-			{#each t.who.paragraphs as paragraph (paragraph)}
-				<p>{paragraph}</p>
-			{/each}
+		<div class="who__top">
+			<div class="who__lead">
+				<p class="who__headline">{t.who.headline}</p>
+				<span class="who__rule" aria-hidden="true"></span>
+				<ul class="who__stats">
+					{#each t.who.stats as stat (stat.value)}
+						<li class="card stat-tile">
+							<span class="stat-tile__value">{stat.value}</span>
+							<span class="stat-tile__label">{stat.label}</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+
+			<div class="card story-card">
+				<div class="who__story">
+					{#each t.who.paragraphs as paragraph (paragraph)}
+						<p>{paragraph}</p>
+					{/each}
+				</div>
+				<p class="mono story-card__made">{t.who.madeIn}</p>
+			</div>
 		</div>
-
-		<h3 class="who__sub">{t.who.principlesTitle}</h3>
-		<ul class="principles">
-			{#each t.who.principles as item (item.title)}
-				<li class="card principle">
-					<h4>{item.title}</h4>
-					<p>{item.text}</p>
-				</li>
-			{/each}
-		</ul>
 
 		<h3 class="who__sub">{t.who.foundersLabel}</h3>
 		<ul class="founders">
 			{#each t.who.founders as founder (founder.name)}
-				<li class="card founder">
+				<li class="card card--lift founder">
 					<div class="founder__photo">
-						<PhotoPlaceholder label={founder.photoLabel} ratio="4 / 5" compact />
+						<img
+							src={asset(founder.image as AssetPath)}
+							alt={founder.photoAlt}
+							width="640"
+							height="800"
+							loading="lazy"
+							decoding="async"
+						/>
 					</div>
 					<div class="founder__body">
 						<h4 class="founder__name">{founder.name}</h4>
 						<p class="mono founder__role">{founder.role}</p>
+						<p class="mono founder__highlight">{founder.highlight}</p>
 						<p class="founder__bio">{founder.bio}</p>
 					</div>
 				</li>
 			{/each}
 		</ul>
 
-		<p class="mono who__made">{t.who.madeIn}</p>
+		<h3 class="who__sub">{t.who.principlesTitle}</h3>
+		<ul class="principles">
+			{#each t.who.principles as item, index (item.title)}
+				<li class="card principle">
+					<Icon name={principleIcons[index] ?? 'peace-at-home'} size={40} />
+					<h4>{item.title}</h4>
+					<p>{item.text}</p>
+				</li>
+			{/each}
+		</ul>
 
 		<div class="contact" id={sectionIds.contact}>
 			<div class="contact__aside">
@@ -212,32 +240,156 @@
 </section>
 
 <style>
+	.who__top {
+		display: grid;
+		gap: var(--space-6);
+		margin-top: var(--space-5);
+		align-items: start;
+	}
+
+	.who__lead {
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+	}
+
 	.who__headline {
-		margin-top: var(--space-4);
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(1.375rem, 1.15rem + 1.1vw, 1.875rem);
+		line-height: 1.25;
+		color: var(--color-charcoal);
+		max-width: 28ch;
+	}
+
+	.who__rule {
+		display: block;
+		width: 48px;
+		height: 4px;
+		border-radius: var(--radius-pill);
+		background: var(--color-ochre);
+	}
+
+	.who__stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.stat-tile {
+		display: grid;
+		gap: 4px;
+		padding: var(--space-4);
+		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
+	}
+
+	.stat-tile__value {
 		font-family: var(--font-display);
 		font-weight: 700;
 		font-size: 1.375rem;
-		line-height: 1.3;
-		color: var(--color-charcoal);
-		max-width: 54ch;
+		line-height: 1.2;
+		color: var(--color-teal);
+	}
+
+	.stat-tile__label {
+		font-size: 0.875rem;
+		line-height: 1.35;
+		color: var(--color-olive);
+	}
+
+	.story-card {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-6);
+		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
 
 	.who__story {
 		display: grid;
 		gap: var(--space-4);
-		margin-top: var(--space-4);
-		max-width: 68ch;
-		color: var(--color-olive);
+		color: var(--color-charcoal);
+	}
+
+	.story-card__made {
+		padding-top: var(--space-3);
+		border-top: var(--border);
+		color: var(--color-teal);
 	}
 
 	.who__sub {
-		margin-top: var(--space-7);
+		margin-top: var(--space-8);
 		font-size: var(--text-caption);
 		font-family: var(--font-mono);
 		font-weight: 500;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--color-teal);
+	}
+
+	.founders {
+		display: grid;
+		gap: var(--space-5);
+		margin-top: var(--space-4);
+	}
+
+	.founder {
+		display: grid;
+		gap: var(--space-5);
+		padding: var(--space-6);
+		align-items: start;
+		box-shadow: 0 10px 24px rgba(27, 36, 34, 0.05);
+	}
+
+	.founder__photo {
+		width: 100%;
+		max-width: 220px;
+		aspect-ratio: 4 / 5;
+		border-radius: 14px;
+		overflow: hidden;
+		border: var(--border);
+		background: var(--color-sand);
+		box-shadow: 0 10px 24px rgba(27, 36, 34, 0.1);
+	}
+
+	.founder__photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		display: block;
+	}
+
+	.founder__body {
+		display: grid;
+		gap: var(--space-2);
+		align-content: start;
+	}
+
+	.founder__name {
+		font-size: 1.375rem;
+		line-height: 1.25;
+	}
+
+	.founder__role {
+		color: var(--color-teal);
+	}
+
+	.founder__highlight {
+		display: inline-block;
+		width: fit-content;
+		padding: 4px 10px;
+		border-radius: var(--radius-pill);
+		background: var(--color-sand);
+		border: var(--border);
+		font-size: 0.75rem;
+		color: var(--color-charcoal);
+		margin-block: 2px;
+	}
+
+	.founder__bio {
+		color: var(--color-olive);
+		font-size: var(--text-caption);
+		margin-top: var(--space-1);
 	}
 
 	.principles {
@@ -251,58 +403,18 @@
 		gap: var(--space-2);
 		align-content: start;
 		padding: var(--space-5);
+		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
 	}
 
 	.principle h4 {
 		font-size: 1.125rem;
 		line-height: 1.35;
+		margin-top: var(--space-1);
 	}
 
 	.principle p {
 		color: var(--color-olive);
 		font-size: var(--text-caption);
-	}
-
-	.founders {
-		display: grid;
-		gap: var(--space-5);
-		margin-top: var(--space-4);
-	}
-
-	.founder {
-		display: grid;
-		gap: var(--space-5);
-		padding: var(--space-5);
-		align-items: start;
-	}
-
-	.founder__photo {
-		width: 100%;
-		max-width: 160px;
-	}
-
-	.founder__body {
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.founder__name {
-		font-size: 1.25rem;
-		line-height: 1.3;
-	}
-
-	.founder__role {
-		color: var(--color-teal);
-	}
-
-	.founder__bio {
-		color: var(--color-olive);
-		font-size: var(--text-caption);
-	}
-
-	.who__made {
-		margin-top: var(--space-6);
-		color: var(--color-teal);
 	}
 
 	.contact {
@@ -361,6 +473,7 @@
 		border: var(--border);
 		border-radius: var(--radius-card);
 		padding: var(--space-6);
+		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
 
 	.draft-note {
@@ -453,13 +566,18 @@
 	}
 
 	@media (min-width: 900px) {
+		.who__top {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: var(--space-7);
+		}
+
 		.founders {
 			grid-template-columns: repeat(2, 1fr);
 			gap: var(--space-6);
 		}
 
 		.founder {
-			grid-template-columns: 140px 1fr;
+			grid-template-columns: 184px 1fr;
 			gap: var(--space-5);
 		}
 

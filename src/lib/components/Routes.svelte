@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import type { AssetPath } from '$app/types';
+	import { asset, resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
-	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
 	const contactHref = $derived(resolve('/[lang]', { lang }) + '/#' + sectionIds.contact);
@@ -31,8 +31,20 @@
 				</dl>
 
 				<div class="route__photos">
-					{#each t.routes.homePhotos as label (label)}
-						<PhotoPlaceholder {label} ratio="4 / 3" compact />
+					{#each t.routes.homeMedia as media (media.image)}
+						<figure class="route-media-card">
+							<div class="route-media-card__frame">
+								<img
+									src={asset(media.image as AssetPath)}
+									alt={media.alt}
+									width="960"
+									height="720"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<figcaption class="mono route-media-card__caption">{media.caption}</figcaption>
+						</figure>
 					{/each}
 				</div>
 
@@ -66,7 +78,21 @@
 				</dl>
 
 				<div class="route__photo-single">
-					<PhotoPlaceholder label={t.routes.carePhoto} ratio="16 / 9" compact />
+					<figure class="route-media-card route-media-card--wide">
+						<div class="route-media-card__frame route-media-card__frame--wide">
+							<img
+								src={asset(t.routes.careMedia.image as AssetPath)}
+								alt={t.routes.careMedia.alt}
+								width="1280"
+								height="720"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<figcaption class="mono route-media-card__caption">
+							{t.routes.careMedia.caption}
+						</figcaption>
+					</figure>
 				</div>
 
 				<div class="route__footer">
@@ -131,8 +157,42 @@
 
 	.route__photos {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1fr;
 		gap: var(--space-3);
+	}
+
+	.route-media-card {
+		background: var(--color-cream);
+		border: var(--border);
+		border-radius: var(--radius-control);
+		overflow: hidden;
+		display: grid;
+	}
+
+	.route-media-card__frame {
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background: var(--color-sand);
+	}
+
+	.route-media-card__frame--wide {
+		aspect-ratio: 16 / 9;
+	}
+
+	.route-media-card__frame img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.route-media-card__caption {
+		padding: 10px 12px;
+		background: var(--color-alabaster);
+		border-top: var(--border);
+		font-size: 0.75rem;
+		line-height: 1.35;
+		color: var(--color-charcoal);
 	}
 
 	.route__footer {
@@ -160,6 +220,12 @@
 		font-size: 0.875rem;
 		line-height: 1.3;
 		color: var(--color-charcoal);
+	}
+
+	@media (min-width: 520px) {
+		.route__photos {
+			grid-template-columns: 1fr 1fr;
+		}
 	}
 
 	@media (min-width: 900px) {

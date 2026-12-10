@@ -6,4 +6,4 @@ export { isLanguage, languages, languageNames, sectionIds } from './types';
 
 export const dictionaries: Record<Language, Dictionary> = { ro, en };
 
-export type { Dictionary, Language };
+export type { Dictionary, Language, WellnessProfile } from './types';

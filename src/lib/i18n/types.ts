@@ -22,6 +22,51 @@ export function isLanguage(value: string | undefined): value is Language {
 	return value === 'ro' || value === 'en';
 }
 
+export interface WellnessProfile {
+	id: 'a' | 'b';
+	tabLabel: string;
+	title: string;
+	tone: 'moss' | 'ochre';
+	score: number;
+	scoreLabel: string;
+	statusLabel: string;
+	deltaLabel: string;
+	summary: string;
+	gait: {
+		title: string;
+		value: string;
+		unit: string;
+		delta: string;
+		deltaTone: 'moss' | 'terracotta';
+		baselineLabel: string;
+		caption: string;
+		points: number[];
+		baselineValue: number;
+		xLabels: [string, string, string];
+	};
+	night: {
+		title: string;
+		value: string;
+		sleepDuration: string;
+		delta: string;
+		deltaTone: 'moss' | 'ochre';
+		baselineLabel: string;
+		caption: string;
+		bars: { day: string; count: number; elevated?: boolean }[];
+		baselineCount: number;
+	};
+	activityTitle: string;
+	activityDelta: string;
+	activityStates: {
+		label: string;
+		pct: number;
+		hours: string;
+		kind: 'active' | 'rest' | 'still' | 'away';
+	}[];
+	recommendationLabel: string;
+	recommendationText: string;
+}
+
 export interface Dictionary {
 	meta: {
 		title: string;
@@ -104,17 +149,8 @@ export interface Dictionary {
 		mockup: {
 			eyebrow: string;
 			residentBadge: string;
-			residentA: string;
-			residentB: string;
-			title: string;
-			metrics: { label: string; text: string; tone: 'ochre' | 'teal' | 'terracotta' }[];
-			activityStates: {
-				label: string;
-				pct: number;
-				kind: 'active' | 'rest' | 'still' | 'away';
-			}[];
-			recommendationLabel: string;
-			recommendationText: string;
+			periodBadge: string;
+			profiles: WellnessProfile[];
 			footerNote: string;
 		};
 	};
@@ -134,23 +170,31 @@ export interface Dictionary {
 		homeSubtitle: string;
 		homeItems: { label: string; text: string }[];
 		homePackages: string[];
-		homePhotos: string[];
+		homeMedia: { image: string; caption: string; alt: string }[];
 		homeCta: string;
 		careTitle: string;
 		careSubtitle: string;
 		careItems: { label: string; text: string }[];
 		carePackages: string[];
-		carePhoto: string;
+		careMedia: { image: string; caption: string; alt: string };
 		careCta: string;
 	};
 	who: {
 		title: string;
 		headline: string;
 		paragraphs: string[];
+		stats: { value: string; label: string }[];
 		principlesTitle: string;
 		principles: { title: string; text: string }[];
 		foundersLabel: string;
-		founders: { photoLabel: string; name: string; role: string; bio: string }[];
+		founders: {
+			image: string;
+			photoAlt: string;
+			name: string;
+			role: string;
+			highlight: string;
+			bio: string;
+		}[];
 		madeIn: string;
 		contactTitle: string;
 		contactIntro: string;
