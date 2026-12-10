@@ -4,7 +4,7 @@ export const en: Dictionary = {
 	meta: {
 		title: 'Lareon Sense · Senses a fall. Sees nothing.',
 		description:
-			'Radar in the room, no camera, nothing to wear. Lareon Sense detects falls and learns the daily routine of one or two seniors, at home or in private care homes. In a pilot with DAS Sibiu, 2026.',
+			'Radar in the room, no camera, nothing to wear. Lareon Sense detects falls and learns the daily routine of one or two seniors, at home or in private care homes. In a pilot with a care partner, 2026.',
 		langSwitchLabel: 'Switch language'
 	},
 	skipLink: 'Skip to content',
@@ -21,7 +21,7 @@ export const en: Dictionary = {
 	hero: {
 		title: 'Senses a fall. Sees nothing.',
 		sub: 'Radar in the room for one or two parents, no camera, nothing to wear. You get the alert on your phone.',
-		status: 'PILOT · 5 HOMES WITH DAS SIBIU · 2026',
+		status: 'PILOT · 5 HOMES · 2026',
 		primary: 'For parents at home',
 		secondary: 'For a care home',
 		anchorNoCameras: 'Fără camere',
@@ -171,7 +171,7 @@ export const en: Dictionary = {
 		founderRole: 'role',
 		madeIn: 'BLZ LABS SRL · Made in Sibiu',
 		dasText:
-			'The pilot runs with DAS Sibiu (Direcția de Asistență Socială), in the first 5 homes, in 2026.',
+			'The pilot runs with a care partner (to be named here), in the first 5 homes, in 2026.',
 		contactTitle: 'Talk to us',
 		contactIntro:
 			'For a parent at home, for a care home, or for a question. We answer within one working day.',
