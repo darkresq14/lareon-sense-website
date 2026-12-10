@@ -65,6 +65,8 @@ export const en: Dictionary = {
 			careAria:
 				'Animated 3D cutaway: senior care wing with single and double rooms, camera-free radar sensors, and an on-site Local Hub at the care station',
 			badgeLocal: '100% LOCAL · NO CLOUD',
+			homeFooterBadge: 'LOCAL HOME HUB · 0 CAMERAS',
+			careFooterBadge: 'ON-SITE HUB · 0 CAMERAS',
 			homeHub: 'HOME HUB · LOCAL',
 			homeHubSub: 'Data stays in the home',
 			homeBath: 'BATH · 0 CAMERAS',
@@ -324,8 +326,8 @@ export const en: Dictionary = {
 			},
 			{
 				image: 'products/home-living-calm.webp',
-				caption: 'At home, camera-free · The same everyday calm',
-				alt: 'Sunlit peaceful living room with a comfortable armchair, natural daylight, and warm home atmosphere'
+				caption: 'At home, camera-free · Discreet sensor in the room corner',
+				alt: 'Sunlit peaceful living room with a comfortable armchair and a discreet radar sensor mounted high in the room corner'
 			}
 		],
 		homeCta: 'Request a call',
@@ -361,27 +363,57 @@ export const en: Dictionary = {
 	who: {
 		title: 'Who we are',
 		headline: 'An invisible presence, born from a deeply personal concern.',
+		missionTitle: 'Our mission',
+		missionLead:
+			'To keep seniors safe and well-cared for with intelligent, non-intrusive radar monitoring.',
+		missionPillars: [
+			{
+				title: 'For families',
+				text: 'We provide the peace of mind that allows seniors to age gracefully and independently in the comfort of their own homes.'
+			},
+			{
+				title: 'For care facilities',
+				text: 'We support care teams with reliable, real-time alerts, empowering them to respond even faster and seamlessly maintain the highest standard of dignified care.'
+			}
+		],
 		paragraphs: [
-			'Our mission is to protect the peace of mind and independence of seniors through intelligent radar sensing: an invisible presence that watches over them.',
 			'We started Lareon Sense from a need we experience every day ourselves: wanting to know our parents are safe while letting them age gracefully and independently in the comfort of their own home. At the same time, we know how vital and demanding care work is in senior homes, so we are building a discreet ally for care teams that makes their work easier and supports a higher standard of care.'
 		],
 		stats: [
 			{ value: '25+ years', label: 'combined AI & engineering experience' },
 			{ value: '100% local', label: 'designed and built in Sibiu' }
 		],
-		principlesTitle: 'The principles we build by',
-		principles: [
+		valuesTitle: 'Our core values',
+		values: [
 			{
-				title: 'Uncompromising dignity',
-				text: 'No cameras and nothing to wear.'
+				title: 'Excellence',
+				text: 'We do things right and with intention, never compromising on quality standards.',
+				tone: 'teal'
 			},
 			{
-				title: 'True privacy',
-				text: 'Data stays at home, on the Home Hub.'
+				title: 'Responsibility',
+				text: 'Honest accountability to our families, our communities, and the seniors we serve.',
+				tone: 'moss'
 			},
 			{
-				title: 'Beside real people',
-				text: 'Designed with families and frontline care teams in mind.'
+				title: 'Security & Safety',
+				text: 'Real trust built on local data privacy and a relationship that feels safe.',
+				tone: 'teal'
+			},
+			{
+				title: 'Curiosity',
+				text: 'Curiosity drives creativity: we keep learning so we can keep building better care.',
+				tone: 'ochre'
+			},
+			{
+				title: 'Determination',
+				text: 'Seeing hard work through to completion, because meaningful care is never built halfway.',
+				tone: 'moss'
+			},
+			{
+				title: 'Kindness',
+				text: 'Bringing genuine warmth and dignity to every interaction, making the world a little kinder.',
+				tone: 'ochre'
 			}
 		],
 		foundersLabel: 'The people behind Lareon Sense',

@@ -120,6 +120,8 @@ export interface Dictionary {
 			homeAria: string;
 			careAria: string;
 			badgeLocal: string;
+			homeFooterBadge: string;
+			careFooterBadge: string;
 			homeHub: string;
 			homeHubSub: string;
 			homeBath: string;
@@ -182,10 +184,13 @@ export interface Dictionary {
 	who: {
 		title: string;
 		headline: string;
+		missionTitle: string;
+		missionLead: string;
+		missionPillars: { title: string; text: string }[];
 		paragraphs: string[];
 		stats: { value: string; label: string }[];
-		principlesTitle: string;
-		principles: { title: string; text: string }[];
+		valuesTitle: string;
+		values: { title: string; text: string; tone: 'teal' | 'ochre' | 'moss' }[];
 		foundersLabel: string;
 		founders: {
 			image: string;

@@ -65,6 +65,8 @@ export const ro: Dictionary = {
 			careAria:
 				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere și Hub Local la stația de îngrijire',
 			badgeLocal: '100% LOCAL · FĂRĂ CLOUD',
+			homeFooterBadge: 'HOME HUB LOCAL · 0 CAMERE',
+			careFooterBadge: 'HUB LOCAL · 0 CAMERE',
 			homeHub: 'HOME HUB · LOCAL',
 			homeHubSub: 'Datele rămân în casă',
 			homeBath: 'BAIE · 0 CAMERE',
@@ -325,8 +327,8 @@ export const ro: Dictionary = {
 			},
 			{
 				image: 'products/home-living-calm.webp',
-				caption: 'Acasă, fără camere · Aceeași liniște zilnică',
-				alt: 'Sufragerie luminoasă și liniștită cu fotoliu confortabil, lumină naturală și atmosferă caldă de acasă'
+				caption: 'Acasă, fără camere · Senzor discret în colțul camerei',
+				alt: 'Sufragerie luminoasă și liniștită cu fotoliu confortabil și un senzor radar discret montat în colțul superior al camerei'
 			}
 		],
 		homeCta: 'Solicită un apel',
@@ -362,27 +364,57 @@ export const ro: Dictionary = {
 	who: {
 		title: 'Cine suntem',
 		headline: 'O prezență invizibilă, născută dintr-o grijă foarte personală.',
+		missionTitle: 'Misiunea noastră',
+		missionLead:
+			'Să protejăm liniștea și independența seniorilor prin monitorizare radar inteligentă: o prezență invizibilă care le poartă de grijă.',
+		missionPillars: [
+			{
+				title: 'Pentru familii',
+				text: 'Oferim siguranța necesară care le permite seniorilor să îmbătrânească armonios și independent, în confortul propriei case.'
+			},
+			{
+				title: 'Pentru cămine',
+				text: 'Suntem un aliat pentru echipe, oferindu-le date în timp real, care le facilitează intervenții și mai rapide, ajutându-le să reducă riscurile și să mențină un standard superior de îngrijire.'
+			}
+		],
 		paragraphs: [
-			'Misiunea noastră este să protejăm liniștea și independența seniorilor prin monitorizare radar inteligentă: o prezență invizibilă care le poartă de grijă.',
 			'Am pornit Lareon Sense dintr-o nevoie pe care o trăim și noi zi de zi: vrem să știm că părinții noștri sunt în siguranță, lăsându-i să îmbătrânească armonios și independent, în confortul propriei case. În același timp, știm cât de importantă și solicitantă este grija pentru seniori în cămine. De aceea construim un aliat discret pentru echipele de îngrijire, care să le facă munca mai ușoară și să le sprijine în menținerea unui standard superior de îngrijire.'
 		],
 		stats: [
 			{ value: '25+ ani', label: 'experiență combinată în AI și inginerie' },
 			{ value: '100% local', label: 'proiectat și construit în Sibiu' }
 		],
-		principlesTitle: 'Principiile după care construim',
-		principles: [
+		valuesTitle: 'Valorile noastre',
+		values: [
 			{
-				title: 'Demnitate fără compromis',
-				text: 'Fără camere video și fără nimic de purtat.'
+				title: 'Excelență',
+				text: 'Facem lucrurile temeinic și cu intenție, fără compromisuri la standardul de calitate.',
+				tone: 'teal'
 			},
 			{
-				title: 'Intimitate reală',
-				text: 'Datele rămân acasă, pe Home Hub.'
+				title: 'Responsabilitate',
+				text: 'Ne asumăm onest grija față de familii, comunități și seniorii pe care îi protejăm.',
+				tone: 'moss'
 			},
 			{
-				title: 'Alături de oameni',
-				text: 'Proiectat cu gândul la familii și la echipele de îngrijire din teren.'
+				title: 'Siguranță și confidențialitate',
+				text: 'Construim relații de încredere reală, cu date protejate local și respect deplin.',
+				tone: 'teal'
+			},
+			{
+				title: 'Curiozitate',
+				text: 'Învățăm constant și căutăm mereu soluții mai bune pentru provocări reale.',
+				tone: 'ochre'
+			},
+			{
+				title: 'Determinare',
+				text: 'Ducem proiectele grele până la capăt, transformând tehnologia complexă într-un sprijin simplu, zi de zi.',
+				tone: 'moss'
+			},
+			{
+				title: 'Bunătate',
+				text: 'Punem empatie și căldură umană în fiecare decizie, pentru o lume un pic mai blândă.',
+				tone: 'ochre'
 			}
 		],
 		foundersLabel: 'Oamenii din spatele Lareon Sense',

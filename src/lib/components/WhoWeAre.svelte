@@ -4,11 +4,8 @@
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import { tick } from 'svelte';
-	import Icon from './Icon.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
-
-	const principleIcons = ['camera-free', 'local-data', 'peace-at-home'];
 
 	let name = $state('');
 	let contact = $state('');
@@ -80,6 +77,19 @@
 			</div>
 
 			<div class="card story-card">
+				<div class="mission-block">
+					<p class="mono mission-block__eyebrow">{t.who.missionTitle}</p>
+					<p class="mission-block__lead">{t.who.missionLead}</p>
+					<ul class="mission-pillars">
+						{#each t.who.missionPillars as pillar (pillar.title)}
+							<li class="mission-pillar">
+								<h4>{pillar.title}</h4>
+								<p>{pillar.text}</p>
+							</li>
+						{/each}
+					</ul>
+				</div>
+
 				<div class="who__story">
 					{#each t.who.paragraphs as paragraph (paragraph)}
 						<p>{paragraph}</p>
@@ -113,12 +123,14 @@
 			{/each}
 		</ul>
 
-		<h3 class="who__sub">{t.who.principlesTitle}</h3>
-		<ul class="principles">
-			{#each t.who.principles as item, index (item.title)}
-				<li class="card principle">
-					<Icon name={principleIcons[index] ?? 'peace-at-home'} size={40} />
-					<h4>{item.title}</h4>
+		<h3 class="who__sub">{t.who.valuesTitle}</h3>
+		<ul class="values">
+			{#each t.who.values as item (item.title)}
+				<li class="card value-card">
+					<div class="value-card__head">
+						<span class="value-dot value-dot--{item.tone}" aria-hidden="true"></span>
+						<h4>{item.title}</h4>
+					</div>
 					<p>{item.text}</p>
 				</li>
 			{/each}
@@ -299,14 +311,60 @@
 
 	.story-card {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-5);
 		padding: var(--space-6);
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
+	}
+
+	.mission-block {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.mission-block__eyebrow {
+		color: var(--color-teal);
+	}
+
+	.mission-block__lead {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.1875rem;
+		line-height: 1.4;
+		color: var(--color-charcoal);
+	}
+
+	.mission-pillars {
+		display: grid;
+		gap: var(--space-3);
+		margin-top: var(--space-1);
+	}
+
+	.mission-pillar {
+		display: grid;
+		gap: 4px;
+		padding: var(--space-4);
+		background: var(--color-cream);
+		border: var(--border);
+		border-radius: var(--radius-control);
+	}
+
+	.mission-pillar h4 {
+		font-size: 1rem;
+		line-height: 1.3;
+		color: var(--color-teal);
+	}
+
+	.mission-pillar p {
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--color-olive);
 	}
 
 	.who__story {
 		display: grid;
 		gap: var(--space-4);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 		color: var(--color-charcoal);
 	}
 
@@ -392,13 +450,13 @@
 		margin-top: var(--space-1);
 	}
 
-	.principles {
+	.values {
 		display: grid;
 		gap: var(--space-4);
 		margin-top: var(--space-4);
 	}
 
-	.principle {
+	.value-card {
 		display: grid;
 		gap: var(--space-2);
 		align-content: start;
@@ -406,13 +464,38 @@
 		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
 	}
 
-	.principle h4 {
-		font-size: 1.125rem;
-		line-height: 1.35;
-		margin-top: var(--space-1);
+	.value-card__head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
 	}
 
-	.principle p {
+	.value-card__head h4 {
+		font-size: 1.125rem;
+		line-height: 1.35;
+	}
+
+	.value-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		flex: none;
+	}
+
+	.value-dot--teal {
+		background: var(--color-teal);
+	}
+
+	.value-dot--moss {
+		background: var(--color-moss);
+	}
+
+	.value-dot--ochre {
+		background: var(--color-ochre);
+	}
+
+	.value-card p {
+		padding-left: 22px;
 		color: var(--color-olive);
 		font-size: var(--text-caption);
 	}
@@ -559,9 +642,13 @@
 		color: var(--color-olive);
 	}
 
-	@media (min-width: 760px) {
-		.principles {
-			grid-template-columns: repeat(3, 1fr);
+	@media (min-width: 640px) {
+		.mission-pillars {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.values {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
@@ -579,6 +666,10 @@
 		.founder {
 			grid-template-columns: 184px 1fr;
 			gap: var(--space-5);
+		}
+
+		.values {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
 		.contact {

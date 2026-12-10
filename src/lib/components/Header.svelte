@@ -210,9 +210,14 @@
 			scroll-padding-top: calc(var(--header-height-desktop) + 16px);
 		}
 
-		.nav,
-		.header__cta {
+		.nav {
 			display: block;
+		}
+
+		.header__cta {
+			display: inline-flex;
+			white-space: nowrap;
+			text-align: center;
 		}
 
 		.menu-button,

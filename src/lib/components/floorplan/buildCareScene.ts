@@ -314,9 +314,7 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 			baseElevation: 0.6
 		},
 		labelAnchors: {
-			hub: new THREE.Vector3(4.15, 1.38, 1.88),
 			doubleRoom: new THREE.Vector3(-3.2, 1.75, -1.3),
-			privacy: new THREE.Vector3(-3.85, 1.48, 1.95),
 			alert: new THREE.Vector3(4.32, 1.52, -0.92)
 		},
 		update

@@ -267,9 +267,7 @@ export function buildHomeScene(THREE: THREE): FloorplanSceneResult {
 		},
 		labelAnchors: {
 			hub: new THREE.Vector3(hubPos.x - 0.12, 1.18, hubPos.z + 0.15),
-			bath: new THREE.Vector3(-3.05, 1.58, -2.1),
-			dad: new THREE.Vector3(dadPos.x + 0.18, 1.72, dadPos.z - 0.12),
-			mum: new THREE.Vector3(mumPos.x + 0.12, 1.48, mumPos.z + 0.1)
+			bath: new THREE.Vector3(-3.05, 1.58, -2.1)
 		},
 		update
 	};
