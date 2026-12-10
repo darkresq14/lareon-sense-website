@@ -25,3 +25,7 @@ vite.config.ts.timestamp-*
 
 # Local screenshot tooling output
 scripts/shots
+
+# Impeccable local state
+.impeccable/config.local.json
+.impeccable/hook.cache.json
