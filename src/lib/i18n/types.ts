@@ -47,6 +47,17 @@ export interface Dictionary {
 		anchorNoCameras: string;
 		anchorLocalData: string;
 		videoLabel: string;
+		sceneAlt: string;
+		pillNoImages: string;
+		pillDad: string;
+		pillMum: string;
+		pillDadShort: string;
+		pillMumShort: string;
+		phoneTime: string;
+		phoneAgo: string;
+		phoneHeadline: string;
+		phoneDad: string;
+		phoneMum: string;
 		pause: string;
 		play: string;
 	};
