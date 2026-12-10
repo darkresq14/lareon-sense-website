@@ -4,13 +4,17 @@
 	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
-	const contactHref = $derived(`/${lang}/#{sectionIds.contact}`);
+	const contactHref = $derived(`/${lang}/#${sectionIds.contact}`);
 </script>
 
 <section class="section routes" aria-label="{t.routes.homeTitle} · {t.routes.careTitle}">
 	<div class="container">
 		<div class="routes__grid">
-			<article class="card card--lift route" aria-labelledby="route-home-title">
+			<article
+				id={sectionIds.home}
+				class="card card--lift route"
+				aria-labelledby="route-home-title"
+			>
 				<h2 class="route__title" id="route-home-title">{t.routes.homeTitle}</h2>
 				<dl class="route__list">
 					{#each t.routes.homeItems as item (item.label)}
@@ -31,7 +35,11 @@
 				<a class="button button--secondary" href={contactHref}>{t.routes.cta}</a>
 			</article>
 
-			<article class="card card--lift route" aria-labelledby="route-care-title">
+			<article
+				id={sectionIds.care}
+				class="card card--lift route"
+				aria-labelledby="route-care-title"
+			>
 				<h2 class="route__title" id="route-care-title">{t.routes.careTitle}</h2>
 				<dl class="route__list">
 					{#each t.routes.careItems as item (item.label)}

@@ -9,7 +9,6 @@
 	import WhoWeAre from '#lib/components/WhoWeAre.svelte';
 	import Faq from '#lib/components/Faq.svelte';
 	import Footer from '#lib/components/Footer.svelte';
-	import { sectionIds } from '#lib/i18n';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
