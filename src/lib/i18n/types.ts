@@ -188,6 +188,7 @@ export interface Dictionary {
 		missionLead: string;
 		missionPillars: { title: string; text: string }[];
 		paragraphs: string[];
+		quoteSignature: string;
 		stats: { value: string; label: string }[];
 		valuesTitle: string;
 		values: { title: string; text: string; tone: 'teal' | 'ochre' | 'moss' }[];

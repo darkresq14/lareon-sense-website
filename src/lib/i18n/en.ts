@@ -379,6 +379,7 @@ export const en: Dictionary = {
 		paragraphs: [
 			'We started Lareon Sense from a need we experience every day ourselves: wanting to know our parents are safe while letting them age gracefully and independently in the comfort of their own home. At the same time, we know how vital and demanding care work is in senior homes, so we are building a discreet ally for care teams that makes their work easier and supports a higher standard of care.'
 		],
+		quoteSignature: 'Mihaela-Daniela & Răzvan Bielz · Co-Founders, Lareon Sense',
 		stats: [
 			{ value: '25+ years', label: 'combined AI & engineering experience' },
 			{ value: '100% local', label: 'designed and built in Sibiu' }
@@ -396,23 +397,8 @@ export const en: Dictionary = {
 				tone: 'moss'
 			},
 			{
-				title: 'Security & Safety',
-				text: 'Real trust built on local data privacy and a relationship that feels safe.',
-				tone: 'teal'
-			},
-			{
-				title: 'Curiosity',
-				text: 'Curiosity drives creativity: we keep learning so we can keep building better care.',
-				tone: 'ochre'
-			},
-			{
-				title: 'Determination',
-				text: 'Seeing hard work through to completion, because meaningful care is never built halfway.',
-				tone: 'moss'
-			},
-			{
-				title: 'Kindness',
-				text: 'Bringing genuine warmth and dignity to every interaction, making the world a little kinder.',
+				title: 'Empathy',
+				text: 'We bring genuine warmth, kindness, and dignity to every decision, making care feel truly human.',
 				tone: 'ochre'
 			}
 		],

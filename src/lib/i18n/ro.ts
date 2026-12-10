@@ -380,6 +380,7 @@ export const ro: Dictionary = {
 		paragraphs: [
 			'Am pornit Lareon Sense dintr-o nevoie pe care o trăim și noi zi de zi: vrem să știm că părinții noștri sunt în siguranță, lăsându-i să îmbătrânească armonios și independent, în confortul propriei case. În același timp, știm cât de importantă și solicitantă este grija pentru seniori în cămine. De aceea construim un aliat discret pentru echipele de îngrijire, care să le facă munca mai ușoară și să le sprijine în menținerea unui standard superior de îngrijire.'
 		],
+		quoteSignature: 'Mihaela-Daniela și Răzvan Bielz · Fondatori Lareon Sense',
 		stats: [
 			{ value: '25+ ani', label: 'experiență combinată în AI și inginerie' },
 			{ value: '100% local', label: 'proiectat și construit în Sibiu' }
@@ -397,23 +398,8 @@ export const ro: Dictionary = {
 				tone: 'moss'
 			},
 			{
-				title: 'Siguranță și confidențialitate',
-				text: 'Construim relații de încredere reală, cu date protejate local și respect deplin.',
-				tone: 'teal'
-			},
-			{
-				title: 'Curiozitate',
-				text: 'Învățăm constant și căutăm mereu soluții mai bune pentru provocări reale.',
-				tone: 'ochre'
-			},
-			{
-				title: 'Determinare',
-				text: 'Ducem proiectele grele până la capăt, transformând tehnologia complexă într-un sprijin simplu, zi de zi.',
-				tone: 'moss'
-			},
-			{
-				title: 'Bunătate',
-				text: 'Punem empatie și căldură umană în fiecare decizie, pentru o lume un pic mai blândă.',
+				title: 'Empatie',
+				text: 'Punem căldură umană, grijă și respect în fiecare decizie, pentru o lume un pic mai blândă.',
 				tone: 'ochre'
 			}
 		],

@@ -76,30 +76,57 @@
 				</ul>
 			</div>
 
-			<div class="card story-card">
-				<div class="mission-block">
-					<p class="mono mission-block__eyebrow">{t.who.missionTitle}</p>
-					<p class="mission-block__lead">{t.who.missionLead}</p>
-					<ul class="mission-pillars">
-						{#each t.who.missionPillars as pillar (pillar.title)}
-							<li class="mission-pillar">
+			<div class="card mission-card">
+				<p class="mono mission-card__eyebrow">{t.who.missionTitle}</p>
+				<p class="mission-card__lead">{t.who.missionLead}</p>
+				<ul class="mission-pillars">
+					{#each t.who.missionPillars as pillar, index (pillar.title)}
+						<li class="mission-pillar">
+							<div class="mission-pillar__head">
+								<span
+									class="pillar-dot"
+									class:pillar-dot--teal={index === 0}
+									class:pillar-dot--ochre={index === 1}
+									aria-hidden="true"
+								></span>
 								<h4>{pillar.title}</h4>
-								<p>{pillar.text}</p>
-							</li>
-						{/each}
-					</ul>
-				</div>
-
-				<div class="who__story">
-					{#each t.who.paragraphs as paragraph (paragraph)}
-						<p>{paragraph}</p>
+							</div>
+							<p>{pillar.text}</p>
+						</li>
 					{/each}
-				</div>
-				<p class="mono story-card__made">{t.who.madeIn}</p>
+				</ul>
 			</div>
 		</div>
 
 		<h3 class="who__sub">{t.who.foundersLabel}</h3>
+
+		<figure class="founder-quote">
+			<div class="founder-quote__body">
+				<svg
+					class="founder-quote__mark"
+					viewBox="0 0 36 28"
+					width="32"
+					height="25"
+					fill="none"
+					aria-hidden="true"
+				>
+					<path
+						d="M14.4 2.4C8.2 5.6 4.4 10.7 4.4 16.6c0 4.6 3.1 8.2 7.2 8.2 3.6 0 6.4-2.7 6.4-6.3 0-3.4-2.6-6-5.9-6-0.7 0-1.4 0.1-2 0.3 0.7-3.4 2.8-6.4 6.2-8.4L14.4 2.4Zm17.6 0C25.8 5.6 22 10.7 22 16.6c0 4.6 3.1 8.2 7.2 8.2 3.6 0 6.4-2.7 6.4-6.3 0-3.4-2.6-6-5.9-6-0.7 0-1.4 0.1-2 0.3 0.7-3.4 2.8-6.4 6.2-8.4L32 2.4Z"
+						fill="#D39B38"
+					/>
+				</svg>
+				<blockquote class="founder-quote__text">
+					{#each t.who.paragraphs as paragraph (paragraph)}
+						<p>{paragraph}</p>
+					{/each}
+				</blockquote>
+			</div>
+			<figcaption class="founder-quote__footer">
+				<span class="mono founder-quote__sig">{t.who.quoteSignature}</span>
+				<span class="mono founder-quote__made">{t.who.madeIn}</span>
+			</figcaption>
+		</figure>
+
 		<ul class="founders">
 			{#each t.who.founders as founder (founder.name)}
 				<li class="card card--lift founder">
@@ -309,43 +336,59 @@
 		color: var(--color-olive);
 	}
 
-	.story-card {
+	.mission-card {
 		display: grid;
-		gap: var(--space-5);
+		gap: var(--space-3);
 		padding: var(--space-6);
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
 
-	.mission-block {
-		display: grid;
-		gap: var(--space-3);
-	}
-
-	.mission-block__eyebrow {
+	.mission-card__eyebrow {
 		color: var(--color-teal);
 	}
 
-	.mission-block__lead {
+	.mission-card__lead {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 1.1875rem;
-		line-height: 1.4;
+		font-size: 1.25rem;
+		line-height: 1.38;
 		color: var(--color-charcoal);
 	}
 
 	.mission-pillars {
 		display: grid;
 		gap: var(--space-3);
-		margin-top: var(--space-1);
+		margin-top: var(--space-2);
 	}
 
 	.mission-pillar {
 		display: grid;
-		gap: 4px;
+		gap: 6px;
 		padding: var(--space-4);
 		background: var(--color-cream);
 		border: var(--border);
 		border-radius: var(--radius-control);
+	}
+
+	.mission-pillar__head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.pillar-dot {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		flex: none;
+	}
+
+	.pillar-dot--teal {
+		background: var(--color-teal);
+	}
+
+	.pillar-dot--ochre {
+		background: var(--color-ochre);
 	}
 
 	.mission-pillar h4 {
@@ -360,20 +403,6 @@
 		color: var(--color-olive);
 	}
 
-	.who__story {
-		display: grid;
-		gap: var(--space-4);
-		padding-top: var(--space-4);
-		border-top: var(--border);
-		color: var(--color-charcoal);
-	}
-
-	.story-card__made {
-		padding-top: var(--space-3);
-		border-top: var(--border);
-		color: var(--color-teal);
-	}
-
 	.who__sub {
 		margin-top: var(--space-8);
 		font-size: var(--text-caption);
@@ -384,10 +413,58 @@
 		color: var(--color-teal);
 	}
 
+	.founder-quote {
+		display: grid;
+		gap: var(--space-4);
+		margin-top: var(--space-4);
+		padding: var(--space-6);
+		background: var(--color-cream);
+		border: 1px solid #d39b38;
+		border-radius: var(--radius-card);
+		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
+	}
+
+	.founder-quote__mark {
+		flex: none;
+	}
+
+	.founder-quote__body {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.founder-quote__text {
+		margin: 0;
+		display: grid;
+		gap: var(--space-3);
+		font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+		line-height: 1.65;
+		color: var(--color-charcoal);
+		max-width: 70ch;
+	}
+
+	.founder-quote__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-2) var(--space-4);
+		padding-top: var(--space-3);
+		border-top: var(--border);
+	}
+
+	.founder-quote__sig {
+		color: var(--color-charcoal);
+	}
+
+	.founder-quote__made {
+		color: var(--color-teal);
+	}
+
 	.founders {
 		display: grid;
 		gap: var(--space-5);
-		margin-top: var(--space-4);
+		margin-top: var(--space-5);
 	}
 
 	.founder {
@@ -647,8 +724,20 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
+		.founder-quote {
+			padding: var(--space-7);
+		}
+
+		.founder-quote__body {
+			grid-template-columns: auto 1fr;
+			gap: var(--space-5);
+			align-items: start;
+		}
+	}
+
+	@media (min-width: 760px) {
 		.values {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 
@@ -666,10 +755,6 @@
 		.founder {
 			grid-template-columns: 184px 1fr;
 			gap: var(--space-5);
-		}
-
-		.values {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
 		.contact {
