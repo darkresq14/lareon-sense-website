@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import type { Dictionary } from '#lib/i18n';
 
 	let { t }: { t: Dictionary } = $props();
@@ -16,7 +17,7 @@
 		<div class="hero-camera">
 			<img
 				class="hero-room-img"
-				src="/hero/hero-room-base.webp"
+				src={asset('hero/hero-room-base.webp')}
 				width="1600"
 				height="1000"
 				alt={t.hero.sceneAlt}
@@ -25,7 +26,7 @@
 			/>
 			<img
 				class="hero-tail"
-				src="/hero/hero-tail.png"
+				src={asset('hero/hero-tail.png')}
 				width="68"
 				height="98"
 				alt=""

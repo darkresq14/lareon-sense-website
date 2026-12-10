@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import HeroMedia from './HeroMedia.svelte';
@@ -13,10 +14,16 @@
 			<p class="lede">{t.hero.sub}</p>
 
 			<div class="hero__actions">
-				<a class="button button--primary" href="/{lang}/#{sectionIds.home}">
+				<a
+					class="button button--primary"
+					href={resolve('/[lang]', { lang }) + '/#' + sectionIds.contact}
+				>
 					{t.hero.primary}
 				</a>
-				<a class="button button--secondary" href="/{lang}/#{sectionIds.care}">
+				<a
+					class="button button--secondary"
+					href={resolve('/[lang]', { lang }) + '/#' + sectionIds.contact}
+				>
 					{t.hero.secondary}
 				</a>
 			</div>

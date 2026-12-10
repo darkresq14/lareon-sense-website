@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import type { Snippet } from 'svelte';
 	import { sectionIds } from '#lib/i18n';
 	import type { Dictionary, Language } from '#lib/i18n';
@@ -12,7 +13,7 @@
 		{ id: sectionIds.how, label: t.nav.how },
 		{ id: sectionIds.who, label: t.nav.who }
 	]);
-	const talkHref = $derived(`/${lang}/#{sectionIds.contact}`);
+	const talkHref = $derived(resolve('/[lang]', { lang }) + '/#' + sectionIds.contact);
 
 	let menuOpen = $state(false);
 	let menuButton: HTMLButtonElement | undefined = $state();
@@ -39,15 +40,19 @@
 
 <header class="header">
 	<div class="container header__row">
-		<a class="brand" href="/{lang}/">
-			<img src="/brand/lareon-sense-logo.svg" width="36" height="36" alt="" />
+		<a class="brand" href={resolve('/[lang]', { lang }) + '/'}>
+			<img src={asset('brand/lareon-sense-logo.svg')} width="36" height="36" alt="" />
 			<span>Lareon Sense</span>
 		</a>
 
 		<nav class="nav" aria-label={t.nav.mainLabel}>
 			<ul class="nav__list">
 				{#each navItems as item (item.id)}
-					<li><a class="nav__link" href="/{lang}/#{item.id}">{item.label}</a></li>
+					<li>
+						<a class="nav__link" href={resolve('/[lang]', { lang }) + '/#' + item.id}>
+							{item.label}
+						</a>
+					</li>
 				{/each}
 			</ul>
 		</nav>
@@ -88,7 +93,11 @@
 		<nav aria-label={t.nav.mainLabel}>
 			<ul>
 				{#each navItems as item (item.id)}
-					<li><a href="/{lang}/#{item.id}" onclick={closeMenu}>{item.label}</a></li>
+					<li>
+						<a href={resolve('/[lang]', { lang }) + '/#' + item.id} onclick={closeMenu}>
+							{item.label}
+						</a>
+					</li>
 				{/each}
 				<li>
 					<a class="button button--primary" href={talkHref} onclick={closeMenu}>{t.nav.talk}</a>

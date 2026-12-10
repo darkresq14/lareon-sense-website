@@ -1,4 +1,6 @@
 <script lang="ts">
+	import type { AssetPath } from '$app/types';
+	import { asset, resolve } from '$app/paths';
 	// Brand badge icon from the brand book (static/brand). Decorative by default.
 	let {
 		name,
@@ -9,7 +11,7 @@
 
 <img
 	class={klass}
-	src="/brand/icon-{name}.svg"
+	src={asset(`brand/icon-${name}.svg` as AssetPath)}
 	width={size}
 	height={size}
 	alt=""

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { languageNames, languages } from '#lib/i18n';
 	import type { Language } from '#lib/i18n';
@@ -22,7 +23,7 @@
 			{#each languages as code (code)}
 				<li>
 					<a
-						href="/{code}/{hash}"
+						href={resolve('/[lang]', { lang: code }) + '/' + hash}
 						onfocus={() => (hash = window.location.hash)}
 						onmouseenter={() => (hash = window.location.hash)}
 						hreflang={code}
@@ -42,7 +43,7 @@
 			{#each languages as code (code)}
 				<li>
 					<a
-						href="/{code}/{hash}"
+						href={resolve('/[lang]', { lang: code }) + '/' + hash}
 						onfocus={() => (hash = window.location.hash)}
 						onmouseenter={() => (hash = window.location.hash)}
 						hreflang={code}
