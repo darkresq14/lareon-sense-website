@@ -32,7 +32,7 @@
 			</ul>
 
 			<p class="status">
-				<span class="status__label" lang="en">Status</span>
+				<span class="status__label">Status</span>
 				<span class="mono">{t.hero.status}</span>
 			</p>
 		</div>

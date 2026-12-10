@@ -14,7 +14,7 @@ A calm, light, warm page that reads like a care brand and proves itself with eng
 |---|---|---|
 | Who the first site is for | Adult children of seniors (in Romania and abroad) and private care homes. The brand book's "young parents" and "privacy architect" personas are out. | Deck v38 is seniors only. Mixed personas dilute the page. |
 | Headline type | Plus Jakarta Sans 700, as the brand book says. No serif. | Keeps one identity with deck and app. |
-| Hero media | A still room photo with a soft radar arc and a phone notification mock. No video in v1. | Nothing is deployed yet, so there is nothing real to film. A loop also fights "less loaded". Video can come after the pilot. |
+| Hero media | Localized live SvelteKit composition over a Pitch-Deck-v38-style editorial illustration (`1600×1000`): two seniors at home + awake wagging-tail Yorkie (no radar label on the pet), high-wall Sensor Node, soft downward Teal radar sweep + Teal/Ochre rings + solid Alabaster pills, and a timeless `09:40` dual-parent phone card. | Shows Lareon Sense's core two-resident differentiation immediately in RO and EN with crisp responsive text (~190 KB assets vs duplicate videos). Real pilot video can follow after deployment. |
 | Lead with | Independence and a quiet daily routine. Falls second. | Fear as the opener reads like an alarm company. The brand's archetype is the quiet guardian. |
 | Status | Said plainly under the hero: pilot stage, 5 homes with DAS Sibiu, 2026. | "Request a pilot" alone reads as a shipping product. |
 | Language | RO and EN, switch visible in the header, not only the footer. | Diaspora visitors land on the wrong version otherwise. |
@@ -70,7 +70,7 @@ Daniela's summary stands: **less loaded, simple, modern.** Nine blocks, one colu
 
 1. **Header.** Wordmark, four links (For home, For care homes, How it works, Who we are), a visible RO/EN switch, one Teal button "Talk to us". Sticky, Alabaster, 1px sand rule, ≤64px on mobile.
 
-2. **Hero.** One plain sentence that names the category. Draft EN: **"Senses a fall. Sees nothing."** RO: **"Simte o cădere. Nu vede nimic."** Subline: "Radar in the room, no camera, nothing to wear. You get the alert on your phone." Status line in mono: "PILOT · 5 HOMES WITH DAS SIBIU · 2026". Two buttons: "For a parent at home" (primary), "For a care home" (secondary). Media: still photo of a lived-in room, sensor on a shelf, a soft Teal radar arc, and a phone notification card reading "Mama e în regulă · 09:40" beside it.
+2. **Hero.** One plain sentence that names the category. EN: **"Senses a fall. Sees nothing."** RO: **"Simte o cădere. Nu vede nimic."** Subline: "Radar in the room for one or two parents, no camera, nothing to wear. You get the alert on your phone." / RO: "Radar în cameră pentru unul sau doi părinți, fără cameră video, nimic de purtat. Alerta ajunge pe telefonul tău." Status line in mono: "PILOT · 5 HOMES WITH DAS SIBIU · 2026". Two buttons: "For parents at home" / "Pentru părinți acasă" (primary), "For a care home" / "Pentru un cămin" (secondary). Media: live 10 s editorial SvelteKit composition showing a sunlit living room, grandmother reading in Ochre, grandfather stepping calmly with tea in Teal, an awake Yorkie wagging its tail (no radar ring/badge on the dog), a discreet high-wall Sensor Node emitting a soft downward Teal sweep, color-matched floor rings, solid Alabaster pills (`0 IMAGES`, `DAD · ACTIVE`, `MUM · RESTING` / RO equivalents), and a rising `09:40` phone card (`Mum & Dad are fine` / `Mama și Tata sunt în regulă`). Below `640 px`, the readable `16 px` notification card docks cleanly under the 16:10 frame beside the Pause button; under `prefers-reduced-motion: reduce`, the complete calm story is shown at rest.
 
 3. **Two audience tiles** (from Essence). Full-bleed pair: "At home" / "In a care home". Each is a real room, the device visible, one sentence, one link. These route: each jumps to its own short block below (see block 7). On mobile they stack, home first.
 
@@ -96,9 +96,9 @@ Cut from v0.1: logo/proof strip (nothing true to fill it with), separate product
 - "Non-medical" appears twice: next to the fall-detection claim and in the footer.
 - Every claim carries its state: "in the lab", "in the pilot", "planned".
 
-## 8. If we add a hero video later
+## 8. Hero motion and future pilot video
 
-After the pilot has real footage: a 5–10 s silent loop (senior at home, sensor on the shelf, alert on a phone). Autoplay muted, `playsinline`, ≤4 MB, poster in brand colours, `prefers-reduced-motion` shows the poster, a visible pause button, loads after the headline paints. Until then the still image with the radar arc does the same job for 50 KB.
+Currently the hero runs as a live SvelteKit composition over `hero-room-base.webp` + layered wagging `hero-tail.png`, with native localized SVG/CSS radar sweeps, Alabaster pills, and a docked `< 640 px` mobile card; `prefers-reduced-motion` shows the complete calm story at rest and the Pause button freezes all animations cleanly. After the pilot has real footage: a 5–10 s silent loop (two seniors at home, high-wall sensor, alert on a phone), autoplay muted, `playsinline`, ≤4 MB, poster in brand colours showing the complete scene, `prefers-reduced-motion` static fallback, and a visible pause button loading after the headline paints.
 
 ## 9. For the agent that builds it
 
@@ -106,8 +106,8 @@ Hand over: this file, the brand book HTML, deck v38 HTML, the five reference URL
 
 ## 10. Still open
 
-- Final hero copy in RO and EN (draft above).
-- Photos: one room scene, one care-home room, two founder portraits, sensor and hub renders.
+- Hero v2 editorial artwork, animation, and RO/EN copy: settled (2026-12-10).
+- Photos: one home room tile photo, one care-home room photo, two founder portraits, sensor and hub renders.
 - Care-home pricing: settled, price on request.
 - DAS Sibiu: settled for the draft (name and logo); ask them before publishing.
 - Domain name.

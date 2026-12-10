@@ -20,6 +20,7 @@ Static presentation site for Lareon Sense (BLZ LABS SRL, Sibiu). Romanian and En
 - `src/lib/components/` holds one component per page block, in the order they appear.
 - `src/lib/styles/` holds the design tokens, self-hosted fonts and base styles. The design direction is in `docs/style-direction.md`.
 - `static/brand/` holds the logo and icons. `static/fonts/` holds the variable fonts with their OFL licence files.
+- `static/hero/` holds the hero editorial artwork (`hero-room-base.webp`) and wagging tail overlay (`hero-tail.png`) composed live in `HeroMedia.svelte`.
 
 ## Editing content
 
