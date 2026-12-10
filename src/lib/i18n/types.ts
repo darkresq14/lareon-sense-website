@@ -71,6 +71,23 @@ export interface Dictionary {
 		careText: string;
 		careLink: string;
 		carePhoto: string;
+		scene3d: {
+			homeAria: string;
+			careAria: string;
+			badgeLocal: string;
+			homeHub: string;
+			homeHubSub: string;
+			homeBath: string;
+			homeDad: string;
+			homeMum: string;
+			careHub: string;
+			careHubSub: string;
+			careDouble: string;
+			careAlert: string;
+			carePrivacy: string;
+			pause: string;
+			play: string;
+		};
 	};
 	fall: {
 		title: string;

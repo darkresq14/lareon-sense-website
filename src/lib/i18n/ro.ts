@@ -58,7 +58,26 @@ export const ro: Dictionary = {
 		careText:
 			'Un aliat discret pentru echipa de îngrijire, zi și noapte. Date în timp real inclusiv pentru camerele duble, alerte imediate la cădere și semnale timpurii de fragilitate — pentru intervenții și mai rapide și un standard superior de îngrijire.',
 		careLink: 'Vezi soluția pentru cămine →',
-		carePhoto: 'FOTO · CAMERĂ DUBLĂ DE CĂMIN, DOI REZIDENȚI, SENZOR PE PERETE'
+		carePhoto: 'FOTO · CAMERĂ DUBLĂ DE CĂMIN, DOI REZIDENȚI, SENZOR PE PERETE',
+		scene3d: {
+			homeAria:
+				'Scenă 3D animată: planul unei locuințe cu senzori radar în baie, dormitor și sufragerie, doi seniori și Home Hub local care păstrează datele privat în casă',
+			careAria:
+				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere și Hub Local la stația de îngrijire',
+			badgeLocal: '100% LOCAL · FĂRĂ CLOUD',
+			homeHub: 'HOME HUB · LOCAL',
+			homeHubSub: 'Datele rămân în casă',
+			homeBath: 'BAIE · 0 CAMERE',
+			homeDad: 'TATA · ACTIV',
+			homeMum: 'MAMA · REPAUS',
+			careHub: 'HUB LOCAL · CĂMIN',
+			careHubSub: 'Procesare pe loc',
+			careDouble: 'CAMERĂ DUBLĂ · A / B',
+			careAlert: 'CAM. 3 · ALERTĂ',
+			carePrivacy: '0 CAMERE',
+			pause: 'Oprește',
+			play: 'Pornește'
+		}
 	},
 	fall: {
 		title: 'Ce se întâmplă la o cădere',

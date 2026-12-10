@@ -58,7 +58,26 @@ export const en: Dictionary = {
 		careText:
 			'A discreet ally for the care team, day and night. Real-time insights including for double rooms, instant fall alerts, and early frailty signals — supporting faster response and a higher standard of care.',
 		careLink: 'See the care-home solution →',
-		carePhoto: 'PHOTO · CARE HOME DOUBLE ROOM, TWO RESIDENTS, SENSOR ON WALL'
+		carePhoto: 'PHOTO · CARE HOME DOUBLE ROOM, TWO RESIDENTS, SENSOR ON WALL',
+		scene3d: {
+			homeAria:
+				'Animated 3D cutaway: home floorplan with radar sensors in bathroom, bedroom, and living room, two seniors, and a local Home Hub keeping all data private inside the home',
+			careAria:
+				'Animated 3D cutaway: senior care wing with single and double rooms, camera-free radar sensors, and an on-site Local Hub at the care station',
+			badgeLocal: '100% LOCAL · NO CLOUD',
+			homeHub: 'HOME HUB · LOCAL',
+			homeHubSub: 'Data stays in the home',
+			homeBath: 'BATH · 0 CAMERAS',
+			homeDad: 'DAD · ACTIVE',
+			homeMum: 'MUM · RESTING',
+			careHub: 'LOCAL HUB · ON-SITE',
+			careHubSub: 'Processed locally',
+			careDouble: 'DOUBLE ROOM · A / B',
+			careAlert: 'RM. 3 · FALL ALERT',
+			carePrivacy: '0 CAMERAS',
+			pause: 'Pause',
+			play: 'Play'
+		}
 	},
 	fall: {
 		title: 'What happens on a fall',
