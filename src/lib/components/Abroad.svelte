@@ -8,22 +8,21 @@
 	<div class="container abroad__grid">
 		<div>
 			<h2 id="abroad-title">{t.abroad.title}</h2>
+			<p class="abroad__subtitle">{t.abroad.subtitle}</p>
 			<p class="section__intro">{t.abroad.text}</p>
 		</div>
 
-		<div class="abroad__points">
-			<dl class="points">
-				{#each t.abroad.points as point (point.label)}
-					<div class="point">
-						<dt class="mono">{point.label}</dt>
-						<dd>{point.text}</dd>
+		<ul class="abroad__cards">
+			{#each t.abroad.cards as card (card.title)}
+				<li class="card abroad-card">
+					<div class="abroad-card__head">
+						<span class="abroad-card__dot abroad-card__dot--{card.tone}" aria-hidden="true"></span>
+						<h3>{card.title}</h3>
 					</div>
-				{/each}
-			</dl>
-			<p class="abroad__internet">
-				{t.abroad.internet}
-			</p>
-		</div>
+					<p>{card.text}</p>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
 
@@ -33,49 +32,60 @@
 		gap: var(--space-6);
 	}
 
-	.abroad__points {
-		display: grid;
-		gap: var(--space-5);
+	.abroad__subtitle {
+		margin-top: var(--space-4);
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		color: var(--color-charcoal);
 	}
 
-	.points {
+	.abroad__cards {
 		display: grid;
 		gap: var(--space-4);
 	}
 
-	.point {
+	.abroad-card {
 		display: grid;
-		gap: var(--space-1);
-		padding: var(--space-4) var(--space-5);
-		background: var(--color-alabaster);
-		border: var(--border);
-		border-radius: var(--radius-card);
+		gap: var(--space-2);
+		padding: var(--space-5);
 	}
 
-	.point dd {
-		margin: 0;
-		color: var(--color-charcoal);
-	}
-
-	.abroad__internet {
-		display: grid;
-		grid-template-columns: 12px 1fr;
+	.abroad-card__head {
+		display: flex;
+		align-items: center;
 		gap: var(--space-3);
-		align-items: start;
-		padding: var(--space-4) var(--space-5);
-		background: var(--color-alabaster);
-		border: var(--border);
-		border-radius: var(--radius-card);
-		font-weight: 500;
 	}
 
-	.abroad__internet::before {
-		content: '';
-		width: 12px;
-		height: 12px;
-		margin-top: 9px;
+	.abroad-card__head h3 {
+		font-size: 1.125rem;
+		line-height: 1.35;
+	}
+
+	.abroad-card__dot {
+		width: 10px;
+		height: 10px;
 		border-radius: 50%;
+		flex: none;
+	}
+
+	.abroad-card__dot--moss {
+		background: var(--color-moss);
+	}
+
+	.abroad-card__dot--terracotta {
+		background: var(--color-terracotta);
+	}
+
+	.abroad-card__dot--ochre {
 		background: var(--color-ochre);
+	}
+
+	.abroad-card p {
+		padding-left: 22px;
+		color: var(--color-olive);
+		font-size: var(--text-caption);
 	}
 
 	@media (min-width: 900px) {

@@ -4,12 +4,13 @@
 
 	let { t }: { t: Dictionary } = $props();
 
-	const icons = ['camera-free', 'target', 'local-data', 'peace-at-home'];
+	const icons = ['camera-free', 'target', 'peace-at-home', 'local-data'];
 </script>
 
 <section class="section why" aria-labelledby="why-title">
 	<div class="container">
 		<h2 id="why-title">{t.why.title}</h2>
+		<p class="section__intro">{t.why.intro}</p>
 
 		<ul class="cards">
 			{#each t.why.cards as card, index (card.title)}
@@ -25,10 +26,6 @@
 </section>
 
 <style>
-	.why {
-		background: var(--color-sand);
-	}
-
 	.cards {
 		display: grid;
 		gap: var(--space-4);

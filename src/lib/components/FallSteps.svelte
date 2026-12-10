@@ -8,7 +8,7 @@
 <section class="section fall" id={sectionIds.how} aria-labelledby="fall-title">
 	<div class="container">
 		<h2 id="fall-title">{t.fall.title}</h2>
-		<p class="section__intro">{t.fall.state}</p>
+		<p class="section__intro">{t.fall.intro}</p>
 
 		<ol class="steps">
 			{#each t.fall.steps as step, index (step.title)}
@@ -21,8 +21,11 @@
 		</ol>
 
 		<div class="fall__notes">
-			<p class="fall__note">{t.fall.note}</p>
-			<p class="mono fall__target">{t.fall.target}</p>
+			<p class="fall__note">
+				<span>{t.fall.closingTitle}</span>
+				<span class="fall__note-text">{t.fall.closingText}</span>
+			</p>
+			<p class="mono fall__target">{t.fall.nonMedicalNote}</p>
 		</div>
 	</div>
 </section>
@@ -72,11 +75,22 @@
 	}
 
 	.fall__note {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 		font-family: var(--font-display);
 		font-weight: 700;
 		font-size: 1.25rem;
-		line-height: 1.3;
+		line-height: 1.35;
 		color: var(--color-teal);
+	}
+
+	.fall__note-text {
+		font-family: var(--font-body);
+		font-weight: 400;
+		font-size: var(--text-caption);
+		line-height: 1.6;
+		color: var(--color-charcoal);
 	}
 
 	@media (min-width: 700px) {

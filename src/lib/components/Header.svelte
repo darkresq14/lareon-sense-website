@@ -233,6 +233,7 @@
 			border-radius: var(--radius-control);
 			color: var(--color-charcoal);
 			text-decoration: none;
+			white-space: nowrap;
 		}
 
 		.nav__link:hover {
@@ -244,6 +245,12 @@
 	@media (max-width: 1199px) {
 		.header__cta {
 			padding-inline: var(--space-4);
+			white-space: nowrap;
+		}
+
+		.nav__link {
+			padding: 0 var(--space-2);
+			font-size: 1rem;
 		}
 	}
 

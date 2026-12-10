@@ -209,6 +209,11 @@
 		>
 			{playing ? t.hero.pause : t.hero.play}
 		</button>
+
+		<div class="hero-badge">
+			<span class="hero-badge__dot" aria-hidden="true"></span>
+			<span>{t.hero.mediaBadge}</span>
+		</div>
 	</div>
 
 	<div class="hero-dock">
@@ -221,7 +226,7 @@
 			>
 				{playing ? t.hero.pause : t.hero.play}
 			</button>
-			<span class="hero-dock__meta">{t.hero.phoneTime} · {t.hero.pillNoImages}</span>
+			<span class="hero-dock__meta">{t.hero.mediaBadge}</span>
 		</div>
 
 		<div class="hero-dock__card">
@@ -536,6 +541,35 @@
 		z-index: 4;
 	}
 
+	.hero-badge {
+		position: absolute;
+		right: 14px;
+		bottom: 14px;
+		z-index: 4;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: 10px 14px;
+		border: var(--border);
+		border-radius: var(--radius-pill);
+		background: var(--color-alabaster);
+		color: var(--color-teal);
+		font-family: var(--font-mono);
+		font-weight: 500;
+		font-size: var(--text-mono);
+		line-height: 1.2;
+		box-shadow: 0 4px 12px rgba(27, 36, 34, 0.08);
+		pointer-events: none;
+	}
+
+	.hero-badge__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--color-teal);
+		flex: none;
+	}
+
 	.hero-dock {
 		display: none;
 	}
@@ -769,6 +803,7 @@
 		.hero-phone,
 		.hero-pill--sensor,
 		.hero-toggle--stage,
+		.hero-badge,
 		.hero-pill__full {
 			display: none;
 		}

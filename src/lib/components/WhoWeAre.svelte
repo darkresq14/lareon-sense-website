@@ -6,12 +6,6 @@
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
 
-	// Contact details are not public yet: the placeholders below say so, in mono.
-	const contactDetails = $derived([
-		{ label: t.who.phoneLabel, value: '+40 ··· ··· ···', note: 'PLACEHOLDER' },
-		{ label: t.who.emailLabel, value: 'contact@lareon-sense.example', note: 'PLACEHOLDER' }
-	]);
-
 	let name = $state('');
 	let contact = $state('');
 	let audience = $state('');
@@ -63,48 +57,70 @@
 	}
 </script>
 
-<section class="section who" id={sectionIds.who} aria-labelledby="who-title">
+<section class="section section--sand who" id={sectionIds.who} aria-labelledby="who-title">
 	<div class="container">
 		<h2 id="who-title">{t.who.title}</h2>
-		<p class="section__intro">{t.who.intro}</p>
+		<p class="who__headline">{t.who.headline}</p>
+
+		<div class="who__story">
+			{#each t.who.paragraphs as paragraph (paragraph)}
+				<p>{paragraph}</p>
+			{/each}
+		</div>
+
+		<h3 class="who__sub">{t.who.principlesTitle}</h3>
+		<ul class="principles">
+			{#each t.who.principles as item (item.title)}
+				<li class="card principle">
+					<h4>{item.title}</h4>
+					<p>{item.text}</p>
+				</li>
+			{/each}
+		</ul>
 
 		<h3 class="who__sub">{t.who.foundersLabel}</h3>
 		<ul class="founders">
-			<li class="founder">
-				<PhotoPlaceholder label={t.who.founderPhoto} ratio="4 / 5" compact />
-				<p class="founder__name">
-					{t.who.founderName}, <span class="founder__role">{t.who.founderRole}</span>
-				</p>
-			</li>
-			<li class="founder">
-				<PhotoPlaceholder label={t.who.founderPhoto} ratio="4 / 5" compact />
-				<p class="founder__name">
-					{t.who.founderName}, <span class="founder__role">{t.who.founderRole}</span>
-				</p>
-			</li>
+			{#each t.who.founders as founder (founder.name)}
+				<li class="card founder">
+					<div class="founder__photo">
+						<PhotoPlaceholder label={founder.photoLabel} ratio="4 / 5" compact />
+					</div>
+					<div class="founder__body">
+						<h4 class="founder__name">{founder.name}</h4>
+						<p class="mono founder__role">{founder.role}</p>
+						<p class="founder__bio">{founder.bio}</p>
+					</div>
+				</li>
+			{/each}
 		</ul>
 
 		<p class="mono who__made">{t.who.madeIn}</p>
-		<p class="who__das">{t.who.dasText}</p>
 
 		<div class="contact" id={sectionIds.contact}>
 			<div class="contact__aside">
 				<h3 class="contact__title">{t.who.contactTitle}</h3>
 				<p class="contact__intro">{t.who.contactIntro}</p>
 				<dl class="contact__details">
-					{#each contactDetails as item (item.label)}
-						<div class="contact__item">
-							<dt>{item.label}</dt>
-							<dd>
-								<span class="contact__value">{item.value}</span>
-								<span class="mono">{item.note}</span>
-							</dd>
-						</div>
-					{/each}
+					<div class="contact__item">
+						<dt>{t.who.phoneLabel}</dt>
+						<dd>
+							<span class="contact__value">{t.who.phoneValue}</span>
+							<span class="mono">{t.who.phoneNote}</span>
+						</dd>
+					</div>
+					<div class="contact__item">
+						<dt>{t.who.emailLabel}</dt>
+						<dd>
+							<a class="contact__value" href="mailto:{t.who.emailValue}">{t.who.emailValue}</a>
+						</dd>
+					</div>
+					<div class="contact__item">
+						<dt>{t.who.hoursLabel}</dt>
+						<dd>
+							<span class="contact__value">{t.who.hoursValue}</span>
+						</dd>
+					</div>
 				</dl>
-				<p class="contact__promise">
-					<span class="contact__dot" aria-hidden="true"></span>{t.who.promise}
-				</p>
 			</div>
 
 			<div class="contact__form-wrap">
@@ -130,6 +146,7 @@
 								name="name"
 								type="text"
 								autocomplete="name"
+								placeholder={t.who.form.namePlaceholder}
 								required
 								bind:value={name}
 								oninput={() => clearError('name')}
@@ -147,6 +164,7 @@
 								type="text"
 								inputmode="email"
 								autocomplete="off"
+								placeholder={t.who.form.contactPlaceholder}
 								required
 								bind:value={contact}
 								oninput={() => clearError('contact')}
@@ -167,7 +185,7 @@
 								aria-invalid={errors.audience ? 'true' : undefined}
 								aria-describedby={errors.audience ? 'f-audience-error' : undefined}
 							>
-								<option value=""></option>
+								<option value="">{t.who.form.audiencePlaceholder}</option>
 								{#each t.who.form.audienceOptions as option (option)}
 									<option value={option}>{option}</option>
 								{/each}
@@ -177,7 +195,12 @@
 
 						<div class="field">
 							<label for="f-message">{t.who.form.message}</label>
-							<textarea id="f-message" name="message" rows="4" bind:value={message}></textarea>
+							<textarea
+								id="f-message"
+								name="message"
+								rows="4"
+								placeholder={t.who.form.messagePlaceholder}
+								bind:value={message}></textarea>
 						</div>
 
 						<button type="submit" class="button button--primary">{t.who.form.submit}</button>
@@ -189,6 +212,24 @@
 </section>
 
 <style>
+	.who__headline {
+		margin-top: var(--space-4);
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.375rem;
+		line-height: 1.3;
+		color: var(--color-charcoal);
+		max-width: 54ch;
+	}
+
+	.who__story {
+		display: grid;
+		gap: var(--space-4);
+		margin-top: var(--space-4);
+		max-width: 68ch;
+		color: var(--color-olive);
+	}
+
 	.who__sub {
 		margin-top: var(--space-7);
 		font-size: var(--text-caption);
@@ -196,39 +237,72 @@
 		font-weight: 500;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
+		color: var(--color-teal);
+	}
+
+	.principles {
+		display: grid;
+		gap: var(--space-4);
+		margin-top: var(--space-4);
+	}
+
+	.principle {
+		display: grid;
+		gap: var(--space-2);
+		align-content: start;
+		padding: var(--space-5);
+	}
+
+	.principle h4 {
+		font-size: 1.125rem;
+		line-height: 1.35;
+	}
+
+	.principle p {
 		color: var(--color-olive);
+		font-size: var(--text-caption);
 	}
 
 	.founders {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-		gap: var(--space-4);
+		gap: var(--space-5);
 		margin-top: var(--space-4);
-		max-width: 560px;
+	}
+
+	.founder {
+		display: grid;
+		gap: var(--space-5);
+		padding: var(--space-5);
+		align-items: start;
+	}
+
+	.founder__photo {
+		width: 100%;
+		max-width: 160px;
+	}
+
+	.founder__body {
+		display: grid;
+		gap: var(--space-2);
 	}
 
 	.founder__name {
-		margin-top: var(--space-3);
-		font-family: var(--font-display);
-		font-weight: 700;
+		font-size: 1.25rem;
+		line-height: 1.3;
 	}
 
 	.founder__role {
-		font-family: var(--font-body);
-		font-weight: 400;
-		color: var(--color-olive);
-	}
-
-	.who__made {
-		margin-top: var(--space-7);
 		color: var(--color-teal);
 	}
 
-	.who__das {
-		margin-top: var(--space-2);
-		max-width: 60ch;
-		font-size: var(--text-caption);
+	.founder__bio {
 		color: var(--color-olive);
+		font-size: var(--text-caption);
+	}
+
+	.who__made {
+		margin-top: var(--space-6);
+		color: var(--color-teal);
 	}
 
 	.contact {
@@ -282,25 +356,6 @@
 		font-weight: 700;
 	}
 
-	.contact__promise {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4);
-		background: var(--color-alabaster);
-		border: var(--border);
-		border-radius: var(--radius-control);
-		font-weight: 500;
-	}
-
-	.contact__dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		background: var(--color-moss);
-		flex: none;
-	}
-
 	.contact__form-wrap {
 		background: var(--color-alabaster);
 		border: var(--border);
@@ -340,6 +395,12 @@
 		background: var(--color-cream);
 		border: var(--border);
 		border-radius: var(--radius-control);
+	}
+
+	.field input::placeholder,
+	.field textarea::placeholder {
+		color: var(--color-olive);
+		opacity: 0.85;
 	}
 
 	.field textarea {
@@ -385,7 +446,23 @@
 		color: var(--color-olive);
 	}
 
+	@media (min-width: 760px) {
+		.principles {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
 	@media (min-width: 900px) {
+		.founders {
+			grid-template-columns: repeat(2, 1fr);
+			gap: var(--space-6);
+		}
+
+		.founder {
+			grid-template-columns: 140px 1fr;
+			gap: var(--space-5);
+		}
+
 		.contact {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			gap: var(--space-8);

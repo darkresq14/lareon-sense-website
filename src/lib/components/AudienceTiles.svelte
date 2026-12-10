@@ -8,7 +8,7 @@
 </script>
 
 <section class="tiles" aria-label="{t.tiles.homeTitle} · {t.tiles.careTitle}">
-	<div class="tile tile--home" id={sectionIds.home}>
+	<div class="tile tile--home">
 		<a class="tile__link" href={resolve('/[lang]', { lang }) + '/#' + sectionIds.home}>
 			<div class="tile__media">
 				<PhotoPlaceholder label={t.tiles.homePhoto} ratio="16 / 11" />
@@ -21,7 +21,7 @@
 		</a>
 	</div>
 
-	<div class="tile tile--care" id={sectionIds.care}>
+	<div class="tile tile--care">
 		<a class="tile__link" href={resolve('/[lang]', { lang }) + '/#' + sectionIds.care}>
 			<div class="tile__media">
 				<PhotoPlaceholder label={t.tiles.carePhoto} ratio="16 / 11" />

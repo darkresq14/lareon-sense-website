@@ -4,6 +4,7 @@
 	import Hero from '#lib/components/Hero.svelte';
 	import AudienceTiles from '#lib/components/AudienceTiles.svelte';
 	import FallSteps from '#lib/components/FallSteps.svelte';
+	import WellnessFlow from '#lib/components/WellnessFlow.svelte';
 	import WhyCards from '#lib/components/WhyCards.svelte';
 	import Abroad from '#lib/components/Abroad.svelte';
 	import Routes from '#lib/components/Routes.svelte';
@@ -32,6 +33,7 @@
 		<Hero {lang} {t} />
 		<AudienceTiles {lang} {t} />
 		<FallSteps {t} />
+		<WellnessFlow {t} />
 		<WhyCards {t} />
 		<Abroad {t} />
 		<Routes {lang} {t} />

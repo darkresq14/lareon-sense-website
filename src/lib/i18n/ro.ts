@@ -2,30 +2,36 @@ import type { Dictionary } from './types';
 
 export const ro: Dictionary = {
 	meta: {
-		title: 'Lareon Sense · Simte o cădere. Nu vede nimic.',
+		title: 'Lareon Sense · Îngrijire ambientală inteligentă pentru seniori',
 		description:
-			'Radar în cameră, fără cameră video, nimic de purtat. Lareon Sense detectează căderile și învață rutina zilnică pentru unul sau doi seniori, acasă sau în cămine private. În pilot cu un partener de îngrijire, 2026.',
+			'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește doi seniori în aceeași încăpere — fără camere video și cu procesare locală.',
 		langSwitchLabel: 'Schimbă limba'
 	},
 	skipLink: 'Sari la conținut',
 	nav: {
 		home: 'Pentru acasă',
-		care: 'Pentru cămin',
+		care: 'Pentru cămine',
 		how: 'Cum funcționează',
 		who: 'Cine suntem',
-		talk: 'Vorbiți cu noi',
+		talk: 'Solicită o discuție',
 		mainLabel: 'Meniu principal',
 		menuOpen: 'Deschide meniul',
 		menuClose: 'Închide meniul'
 	},
 	hero: {
-		title: 'Simte o cădere. Nu vede nimic.',
-		sub: 'Radar în cameră pentru unul sau doi părinți, fără cameră video, nimic de purtat. Alerta ajunge pe telefonul tău.',
-		status: 'PILOT · 5 LOCUINȚE · 2026',
-		primary: 'Pentru părinți acasă',
-		secondary: 'Pentru un cămin',
-		anchorNoCameras: 'Fără camere',
-		anchorLocalData: 'Date locale',
+		title: 'Îngrijire ambientală inteligentă pentru seniori — singuri sau câte doi.',
+		sub: 'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește cu grijă doi seniori în aceeași încăpere.',
+		primary: 'Pentru acasă',
+		secondary: 'Pentru cămine',
+		tags: [
+			'Fără camere video',
+			'Fără dispozitive purtabile',
+			'Procesare locală (Home Hub)',
+			'Detecție căderi',
+			'Separare 2 rezidenți'
+		],
+		tagsLabel: 'Caracteristici cheie Lareon Sense',
+		mediaBadge: 'Fără camere video · Intimitate deplină',
 		videoLabel:
 			'Animație: un senzor de pe perete observă doi părinți în sufragerie și trimite o notificare liniștită pe telefonul familiei',
 		sceneAlt: 'Sufragerie luminoasă cu doi părinți seniori, un Yorkie treaz și senzor pe perete',
@@ -45,143 +51,263 @@ export const ro: Dictionary = {
 	tiles: {
 		homeTitle: 'Acasă',
 		homeText:
-			'Unul sau doi părinți, în casa pe care o cunosc. Un senzor pe raft îți spune când ceva nu e în regulă și tace în zilele liniștite.',
-		homeLink: 'Vezi ce primești acasă',
-		homePhoto: 'FOTO · SUFRAGERIE, SENZOR PE RAFT',
+			'Siguranța care le permite părinților tăi să îmbătrânească armonios și independent, în confortul propriei case. Senzorul veghează discret, recunoaște căderile și schimbările de rutină — fără camere video, fără brățări și fără să le schimbe felul în care trăiesc.',
+		homeLink: 'Vezi cum funcționează acasă →',
+		homePhoto: 'FOTO · SUFRAGERIE, SENZOR PE PERETE',
 		careTitle: 'Într-un cămin',
 		careText:
-			'Ture de noapte și camere duble, cu un senzor în fiecare cameră și o singură listă pentru personalul de serviciu.',
-		careLink: 'Vezi ce primește un cămin',
-		carePhoto: 'FOTO · CAMERĂ DE CĂMIN, DOI REZIDENTI, SENZOR PE PERETE'
+			'Un aliat discret pentru echipa de îngrijire, zi și noapte. Date în timp real inclusiv pentru camerele duble, alerte imediate la cădere și semnale timpurii de fragilitate — pentru intervenții și mai rapide și un standard superior de îngrijire.',
+		careLink: 'Vezi soluția pentru cămine →',
+		carePhoto: 'FOTO · CAMERĂ DUBLĂ DE CĂMIN, DOI REZIDENȚI, SENZOR PE PERETE'
 	},
 	fall: {
 		title: 'Ce se întâmplă la o cădere',
+		intro:
+			'De la momentul incidentului până la ajutor, fără butoane de apăsat și fără timp pierdut.',
 		steps: [
 			{
-				title: 'O cădere este detectată în cameră',
-				text: 'Senzorul îi simte forma cu radar. Nimeni nu trebuie să apese nimic.'
+				title: 'Căderea este detectată instant',
+				text: 'Senzorul radar recunoaște imediat pierderea echilibrului și impactul — chiar și în întuneric, în baie sau dacă persoana nu poate striga după ajutor.'
 			},
 			{
-				title: 'Hubul o verifică, în casă',
-				text: 'Decizia se ia într-o cutie mică din locuință, nu în cloud.'
+				title: 'Verificare automată, fără alarme false',
+				text: 'Sistemul confirmă în câteva secunde că este o cădere reală și nu o aplecare, o așezare bruscă sau un obiect scăpat pe jos.'
 			},
 			{
-				title: 'Telefonul familiei primește alerta',
-				text: 'Un mesaj spune cine a căzut și în ce cameră.'
+				title: 'Familia sau echipa primește alerta',
+				text: 'Notificarea ajunge imediat pe telefonul persoanelor desemnate sau pe telefonul și smartwatch-ul personalului din cămin, indicând clar camera și rezidentul implicat.'
 			},
 			{
-				title: 'Sunați. Apoi cineva merge.',
-				text: 'Dacă nimeni nu răspunde, urmează pe listă un vecin numit sau personalul căminului.'
+				title: 'Intervenție la timp',
+				text: 'Ajutorul ajunge în minute, nu după ore — reducând riscul complicațiilor care apar atunci când un senior rămâne căzut fără sprijin.'
 			}
 		],
-		state: 'Detecția căderilor: validată în laborator, măsurată în pilot.',
-		note: 'Sistem non-medical: nu sună la 112. Vă spune.',
-		target: 'ȚINTĂ: SUB 10 SECUNDE ÎN CASĂ · SE MĂSOARĂ ACUM ÎN PILOT'
+		closingTitle: 'Fiecare minut contează.',
+		closingText:
+			'O cădere neraportată la timp poate transforma un incident minor într-o spitalizare lungă. Cu Lareon Sense, nu depinzi de un buton uitat pe noptieră.',
+		nonMedicalNote: 'SISTEM NON-MEDICAL · NU SUNĂ LA 112, CI ALERTEAZĂ PERSOANELE DESEMNATE'
+	},
+	wellness: {
+		title: 'Dincolo de urgențe: cum anticipăm riscul de cădere',
+		intro:
+			'Cele mai multe căderi nu apar din senin — rutina zilnică dă semne cu zile sau săptămâni înainte.',
+		steps: [
+			{
+				title: 'Învață rutina firească (separat pentru fiecare senior)',
+				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: cele 4 stări de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină — excluzând automat musafirii, îngrijitorii sau animalele de companie.'
+			},
+			{
+				title: 'Observă schimbările subtile în timp',
+				text: 'Pași tot mai lenți, mai mult timp petrecut în repaus, nopți fragmentate sau degradarea treptată a unor indicatori motorii sunt semnale discrete, greu de surprins la un telefon scurt sau la o vizită de weekend.'
+			},
+			{
+				title: 'Calculează indicele de fragilitate (non-medical)',
+				text: 'Evoluția acestor obiceiuri este tradusă într-un indicator simplu și ușor de urmărit, care arată stabilitatea rutinei și semnalează din timp perioadele de vulnerabilitate crescută.'
+			},
+			{
+				title: 'Atenționare timpurie, acțiune preventivă',
+				text: 'Familia sau echipa căminului primește un rezumat clar înainte de un incident — timp suficient pentru un telefon, un control preventiv sau ajustarea sprijinului zilnic.'
+			}
+		],
+		mockup: {
+			eyebrow: 'SEPARARE A/B · PROFIL INDIVIDUAL',
+			residentBadge: '2 REZIDENȚI ÎN CAMERĂ',
+			residentA: 'Rezidentul A',
+			residentB: 'Rezidenta B (Elena)',
+			title: 'Tendință de rutină · Rezidenta B (Elena)',
+			metrics: [
+				{
+					label: 'Mers',
+					text: 'ritm mai lent în ultimele 10 zile',
+					tone: 'terracotta'
+				},
+				{
+					label: 'Noapte',
+					text: 'somn mai fragmentat și vizite nocturne mai dese față de media obișnuită',
+					tone: 'ochre'
+				},
+				{
+					label: 'Activitate',
+					text: 'mai mult timp în starea Repaus',
+					tone: 'teal'
+				}
+			],
+			activityStates: [
+				{ label: 'Activ', pct: 24, kind: 'active' },
+				{ label: 'Repaus', pct: 52, kind: 'rest' },
+				{ label: 'Staționar', pct: 18, kind: 'still' },
+				{ label: 'Absent', pct: 6, kind: 'away' }
+			],
+			recommendationLabel: 'Recomandare',
+			recommendationText:
+				'Risc crescut de oboseală și instabilitate — merită o verificare preventivă.',
+			footerNote: 'INDICE NON-MEDICAL · PROCESAT LOCAL PE HOME HUB'
+		}
 	},
 	why: {
 		title: 'De ce fără cameră video',
+		intro: 'Siguranța reală nu ar trebui să coste demnitatea nimănui.',
 		cards: [
 			{
-				title: 'Radar, nu obiectiv',
-				text: 'Simte mișcarea și postura cu unde radio. Nu există nicio imagine pe care să o vezi, să o iei sau să scape.',
-				proof: '60 GHz mmWave'
+				title: 'Radar, nu cameră video',
+				text: 'Senzorul nu filmează și nu înregistrează sunet. Detectează doar mișcare, postură și ritm prin unde radar — nimic din ce ar putea expune intimitatea cuiva, nici măcar în dormitor sau în baie.',
+				proof: '60 GHz mmWave · 0 IMAGINI'
 			},
 			{
 				title: 'Distinge două persoane',
-				text: 'Doi părinți în aceeași cameră au rutine separate, iar alerta spune cine.',
-				proof: 'SEPARARE A/B · VALIDATĂ ÎN LABORATOR'
+				text: 'Fie că e vorba de părinți care locuiesc împreună sau de o cameră dublă într-un cămin, Lareon Sense urmărește separat rutina fiecăruia și ignoră musafirii, îngrijitorii sau animalele de companie.',
+				proof: 'RE-IDENTIFICARE 2 REZIDENȚI · SEPARARE A/B'
 			},
 			{
-				title: 'Totul rămâne în casă',
-				text: 'Toată procesarea se face pe hubul din locuință. Nu există imagini și niciuna nu pleacă nicăieri.',
-				proof: 'PROCESARE LOCALĂ · 0 IMAGINI TRIMISE'
-			},
-			{
-				title: 'Nimic de purtat sau încărcat',
-				text: 'Nicio brățară uitată pe noptieră, nicio baterie de uitat. Camera face treaba.',
+				title: 'Fără brățări, fără încărcat, fără uitat',
+				text: 'Seniorii nu trebuie să poarte nimic la mână, să încarce baterii sau să apese butoane în panică. Sistemul funcționează silențios, non-stop, din fundal.',
 				proof: '0 DISPOZITIVE PE CORP'
+			},
+			{
+				title: 'Datele rămân în casă, pe Home Hub',
+				text: 'Toate datele brute sunt înregistrate și procesate local, pe Home Hub-ul din locuință, și nu părăsesc niciodată casa. Către telefon ajung doar informații în formă agregată: alerte de siguranță și tendințe de rutină.',
+				proof: 'PROCESARE LOCALĂ · HOME HUB'
 			}
 		]
 	},
 	abroad: {
 		title: 'Departe de România?',
-		text: 'Alerta ajunge pe telefonul tău oriunde locuiești, în fusul tău orar. Instalarea se face la casa părintelui, cu acordul lui, de către noi.',
-		points: [
+		subtitle: 'Grija nu ține cont de fusul orar.',
+		text: 'Când ești la mii de kilometri distanță, un telefon fără răspuns poate strica o zi întreagă. Lareon Sense îți oferă liniștea de a ști că părinții tăi sunt bine — cu respect deplin pentru independența și intimitatea lor.',
+		cards: [
 			{
-				label: 'FUSUL TĂU ORAR',
-				text: 'Mesajul ajunge când se întâmplă, oriunde ești.'
+				title: 'Nu răspunde la telefon când îl suni',
+				text: 'Arunci o privire în aplicație și vezi imediat că totul este în regulă, în ritmul obișnuit al zilei — poate telefonul a rămas doar în altă cameră sau pe silențios.',
+				tone: 'moss'
 			},
 			{
-				label: 'RO PENTRU PĂRINTE · EN PENTRU TINE',
-				text: 'O linie telefonică în română pentru ei, în engleză pentru tine.'
+				title: 'Se întâmplă ceva neprevăzut',
+				text: 'Primești alerta instant și poți anunța imediat un vecin, o rudă apropiată sau serviciile de urgență.',
+				tone: 'terracotta'
+			},
+			{
+				title: 'O săptămână mai grea, observată din timp',
+				text: 'Vezi din timp dacă somnul e mai agitat sau ritmul zilnic s-a schimbat — și știi exact când e momentul pentru un telefon mai lung sau o vizită.',
+				tone: 'ochre'
 			}
-		],
-		internet:
-			'Are nevoie de internet în casă ca alerta să plece. În interiorul casei, senzorii nu depind de el.'
+		]
 	},
 	routes: {
-		homeTitle: 'Pentru un părinte acasă',
+		homeTitle: 'Pentru îngrijire acasă',
+		homeSubtitle: 'Ideal pentru părinți care locuiesc singuri sau în cuplu.',
 		homeItems: [
 			{
-				label: 'Ce primești',
-				text: 'Alerte la cădere pe telefonul tău, pentru una sau două persoane în aceeași cameră. Detecția căderilor: validată în laborator, măsurată în pilot. Rutina zilnică: în dezvoltare, parte din pilot.'
+				label: 'Un singur abonament pe familie, mai multe telefoane conectate',
+				text: 'Copii, frați sau rude apropiate — toți cei implicați pot primi alertele și pot urmări starea de bine direct de pe telefonul lor.'
 			},
 			{
-				label: 'Cum se instalează',
-				text: 'Plasăm un senzor mic pe un raft sau într-un colț al camerei și un hub lângă router. O singură vizită, cu acordul părintelui.'
+				label: 'Montaj discret, fără renovări',
+				text: 'Senzorii și Home Hub-ul se instalează rapid în camerele esențiale (dormitor, living, baie).'
 			},
 			{
-				label: 'Cât costă în pilot',
-				text: 'Se stabilește cu tine înainte de a instala orice. Lareon Sense nu se vinde încă.'
+				label: 'Alerte instant și rezumate de rutină',
+				text: 'Notificări imediate în caz de cădere și tendințe clare de stare de bine.'
 			},
 			{
-				label: 'Cui suni',
-				text: 'O linie telefonică în română pentru părintele tău, în engleză pentru tine.'
+				label: 'Fără efort pentru părinți',
+				text: 'Nu au nimic de purtat, configurat sau apăsat.'
+			},
+			{
+				label: 'Suport dedicat la instalare',
+				text: 'Te ghidăm pas cu pas, chiar dacă locuiești în străinătate.'
 			}
 		],
+		homePackages: ['Pachet 1 · 1 cameră', 'Pachet 2 · Apartament', 'Pachet 3 · Casă'],
 		homePhotos: ['RENDER · SENZOR V1', 'RENDER · HOME HUB'],
+		homeCta: 'Solicită un apel',
 		careTitle: 'Pentru un cămin',
+		careSubtitle:
+			'Un aliat pentru echipele dedicate, care vor intervenții și mai rapide și un standard superior de îngrijire.',
 		careItems: [
 			{
-				label: 'Ture de noapte',
-				text: 'O cădere în orice cameră ajunge la personalul de serviciu.'
+				label: 'Alerte imediate pe telefon sau smartwatch',
+				text: 'Personalul de tură primește instant notificările necesare direct pe telefon sau pe ceasul inteligent, oriunde s-ar afla.'
 			},
 			{
-				label: 'Camere duble',
-				text: 'Doi rezidenți în aceeași cameră, fiecare cu statusul lui.'
+				label: 'Acoperire pentru camere simple și duble',
+				text: 'Diferențiază automat doi rezidenți în aceeași cameră, fără alarme încurcate.'
 			},
 			{
-				label: 'Un singur dashboard',
-				text: 'Toate camerele, o singură listă, pentru tura de noapte.'
+				label: 'Sprijin real în grija de zi cu zi',
+				text: 'Echipa vede din timp care rezidenți prezintă semne de vulnerabilitate sau au nevoie de atenție suplimentară noaptea, reducând riscurile și presiunea din ture.'
 			},
 			{
-				label: 'Preț',
-				text: 'La cerere.'
+				label: 'Zero camere video, integrare simplă',
+				text: 'Respect complet pentru demnitatea rezidenților și posibilitatea de a începe rapid cu un program pilot pe câteva camere dedicate.'
 			}
 		],
+		carePackages: ['Program Pilot · Camere dedicate'],
 		carePhoto: 'ECRAN · DASHBOARD, TOATE CAMERELE',
-		cta: 'Vorbiți cu noi'
+		careCta: 'Solicită o demonstrație'
 	},
 	who: {
 		title: 'Cine suntem',
-		intro: 'Lareon Sense este construit de BLZ LABS SRL în Sibiu, România.',
-		foundersLabel: 'Fondatori',
-		founderPhoto: 'FOTO FONDATOR',
-		founderName: 'Nume Prenume',
-		founderRole: 'rol',
-		madeIn: 'BLZ LABS SRL · Făcut în Sibiu',
-		dasText:
-			'Pilotul rulează cu un partener de îngrijire (numele va fi anunțat aici), în primele 5 locuințe, în 2026.',
-		contactTitle: 'Vorbiți cu noi',
+		headline: 'O prezență invizibilă, născută dintr-o grijă foarte personală.',
+		paragraphs: [
+			'Misiunea noastră este să protejăm liniștea și independența seniorilor prin monitorizare radar inteligentă: o prezență invizibilă care le poartă de grijă.',
+			'Am pornit Lareon Sense dintr-o nevoie pe care o trăim și noi zi de zi: vrem să știm că părinții noștri sunt în siguranță, lăsându-i să îmbătrânească armonios și independent, în confortul propriei case. În același timp, știm cât de importantă și solicitantă este grija pentru seniori în cămine — de aceea construim un aliat discret pentru echipele de îngrijire, care să le facă munca mai ușoară și să le sprijine în menținerea unui standard superior de îngrijire.'
+		],
+		principlesTitle: 'Principiile după care construim',
+		principles: [
+			{
+				title: 'Demnitate fără compromis',
+				text: 'Fără camere video și fără nimic de purtat.'
+			},
+			{
+				title: 'Intimitate reală',
+				text: 'Datele rămân acasă, pe Home Hub.'
+			},
+			{
+				title: 'Alături de oameni',
+				text: 'Proiectat cu gândul la familii și la echipele de îngrijire din teren.'
+			}
+		],
+		foundersLabel: 'Oamenii din spatele Lareon Sense',
+		founders: [
+			{
+				photoLabel: 'FOTO · MIHAELA-DANIELA BIELZ',
+				name: 'Mihaela-Daniela Bielz',
+				role: 'Co-Fondator și CEO',
+				bio: 'A construit de la zero modelele AI ale Lareon Sense — de la detecția căderilor și a rutinei zilnice, până la separarea a doi seniori în aceeași cameră. Cu 13 ani de experiență în machine learning și leadership tehnic, coordonează produsul și parteneriatele de pilot din teren.'
+			},
+			{
+				photoLabel: 'FOTO · RĂZVAN BIELZ',
+				name: 'Răzvan Bielz',
+				role: 'Co-Fondator și CTO',
+				bio: 'A proiectat și construit prima versiune hardware și infrastructura locală (Home Hub), astfel încât datele să rămână procesate sigur în locuință. Cu 12 ani în inginerie software și arhitectură AI, transformă tehnologia complexă într-un sistem simplu și de încredere, zi de zi.'
+			}
+		],
+		madeIn: 'BLZ LABS SRL · Sibiu, România',
+		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
-			'Pentru un părinte acasă, pentru un cămin sau pentru o întrebare. Vă răspundem într-o zi lucrătoare.',
+			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi — fără call center și fără obligații.',
 		draftNote: 'SIT ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
+		phoneLabel: 'Telefon',
+		phoneValue: '+40 ··· ··· ···',
+		phoneNote: 'PLACEHOLDER',
+		emailLabel: 'Email',
+		emailValue: 'contact@lareonsense.com',
+		hoursLabel: 'Program',
+		hoursValue: 'Luni – Vineri, 09:00 – 18:00',
 		form: {
 			name: 'Nume',
+			namePlaceholder: 'Numele tău',
 			contact: 'Email sau telefon',
-			audience: 'Pentru acasă sau pentru cămin',
-			audienceOptions: ['Pentru un părinte acasă', 'Pentru un cămin', 'Încă nu știu'],
-			message: 'Mesaj (opțional)',
+			contactPlaceholder: 'Cum preferi să te contactăm?',
+			audience: 'Pentru ce ai nevoie de noi?',
+			audiencePlaceholder: 'Alege o opțiune',
+			audienceOptions: [
+				'Pentru părinții mei acasă',
+				'Pentru un cămin de seniori',
+				'Altă întrebare'
+			],
+			message: 'Mesajul tău',
+			messagePlaceholder: 'Spune-ne pe scurt despre situația ta sau numărul de camere',
 			submit: 'Trimite mesajul',
 			errorSummary: 'Mesajul nu a fost trimis. Verificați câmpurile marcate.',
 			errors: {
@@ -191,49 +317,49 @@ export const ro: Dictionary = {
 			},
 			confirmationTitle: 'Mulțumim. Mesajul tău este notat.',
 			confirmationText:
-				'Acest formular nu trimite încă nimic: este o primă versiune a site-ului. Sunați sau scrieți-ne la numărul și adresa de lângă formular.',
+				'Acest formular nu trimite încă nimic: este o primă versiune a site-ului. Scrieți-ne direct la contact@lareonsense.com.',
 			again: 'Scrieți alt mesaj'
-		},
-		promise: 'Răspundem într-o zi lucrătoare.',
-		phoneLabel: 'Telefon',
-		emailLabel: 'Email'
+		}
 	},
 	faq: {
-		title: 'Întrebări frecvente',
+		title: 'Întrebări frecvente (FAQ)',
 		items: [
 			{
-				q: 'Ce știe despre părintele meu?',
-				a: 'Simte prezența, mișcarea și postura cu radar. Nu înregistrează imagini sau sunet. Totul se procesează în casă; nicio imagine nu pleacă niciodată, pentru că nici nu există. Vizitatorii sunt filtrați (în dezvoltare, verificat în pilot).'
+				q: 'Ce detectează senzorul exact?',
+				a: 'Lareon Sense folosește unde radar discrete (mmWave) pentru a detecta căderile și pentru a urmări tiparele de mișcare: stările de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutina obișnuită. Nu înregistrează imagini și nu captează sunet.'
 			},
 			{
-				q: 'Dacă cade internetul?',
-				a: 'Senzorii rulează pe hubul din casă, astfel că o cădere este în continuare observată. Dar alerta are nevoie de internet ca să ajungă pe telefonul tău și poate pleca doar când conexiunea revine. Păstrați un vecin sau un telefon fix ca rezervă.'
+				q: 'Unde se montează și cum se instalează?',
+				a: 'Senzorul se fixează discret pe perete, la înălțime, și comunică cu Home Hub-ul din locuință. Totul se conectează la o priză obișnuită și la internet, fără cabluri trase prin pereți și fără modificări în casă.'
 			},
 			{
-				q: 'Ce e cu animalele de companie?',
-				a: 'Nu avem încă un rezultat validat pentru animalele de companie. Sunt mici și se mișcă aproape de podea; locuințele din pilot ne vor spune, iar noi scriem aici.'
+				q: 'Ce se întâmplă dacă locuiesc două persoane în aceeași cameră — sau dacă vin musafiri ori există animale de companie?',
+				a: 'Sistemul este construit special pentru a separa două persoane (părinți sau colegi de cameră într-un cămin), urmărind separat rutina fiecăreia și excluzând automat musafirii, îngrijitorii sau animalele domestice.'
 			},
 			{
-				q: 'Cum se instalează?',
-				a: 'Venim în casă, cu acordul părintelui. Un senzor mic merge pe un raft sau într-un colț al camerei, hubul lângă router. Nimic de purtat. O singură vizită.'
+				q: 'Trebuie ca seniorul să poarte o brățară sau să folosească un telefon?',
+				a: 'Nu. Acesta este principalul avantaj al monitorizării ambientale: seniorul nu trebuie să poarte nimic, să încarce baterii sau să știe să folosească o aplicație. Mai mulți membri ai familiei pot conecta propriile telefoane sub același abonament de familie.'
 			},
 			{
-				q: 'Ce înseamnă non-medical?',
-				a: 'Lareon Sense nu este dispozitiv medical. Nu diagnostichează, nu dă sfaturi medicale, nu înlocuiește un serviciu de alertare medicală și nu sună la 112. Observă o cădere și îi spune unei persoane, care decide ce face mai departe.'
+				q: 'Unde sunt stocate datele și cât de sigur este sistemul?',
+				a: 'Datele sunt înregistrate și procesate local, pe Home Hub-ul din locuință, și nu părăsesc efectiv casa. Către aplicație sunt transmise exclusiv informații în formă agregată (alerte și tendințe de rutină). Nu există fotografii, filmări sau înregistrări audio, iar întregul sistem respectă standardele europene de confidențialitate (GDPR).'
 			}
 		]
 	},
 	footer: {
+		tagline:
+			'Lareon Sense — O prezență invizibilă care le poartă de grijă: monitorizare radar inteligentă, fără camere video și cu procesare locală.',
 		companyLine: 'BLZ LABS SRL · Sibiu, România',
-		statusLine: 'Lareon Sense este în pilot și nu se vinde încă.',
-		contactTitle: 'Contact',
+		navTitle: 'Navigație',
 		legalTitle: 'Legal',
 		legalItems: [
 			{ label: 'Politica de confidențialitate', planned: 'PLANIFICAT' },
-			{ label: 'Termeni și condiții', planned: 'PLANIFICAT' }
+			{ label: 'Termeni și condiții', planned: 'PLANIFICAT' },
+			{ label: 'Politica de cookies', planned: 'PLANIFICAT' }
 		],
 		langTitle: 'Limbă',
 		disclaimer:
-			'Lareon Sense nu este dispozitiv medical și nu înlocuiește serviciile de alertare medicală sau apelurile de urgență.'
+			'Lareon Sense nu este dispozitiv medical și nu înlocuiește serviciile de alertare medicală sau apelurile de urgență.',
+		copyright: '© 2026 Lareon Sense. Toate drepturile rezervate.'
 	}
 };

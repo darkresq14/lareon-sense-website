@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import PhotoPlaceholder from './PhotoPlaceholder.svelte';
@@ -12,11 +12,15 @@
 	<div class="container">
 		<div class="routes__grid">
 			<article
-				id={sectionIds.contact}
+				id={sectionIds.home}
 				class="card card--lift route"
 				aria-labelledby="route-home-title"
 			>
-				<h2 class="route__title" id="route-home-title">{t.routes.homeTitle}</h2>
+				<div class="route__header">
+					<h2 class="route__title" id="route-home-title">{t.routes.homeTitle}</h2>
+					<p class="route__subtitle">{t.routes.homeSubtitle}</p>
+				</div>
+
 				<dl class="route__list">
 					{#each t.routes.homeItems as item (item.label)}
 						<div class="route__item">
@@ -25,23 +29,33 @@
 						</div>
 					{/each}
 				</dl>
+
 				<div class="route__photos">
 					{#each t.routes.homePhotos as label (label)}
 						<PhotoPlaceholder {label} ratio="4 / 3" compact />
 					{/each}
 				</div>
-				<div class="route__photos">
-					<PhotoPlaceholder label={t.routes.carePhoto} ratio="16 / 9" compact />
+
+				<div class="route__footer">
+					<ul class="route__packages">
+						{#each t.routes.homePackages as pkg (pkg)}
+							<li class="package-pill">{pkg}</li>
+						{/each}
+					</ul>
+					<a class="button button--primary" href={contactHref}>{t.routes.homeCta}</a>
 				</div>
-				<a class="button button--secondary" href={contactHref}>{t.routes.cta}</a>
 			</article>
 
 			<article
-				id={sectionIds.contact}
+				id={sectionIds.care}
 				class="card card--lift route"
 				aria-labelledby="route-care-title"
 			>
-				<h2 class="route__title" id="route-care-title">{t.routes.careTitle}</h2>
+				<div class="route__header">
+					<h2 class="route__title" id="route-care-title">{t.routes.careTitle}</h2>
+					<p class="route__subtitle">{t.routes.careSubtitle}</p>
+				</div>
+
 				<dl class="route__list">
 					{#each t.routes.careItems as item (item.label)}
 						<div class="route__item">
@@ -50,10 +64,19 @@
 						</div>
 					{/each}
 				</dl>
-				<div class="route__photos">
+
+				<div class="route__photo-single">
 					<PhotoPlaceholder label={t.routes.carePhoto} ratio="16 / 9" compact />
 				</div>
-				<a class="button button--secondary" href={contactHref}>{t.routes.cta}</a>
+
+				<div class="route__footer">
+					<ul class="route__packages">
+						{#each t.routes.carePackages as pkg (pkg)}
+							<li class="package-pill">{pkg}</li>
+						{/each}
+					</ul>
+					<a class="button button--secondary" href={contactHref}>{t.routes.careCta}</a>
+				</div>
 			</article>
 		</div>
 	</div>
@@ -66,15 +89,25 @@
 	}
 
 	.route {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--space-5);
-		align-content: start;
 		padding: var(--space-6);
 		scroll-margin-top: var(--space-5);
 	}
 
+	.route__header {
+		display: grid;
+		gap: var(--space-2);
+	}
+
 	.route__title {
 		font-size: var(--text-h3);
+	}
+
+	.route__subtitle {
+		color: var(--color-olive);
+		font-size: var(--text-caption);
 	}
 
 	.route__list {
@@ -83,17 +116,17 @@
 	}
 
 	.route__item dt {
-		font-family: var(--font-mono);
-		font-weight: 500;
-		font-size: var(--text-mono);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--color-olive);
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: var(--text-caption);
+		line-height: 1.4;
+		color: var(--color-teal);
 	}
 
 	.route__item dd {
 		margin: var(--space-1) 0 0;
 		font-size: var(--text-caption);
+		color: var(--color-olive);
 	}
 
 	.route__photos {
@@ -102,8 +135,31 @@
 		gap: var(--space-3);
 	}
 
-	.route .button {
-		justify-self: start;
+	.route__footer {
+		margin-top: auto;
+		display: grid;
+		gap: var(--space-4);
+		justify-items: start;
+		padding-top: var(--space-4);
+		border-top: var(--border);
+	}
+
+	.route__packages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.package-pill {
+		padding: 6px 12px;
+		background: var(--color-sand);
+		border: var(--border);
+		border-radius: var(--radius-pill);
+		font-family: var(--font-mono);
+		font-weight: 500;
+		font-size: 0.875rem;
+		line-height: 1.3;
+		color: var(--color-charcoal);
 	}
 
 	@media (min-width: 900px) {

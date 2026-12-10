@@ -12,6 +12,7 @@ export const sectionIds = {
 	home: 'for-home',
 	care: 'for-care-home',
 	how: 'how-it-works',
+	wellness: 'wellness-flow',
 	who: 'who-we-are',
 	contact: 'contact',
 	faq: 'faq'
@@ -41,11 +42,11 @@ export interface Dictionary {
 	hero: {
 		title: string;
 		sub: string;
-		status: string;
 		primary: string;
 		secondary: string;
-		anchorNoCameras: string;
-		anchorLocalData: string;
+		tags: string[];
+		tagsLabel: string;
+		mediaBadge: string;
 		videoLabel: string;
 		sceneAlt: string;
 		pillNoImages: string;
@@ -73,48 +74,87 @@ export interface Dictionary {
 	};
 	fall: {
 		title: string;
+		intro: string;
 		steps: { title: string; text: string }[];
-		state: string;
-		note: string;
-		target: string;
+		closingTitle: string;
+		closingText: string;
+		nonMedicalNote: string;
+	};
+	wellness: {
+		title: string;
+		intro: string;
+		steps: { title: string; text: string }[];
+		mockup: {
+			eyebrow: string;
+			residentBadge: string;
+			residentA: string;
+			residentB: string;
+			title: string;
+			metrics: { label: string; text: string; tone: 'ochre' | 'teal' | 'terracotta' }[];
+			activityStates: {
+				label: string;
+				pct: number;
+				kind: 'active' | 'rest' | 'still' | 'away';
+			}[];
+			recommendationLabel: string;
+			recommendationText: string;
+			footerNote: string;
+		};
 	};
 	why: {
 		title: string;
+		intro: string;
 		cards: { title: string; text: string; proof: string }[];
 	};
 	abroad: {
 		title: string;
+		subtitle: string;
 		text: string;
-		points: { label: string; text: string }[];
-		internet: string;
+		cards: { title: string; text: string; tone: 'moss' | 'terracotta' | 'ochre' }[];
 	};
 	routes: {
 		homeTitle: string;
+		homeSubtitle: string;
 		homeItems: { label: string; text: string }[];
+		homePackages: string[];
 		homePhotos: string[];
+		homeCta: string;
 		careTitle: string;
+		careSubtitle: string;
 		careItems: { label: string; text: string }[];
+		carePackages: string[];
 		carePhoto: string;
-		cta: string;
+		careCta: string;
 	};
 	who: {
 		title: string;
-		intro: string;
+		headline: string;
+		paragraphs: string[];
+		principlesTitle: string;
+		principles: { title: string; text: string }[];
 		foundersLabel: string;
-		founderPhoto: string;
-		founderName: string;
-		founderRole: string;
+		founders: { photoLabel: string; name: string; role: string; bio: string }[];
 		madeIn: string;
-		dasText: string;
 		contactTitle: string;
 		contactIntro: string;
 		draftNote: string;
+		phoneLabel: string;
+		phoneValue: string;
+		phoneNote: string;
+		emailLabel: string;
+		emailValue: string;
+		hoursLabel: string;
+		hoursValue: string;
 		form: {
 			name: string;
+			namePlaceholder: string;
 			contact: string;
+			contactPlaceholder: string;
 			audience: string;
+			audiencePlaceholder: string;
 			audienceOptions: string[];
 			message: string;
+			messagePlaceholder: string;
 			submit: string;
 			errorSummary: string;
 			errors: { name: string; contact: string; audience: string };
@@ -122,21 +162,19 @@ export interface Dictionary {
 			confirmationText: string;
 			again: string;
 		};
-		promise: string;
-		phoneLabel: string;
-		emailLabel: string;
 	};
 	faq: {
 		title: string;
 		items: { q: string; a: string }[];
 	};
 	footer: {
+		tagline: string;
 		companyLine: string;
-		statusLine: string;
-		contactTitle: string;
+		navTitle: string;
 		legalTitle: string;
 		legalItems: { label: string; planned: string }[];
 		langTitle: string;
 		disclaimer: string;
+		copyright: string;
 	};
 }

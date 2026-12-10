@@ -2,9 +2,9 @@ import type { Dictionary } from './types';
 
 export const en: Dictionary = {
 	meta: {
-		title: 'Lareon Sense · Senses a fall. Sees nothing.',
+		title: 'Lareon Sense · Intelligent ambient care for seniors',
 		description:
-			'Radar in the room, no camera, nothing to wear. Lareon Sense detects falls and learns the daily routine of one or two seniors, at home or in private care homes. In a pilot with a care partner, 2026.',
+			'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and tells two seniors apart in the same room — camera-free and processed locally.',
 		langSwitchLabel: 'Switch language'
 	},
 	skipLink: 'Skip to content',
@@ -19,13 +19,19 @@ export const en: Dictionary = {
 		menuClose: 'Close menu'
 	},
 	hero: {
-		title: 'Senses a fall. Sees nothing.',
-		sub: 'Radar in the room for one or two parents, no camera, nothing to wear. You get the alert on your phone.',
-		status: 'PILOT · 5 HOMES · 2026',
-		primary: 'For parents at home',
-		secondary: 'For a care home',
-		anchorNoCameras: 'Fără camere',
-		anchorLocalData: 'Date locale',
+		title: 'Intelligent ambient care for seniors — living alone or together.',
+		sub: 'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and gently distinguishes two seniors in the same room.',
+		primary: 'For home',
+		secondary: 'For care homes',
+		tags: [
+			'Camera-free',
+			'No wearables',
+			'Local processing (Home Hub)',
+			'Fall detection',
+			'2-resident separation'
+		],
+		tagsLabel: 'Key Lareon Sense capabilities',
+		mediaBadge: 'No cameras · Complete privacy',
 		videoLabel:
 			"Animation: a wall sensor notices two parents in the living room and sends a calm notification to the family's phone",
 		sceneAlt: 'Sunlit living room with two elderly parents, an awake Yorkie, and a wall sensor',
@@ -45,143 +51,259 @@ export const en: Dictionary = {
 	tiles: {
 		homeTitle: 'At home',
 		homeText:
-			'One or two parents, in the home they know. A sensor on the shelf tells you when something is wrong, and says nothing on the quiet days.',
-		homeLink: 'See what you get at home',
-		homePhoto: 'PHOTO · LIVING ROOM, SENSOR ON SHELF',
+			'Safety that lets your parents age gracefully and independently in the comfort of their own home. The sensor watches discreetly, notices falls and routine shifts — without cameras, bracelets, or changing how they live.',
+		homeLink: 'See how it works at home →',
+		homePhoto: 'PHOTO · LIVING ROOM, SENSOR ON WALL',
 		careTitle: 'In a care home',
 		careText:
-			'Night shifts and double rooms, with one sensor in each room and one list for the staff on duty.',
-		careLink: 'See what a care home gets',
-		carePhoto: 'PHOTO · CARE HOME ROOM, TWO RESIDENTS, SENSOR ON WALL'
+			'A discreet ally for the care team, day and night. Real-time insights including for double rooms, instant fall alerts, and early frailty signals — supporting faster response and a higher standard of care.',
+		careLink: 'See the care-home solution →',
+		carePhoto: 'PHOTO · CARE HOME DOUBLE ROOM, TWO RESIDENTS, SENSOR ON WALL'
 	},
 	fall: {
 		title: 'What happens on a fall',
+		intro:
+			'From the moment of the incident to help arriving, with no buttons to press and no time lost.',
 		steps: [
 			{
-				title: 'A fall is detected in the room',
-				text: 'The sensor feels its shape with radar. Nobody has to press anything.'
+				title: 'The fall is detected instantly',
+				text: 'The radar sensor immediately recognizes a loss of balance and impact — even in the dark, in the bathroom, or if the person cannot call out for help.'
 			},
 			{
-				title: 'The hub checks it, in the home',
-				text: 'The decision is made by a small box inside the house, not in the cloud.'
+				title: 'Automatic check, no false alarms',
+				text: 'Within seconds, the system confirms a real fall rather than bending down, sitting abruptly, or dropping an object on the floor.'
 			},
 			{
-				title: 'The family phone gets the alert',
-				text: 'A message says who fell and in which room.'
+				title: 'Family or staff receive the alert',
+				text: "The notification arrives immediately on designated family members' phones or on care staff phones and smartwatches, clearly naming the room and resident involved."
 			},
 			{
-				title: 'You call. Then someone goes.',
-				text: 'If nobody answers, a named neighbour or the care staff is next on the list.'
+				title: 'Timely intervention',
+				text: 'Help arrives in minutes rather than hours — reducing the risk of complications when a senior remains on the floor without support.'
 			}
 		],
-		state: 'Fall detection: validated in the lab, measured in the pilot.',
-		note: 'Non-medical system: it does not call 112. It tells you.',
-		target: 'TARGET: UNDER 10 SECONDS IN THE HOME · BEING MEASURED NOW IN THE PILOT'
+		closingTitle: 'Every minute counts.',
+		closingText:
+			'An unreported fall can turn a minor incident into a long hospital stay. With Lareon Sense, you do not rely on a panic button left on the nightstand.',
+		nonMedicalNote: 'NON-MEDICAL SYSTEM · DOES NOT CALL 112; ALERTS DESIGNATED CONTACTS'
+	},
+	wellness: {
+		title: 'Beyond emergencies: anticipating fall risk early',
+		intro:
+			'Most falls do not happen out of nowhere — daily routine shows warning signs days or weeks ahead.',
+		steps: [
+			{
+				title: 'Learns normal routine (separately for each senior)',
+				text: 'In the first weeks, the system builds an individual baseline for each person: the 4 activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and routine shifts — automatically excluding visitors, carers, or pets.'
+			},
+			{
+				title: 'Notices subtle changes over time',
+				text: 'Slower steps, more time spent resting, fragmented nights, or gradual motor decline are quiet signals that are hard to catch during a short phone call or weekend visit.'
+			},
+			{
+				title: 'Computes the frailty index (non-medical)',
+				text: 'Changes across these daily habits are translated into a clear, easy-to-follow indicator showing routine stability and flagging periods of higher vulnerability early.'
+			},
+			{
+				title: 'Early warning, preventive action',
+				text: 'The family or care team receives a clear summary before an incident happens — enough time for a call, a preventive check-up, or adjusting daily support.'
+			}
+		],
+		mockup: {
+			eyebrow: 'A/B SEPARATION · INDIVIDUAL PROFILE',
+			residentBadge: '2 RESIDENTS IN ROOM',
+			residentA: 'Resident A',
+			residentB: 'Resident B (Elena)',
+			title: 'Routine trend · Resident B (Elena)',
+			metrics: [
+				{
+					label: 'Gait',
+					text: 'slower walking pace over the past 10 days',
+					tone: 'terracotta'
+				},
+				{
+					label: 'Night',
+					text: 'more fragmented sleep and more frequent night visits vs. baseline',
+					tone: 'ochre'
+				},
+				{
+					label: 'Activity',
+					text: 'more time spent in the Resting state',
+					tone: 'teal'
+				}
+			],
+			activityStates: [
+				{ label: 'Active', pct: 24, kind: 'active' },
+				{ label: 'Resting', pct: 52, kind: 'rest' },
+				{ label: 'Stationary', pct: 18, kind: 'still' },
+				{ label: 'Away', pct: 6, kind: 'away' }
+			],
+			recommendationLabel: 'Recommendation',
+			recommendationText:
+				'Increased risk of fatigue and instability — worth a preventive check-in.',
+			footerNote: 'NON-MEDICAL INDEX · PROCESSED LOCALLY ON HOME HUB'
+		}
 	},
 	why: {
 		title: 'Why without a camera',
+		intro: 'Real safety should never come at the cost of dignity.',
 		cards: [
 			{
-				title: 'Radar, not a lens',
-				text: 'It feels movement and posture with radio waves. There is no image to see, to take or to leak.',
-				proof: '60 GHz mmWave'
+				title: 'Radar, not a camera',
+				text: 'The sensor never films or records sound. It only senses movement, posture, and rhythm via radar waves — nothing that could expose personal privacy, even in the bedroom or bathroom.',
+				proof: '60 GHz mmWave · 0 IMAGES'
 			},
 			{
 				title: 'Tells two people apart',
-				text: 'Two parents in the same room keep separate routines, so the alert says who.',
-				proof: 'A/B SEPARATION · VALIDATED IN THE LAB'
+				text: 'Whether parents live together or share a double room in a care home, Lareon Sense tracks each routine separately and ignores visitors, carers, or pets.',
+				proof: '2-RESIDENT RE-ID · A/B SEPARATION'
 			},
 			{
-				title: 'Everything stays in the home',
-				text: 'All processing happens on the hub in the house. No images exist, and none ever leave.',
-				proof: 'ON-DEVICE PROCESSING · 0 IMAGES SENT'
-			},
-			{
-				title: 'Nothing to wear or charge',
-				text: 'No bracelet left on the nightstand, no battery to forget. The room does the work.',
+				title: 'No bracelets, no charging, nothing to forget',
+				text: 'Seniors never have to wear anything on their wrist, charge batteries, or press panic buttons. The system works silently, around the clock, in the background.',
 				proof: '0 DEVICES ON THE BODY'
+			},
+			{
+				title: 'Data stays inside the home, on the Home Hub',
+				text: 'All raw data is recorded and processed locally on the Home Hub in the residence and never leaves the house. Only aggregated safety alerts and routine trends reach your phone.',
+				proof: 'LOCAL PROCESSING · HOME HUB'
 			}
 		]
 	},
 	abroad: {
 		title: 'Far from Romania?',
-		text: "The alert reaches your phone wherever you live, in your time zone. Setup is done at your parent's home, with their consent, by us.",
-		points: [
+		subtitle: 'Care knows no time zone.',
+		text: 'When you are thousands of kilometres away, an unanswered phone call can derail your entire day. Lareon Sense gives you peace of mind knowing your parents are well — with full respect for their independence and privacy.',
+		cards: [
 			{
-				label: 'YOUR TIME ZONE',
-				text: 'The message arrives when it happens, wherever you are.'
+				title: 'No answer when you call',
+				text: 'Glance at the app and see right away that everything is in its usual daily rhythm — the phone may simply be in another room or on silent.',
+				tone: 'moss'
 			},
 			{
-				label: 'RO FOR YOUR PARENT · EN FOR YOU',
-				text: 'A Romanian phone line for them, English for you.'
+				title: 'Something unexpected happens',
+				text: 'You receive an instant alert and can immediately notify a neighbour, a nearby relative, or emergency services.',
+				tone: 'terracotta'
+			},
+			{
+				title: 'A tougher week, spotted early',
+				text: 'See early if sleep becomes restless or daily rhythm shifts — so you know right when it is time for a longer call or a visit.',
+				tone: 'ochre'
 			}
-		],
-		internet:
-			'It needs internet in the home for the alert to leave. Inside the home, sensing does not depend on it.'
+		]
 	},
 	routes: {
-		homeTitle: 'For a parent at home',
+		homeTitle: 'For care at home',
+		homeSubtitle: 'Ideal for parents living alone or as a couple.',
 		homeItems: [
 			{
-				label: 'What you get',
-				text: 'Fall alerts on your phone, for one or two people in the same room. Fall detection: validated in the lab, measured in the pilot. Daily routine: in development, part of the pilot.'
+				label: 'One family subscription, multiple phones connected',
+				text: 'Children, siblings, or close relatives — everyone involved can receive alerts and follow wellbeing directly from their own phone.'
 			},
 			{
-				label: 'How it is installed',
-				text: "We place a small sensor on a shelf or in a corner of the room, and a hub near the router. One visit, with your parent's consent."
+				label: 'Discreet mounting, no renovations',
+				text: 'The sensors and Home Hub install quickly in key rooms (bedroom, living room, bathroom).'
 			},
 			{
-				label: 'What it costs in the pilot',
-				text: 'Agreed with you before anything is installed. Lareon Sense is not on sale yet.'
+				label: 'Instant alerts and routine summaries',
+				text: 'Immediate notifications in case of a fall alongside clear wellbeing trends.'
 			},
 			{
-				label: 'Who to call',
-				text: 'A Romanian phone line for your parent, English for you.'
+				label: 'Effortless for parents',
+				text: 'Nothing to wear, configure, or press.'
+			},
+			{
+				label: 'Dedicated setup support',
+				text: 'We guide you step by step, even if you live abroad.'
 			}
 		],
+		homePackages: ['Package 1 · 1 room', 'Package 2 · Apartment', 'Package 3 · House'],
 		homePhotos: ['RENDER · SENSOR V1', 'RENDER · HOME HUB'],
+		homeCta: 'Request a call',
 		careTitle: 'For a care home',
+		careSubtitle:
+			'An ally for dedicated care teams aiming for faster response and a higher standard of care.',
 		careItems: [
 			{
-				label: 'Night shifts',
-				text: 'A fall in any room reaches the staff on duty.'
+				label: 'Instant alerts on phone or smartwatch',
+				text: 'Staff on duty receive immediate notifications straight to their phone or smartwatch, wherever they are.'
 			},
 			{
-				label: 'Double rooms',
-				text: 'Two residents in the same room, each with their own status.'
+				label: 'Coverage for single and double rooms',
+				text: 'Automatically differentiates two residents in the same room, with no mixed-up alarms.'
 			},
 			{
-				label: 'One dashboard',
-				text: 'Every room on one list, for the night shift.'
+				label: 'Real support in day-to-day care',
+				text: 'Teams see early which residents show signs of vulnerability or need extra night-time attention, reducing risk and shift pressure.'
 			},
 			{
-				label: 'Price',
-				text: 'Price on request.'
+				label: 'Zero cameras, simple onboarding',
+				text: 'Full respect for resident dignity and the option to start quickly with a pilot program across a few dedicated rooms.'
 			}
 		],
+		carePackages: ['Pilot Program · Dedicated rooms'],
 		carePhoto: 'SCREEN · DASHBOARD, ALL ROOMS',
-		cta: 'Talk to us'
+		careCta: 'Request a demo'
 	},
 	who: {
 		title: 'Who we are',
-		intro: 'Lareon Sense is built by BLZ LABS SRL in Sibiu, Romania.',
-		foundersLabel: 'Founders',
-		founderPhoto: 'FOUNDER PHOTO',
-		founderName: 'Name Surname',
-		founderRole: 'role',
-		madeIn: 'BLZ LABS SRL · Made in Sibiu',
-		dasText:
-			'The pilot runs with a care partner (to be named here), in the first 5 homes, in 2026.',
-		contactTitle: 'Talk to us',
+		headline: 'An invisible presence, born from a deeply personal concern.',
+		paragraphs: [
+			'Our mission is to protect the peace of mind and independence of seniors through intelligent radar sensing: an invisible presence that watches over them.',
+			'We started Lareon Sense from a need we experience every day ourselves: wanting to know our parents are safe while letting them age gracefully and independently in the comfort of their own home. At the same time, we know how vital and demanding care work is in senior homes — so we are building a discreet ally for care teams that makes their work easier and supports a higher standard of care.'
+		],
+		principlesTitle: 'The principles we build by',
+		principles: [
+			{
+				title: 'Uncompromising dignity',
+				text: 'No cameras and nothing to wear.'
+			},
+			{
+				title: 'True privacy',
+				text: 'Data stays at home, on the Home Hub.'
+			},
+			{
+				title: 'Beside real people',
+				text: 'Designed with families and frontline care teams in mind.'
+			}
+		],
+		foundersLabel: 'The people behind Lareon Sense',
+		founders: [
+			{
+				photoLabel: 'PHOTO · MIHAELA-DANIELA BIELZ',
+				name: 'Mihaela-Daniela Bielz',
+				role: 'Co-Founder & CEO',
+				bio: "Built Lareon Sense's AI models from scratch — from fall detection and daily routine tracking to separating two seniors in the same room. With 13 years in machine learning and technical leadership, she leads product direction and field pilot partnerships."
+			},
+			{
+				photoLabel: 'PHOTO · RĂZVAN BIELZ',
+				name: 'Răzvan Bielz',
+				role: 'Co-Founder & CTO',
+				bio: 'Designed and built the first hardware version and local Edge infrastructure (Home Hub) so all data stays safely processed inside the home. With 12 years in software engineering and AI architecture, he turns complex sensing into a simple, dependable daily system.'
+			}
+		],
+		madeIn: 'BLZ LABS SRL · Sibiu, Romania',
+		contactTitle: 'Talk directly with us',
 		contactIntro:
-			'For a parent at home, for a care home, or for a question. We answer within one working day.',
+			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us — no call centre and no obligation.',
 		draftNote: 'DRAFT SITE: THIS FORM DOES NOT SEND YET.',
+		phoneLabel: 'Phone',
+		phoneValue: '+40 ··· ··· ···',
+		phoneNote: 'PLACEHOLDER',
+		emailLabel: 'Email',
+		emailValue: 'contact@lareonsense.com',
+		hoursLabel: 'Hours',
+		hoursValue: 'Monday – Friday, 09:00 – 18:00',
 		form: {
-			name: 'Your name',
+			name: 'Name',
+			namePlaceholder: 'Your name',
 			contact: 'Email or phone',
-			audience: 'For home or care home',
-			audienceOptions: ['For a parent at home', 'For a care home', 'Not sure yet'],
-			message: 'Message (optional)',
+			contactPlaceholder: 'How do you prefer we reach you?',
+			audience: 'How can we help?',
+			audiencePlaceholder: 'Choose an option',
+			audienceOptions: ['For my parents at home', 'For a senior care home', 'Another question'],
+			message: 'Your message',
+			messagePlaceholder: 'Tell us briefly about your situation or number of rooms',
 			submit: 'Send message',
 			errorSummary: 'The message was not sent. Check the marked fields.',
 			errors: {
@@ -191,49 +313,49 @@ export const en: Dictionary = {
 			},
 			confirmationTitle: 'Thank you. Your message is noted.',
 			confirmationText:
-				'This form does not send anything yet: this is a first version of the site. Call or write to us at the number and address beside the form.',
+				'This form does not send anything yet: this is a first version of the site. Write to us directly at contact@lareonsense.com.',
 			again: 'Write another message'
-		},
-		promise: 'We answer within one working day.',
-		phoneLabel: 'Phone',
-		emailLabel: 'Email'
+		}
 	},
 	faq: {
-		title: 'Questions we hear often',
+		title: 'Frequently asked questions (FAQ)',
 		items: [
 			{
-				q: 'What does it know about my parent?',
-				a: 'It senses presence, movement and posture with radar. It never records images or sound. Everything is processed inside the home; no image ever leaves, because none exists. Visitors are filtered out (in development, checked in the pilot).'
+				q: 'What exactly does the sensor detect?',
+				a: 'Lareon Sense uses discreet radar waves (mmWave) to detect falls and track movement patterns: activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and other deviations from normal routine. It never records images or captures audio.'
 			},
 			{
-				q: 'What if the internet goes down?',
-				a: 'Sensing runs on the hub inside the home, so a fall is still noticed. But the alert needs internet to reach your phone, and can only leave once the connection is back. Keep a neighbour or a landline as backup.'
+				q: 'Where is it mounted and how is it installed?',
+				a: 'The sensor mounts discreetly high on a wall and communicates with the Home Hub inside the residence. Everything plugs into a standard power outlet and connects to the internet, with no cables run through walls and no home modifications.'
 			},
 			{
-				q: 'What about pets?',
-				a: 'We have no validated result for pets yet. They are small and move close to the floor; the pilot homes will tell us, and we will write it here.'
+				q: 'What if two people live in the same room — or visitors or pets are present?',
+				a: 'The system is purpose-built to separate two people (parents or roommates in a care home), tracking each routine independently while automatically excluding visitors, carers, or domestic pets.'
 			},
 			{
-				q: 'How is it installed?',
-				a: "We come to the home, with your parent's consent. A small sensor goes on a shelf or in a corner of the room, the hub near the router. Nothing to wear. One visit."
+				q: 'Does the senior need to wear a bracelet or use a phone?',
+				a: 'No. That is the core advantage of ambient sensing: the senior never has to wear anything, charge batteries, or know how to use an app. Multiple family members can connect their own phones under the same family subscription.'
 			},
 			{
-				q: 'What does non-medical mean?',
-				a: 'Lareon Sense is not a medical device. It does not diagnose, give health advice, replace a medical alert service or call 112. It notices a fall and tells a person, who then decides what to do.'
+				q: 'Where is the data stored and how secure is the system?',
+				a: 'Data is recorded and processed locally on the Home Hub inside the home and never leaves the house. Only aggregated information (safety alerts and routine trends) is sent to the app. There are no photos, video, or audio recordings, and the entire system complies with European privacy standards (GDPR).'
 			}
 		]
 	},
 	footer: {
+		tagline:
+			'Lareon Sense — An invisible presence that watches over them: intelligent radar monitoring, camera-free and locally processed.',
 		companyLine: 'BLZ LABS SRL · Sibiu, Romania',
-		statusLine: 'Lareon Sense is in a pilot and not on sale yet.',
-		contactTitle: 'Contact',
+		navTitle: 'Navigation',
 		legalTitle: 'Legal',
 		legalItems: [
 			{ label: 'Privacy policy', planned: 'PLANNED' },
-			{ label: 'Terms', planned: 'PLANNED' }
+			{ label: 'Terms and conditions', planned: 'PLANNED' },
+			{ label: 'Cookie policy', planned: 'PLANNED' }
 		],
 		langTitle: 'Language',
 		disclaimer:
-			'Lareon Sense is not a medical device and does not replace medical alert services or emergency calls.'
+			'Lareon Sense is not a medical device and does not replace medical alert services or emergency calls.',
+		copyright: '© 2026 Lareon Sense. All rights reserved.'
 	}
 };

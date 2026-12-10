@@ -5,6 +5,13 @@
 	import { sectionIds } from '#lib/i18n';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
+
+	const navLinks = $derived([
+		{ id: sectionIds.home, label: t.nav.home },
+		{ id: sectionIds.care, label: t.nav.care },
+		{ id: sectionIds.how, label: t.nav.how },
+		{ id: sectionIds.who, label: t.nav.who }
+	]);
 </script>
 
 <footer class="footer">
@@ -15,18 +22,18 @@
 					<img src={asset('brand/lareon-sense-logo.svg')} width="36" height="36" alt="" />
 					<span>Lareon Sense</span>
 				</a>
-				<p>{t.footer.companyLine}</p>
-				<p class="footer__status">{t.footer.statusLine}</p>
+				<p>{t.footer.tagline}</p>
+				<p class="footer__company">{t.footer.companyLine}</p>
 			</div>
 
-			<nav class="footer__col" aria-label={t.footer.contactTitle}>
-				<h2 class="mono footer__title">{t.footer.contactTitle}</h2>
+			<nav class="footer__col" aria-label={t.footer.navTitle}>
+				<h2 class="mono footer__title">{t.footer.navTitle}</h2>
 				<ul>
-					<li>
-						<a href={resolve('/[lang]', { lang }) + '/#' + sectionIds.contact}>
-							{t.who.contactTitle}
-						</a>
-					</li>
+					{#each navLinks as item (item.id)}
+						<li>
+							<a href={resolve('/[lang]', { lang }) + '/#' + item.id}>{item.label}</a>
+						</li>
+					{/each}
 				</ul>
 			</nav>
 
@@ -48,7 +55,10 @@
 			</div>
 		</div>
 
-		<p class="footer__disclaimer">{t.footer.disclaimer}</p>
+		<div class="footer__bottom">
+			<p class="footer__disclaimer">{t.footer.disclaimer}</p>
+			<p class="footer__copyright">{t.footer.copyright}</p>
+		</div>
 	</div>
 </footer>
 
@@ -84,10 +94,11 @@
 	.footer__brand p {
 		font-size: var(--text-caption);
 		color: var(--color-charcoal);
+		max-width: 44ch;
 	}
 
-	.footer__status {
-		color: var(--color-olive);
+	.footer__company {
+		color: var(--color-olive) !important;
 	}
 
 	.footer__col {
@@ -130,11 +141,21 @@
 		background: var(--color-alabaster);
 	}
 
-	.footer__disclaimer {
+	.footer__bottom {
+		display: grid;
+		gap: var(--space-2);
 		margin-top: var(--space-8);
 		padding-top: var(--space-5);
 		border-top: var(--border);
+	}
+
+	.footer__disclaimer {
 		max-width: 72ch;
+		font-size: var(--text-caption);
+		color: var(--color-olive);
+	}
+
+	.footer__copyright {
 		font-size: var(--text-caption);
 		color: var(--color-olive);
 	}

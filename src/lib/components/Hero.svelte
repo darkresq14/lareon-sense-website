@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import HeroMedia from './HeroMedia.svelte';
@@ -16,32 +16,30 @@
 			<div class="hero__actions">
 				<a
 					class="button button--primary"
-					href={resolve('/[lang]', { lang }) + '/#' + sectionIds.contact}
+					href={resolve('/[lang]', { lang }) + '/#' + sectionIds.home}
 				>
 					{t.hero.primary}
 				</a>
 				<a
 					class="button button--secondary"
-					href={resolve('/[lang]', { lang }) + '/#' + sectionIds.contact}
+					href={resolve('/[lang]', { lang }) + '/#' + sectionIds.care}
 				>
 					{t.hero.secondary}
 				</a>
 			</div>
 
-			<ul class="hero__anchors" aria-label="Fără camere · Date locale">
-				<li class="anchor">
-					<span class="anchor__dot" aria-hidden="true"></span>{t.hero.anchorNoCameras}
-				</li>
-				<li class="anchor">
-					<span class="anchor__dot anchor__dot--ochre" aria-hidden="true"></span>{t.hero
-						.anchorLocalData}
-				</li>
+			<ul class="hero__tags" aria-label={t.hero.tagsLabel}>
+				{#each t.hero.tags as tag, index (tag)}
+					<li class="hero__tag">
+						<span
+							class="tag__dot"
+							class:tag__dot--ochre={index === t.hero.tags.length - 1}
+							aria-hidden="true"
+						></span>
+						<span>{tag}</span>
+					</li>
+				{/each}
 			</ul>
-
-			<p class="status">
-				<span class="status__label">Status</span>
-				<span class="mono">{t.hero.status}</span>
-			</p>
 		</div>
 
 		<div class="hero__media">
@@ -66,67 +64,47 @@
 		gap: var(--space-5);
 	}
 
+	.hero__text h1 {
+		font-size: clamp(2rem, 1.3rem + 2.5vw, 2.75rem);
+		line-height: 1.14;
+	}
+
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-3);
 	}
 
-	.hero__anchors {
+	.hero__tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-3) var(--space-5);
+		gap: var(--space-2);
 	}
 
-	.anchor {
+	.hero__tag {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
+		padding: 6px 12px;
+		background: var(--color-alabaster);
+		border: var(--border);
+		border-radius: var(--radius-pill);
 		font-family: var(--font-mono);
 		font-weight: 500;
 		font-size: var(--text-mono);
-		letter-spacing: 0.04em;
+		line-height: 1.35;
 		color: var(--color-teal);
 	}
 
-	.anchor__dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		background: var(--color-teal);
-	}
-
-	.anchor__dot--ochre {
-		background: var(--color-ochre);
-	}
-
-	.status {
-		display: inline-flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: var(--space-3);
-		padding: var(--space-2) var(--space-4);
-		background: var(--color-sand);
-		border: var(--border);
-		border-radius: var(--radius-pill);
-		width: fit-content;
-	}
-
-	.status__label {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		font-family: var(--font-body);
-		font-weight: 500;
-		font-size: var(--text-caption);
-		color: var(--color-charcoal);
-	}
-
-	.status__label::before {
-		content: '';
+	.tag__dot {
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
+		background: var(--color-teal);
+		flex: none;
+	}
+
+	.tag__dot--ochre {
 		background: var(--color-ochre);
 	}
 
