@@ -486,9 +486,9 @@ export const en: Dictionary = {
 		navTitle: 'Navigation',
 		legalTitle: 'Legal',
 		legalItems: [
-			{ label: 'Privacy policy', planned: 'PLANNED' },
-			{ label: 'Terms and conditions', planned: 'PLANNED' },
-			{ label: 'Cookie policy', planned: 'PLANNED' }
+			{ doc: 'privacy', label: 'Privacy policy', status: 'DRAFT' },
+			{ doc: 'terms', label: 'Terms and conditions', status: 'DRAFT' },
+			{ doc: 'cookies', label: 'Cookie policy', status: 'DRAFT' }
 		],
 		langTitle: 'Language',
 		disclaimer:

@@ -2,10 +2,15 @@
 	import { asset, resolve } from '$app/paths';
 	import type { Snippet } from 'svelte';
 	import { sectionIds } from '#lib/i18n';
-	import type { Dictionary, Language } from '#lib/i18n';
+	import type { Dictionary, Language, LegalDocId } from '#lib/i18n';
 	import LanguageSwitch from './LanguageSwitch.svelte';
 
-	let { lang, t, children }: { lang: Language; t: Dictionary; children: Snippet } = $props();
+	let {
+		lang,
+		t,
+		currentLegal,
+		children
+	}: { lang: Language; t: Dictionary; currentLegal?: LegalDocId; children: Snippet } = $props();
 
 	const navItems = $derived([
 		{ id: sectionIds.home, label: t.nav.home },
@@ -58,7 +63,7 @@
 		</nav>
 
 		<div class="header__actions">
-			<LanguageSwitch {lang} label={t.meta.langSwitchLabel} />
+			<LanguageSwitch {lang} label={t.meta.langSwitchLabel} {currentLegal} />
 			<a class="button button--primary header__cta" href={talkHref}>{t.nav.talk}</a>
 			<button
 				type="button"

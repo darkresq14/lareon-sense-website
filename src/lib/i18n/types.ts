@@ -1,5 +1,7 @@
 export type Language = 'ro' | 'en';
 
+export type LegalDocId = 'privacy' | 'terms' | 'cookies';
+
 export const languages: readonly Language[] = ['ro', 'en'];
 
 export const languageNames: Record<Language, string> = {
@@ -240,7 +242,7 @@ export interface Dictionary {
 		companyLine: string;
 		navTitle: string;
 		legalTitle: string;
-		legalItems: { label: string; planned: string }[];
+		legalItems: { doc: LegalDocId; label: string; status?: string }[];
 		langTitle: string;
 		disclaimer: string;
 		copyright: string;

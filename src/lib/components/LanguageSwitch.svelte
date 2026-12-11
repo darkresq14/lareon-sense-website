@@ -2,19 +2,31 @@
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { languageNames, languages } from '#lib/i18n';
-	import type { Language } from '#lib/i18n';
+	import type { Language, LegalDocId } from '#lib/i18n';
 
 	let {
 		lang,
 		label,
-		variant = 'header'
-	}: { lang: Language; label: string; variant?: 'header' | 'footer' } = $props();
+		variant = 'header',
+		currentLegal
+	}: {
+		lang: Language;
+		label: string;
+		variant?: 'header' | 'footer';
+		currentLegal?: LegalDocId;
+	} = $props();
 
 	// Both versions share their section ids, so the switch keeps the visitor's place.
 	let hash = $state('');
 	onMount(() => {
 		hash = window.location.hash;
 	});
+
+	function hrefFor(code: Language) {
+		return currentLegal
+			? resolve('/[lang]/[doc]', { lang: code, doc: currentLegal }) + '/' + hash
+			: resolve('/[lang]', { lang: code }) + '/' + hash;
+	}
 </script>
 
 {#if variant === 'header'}
@@ -23,7 +35,7 @@
 			{#each languages as code (code)}
 				<li>
 					<a
-						href={resolve('/[lang]', { lang: code }) + '/' + hash}
+						href={hrefFor(code)}
 						onfocus={() => (hash = window.location.hash)}
 						onmouseenter={() => (hash = window.location.hash)}
 						hreflang={code}
@@ -43,7 +55,7 @@
 			{#each languages as code (code)}
 				<li>
 					<a
-						href={resolve('/[lang]', { lang: code }) + '/' + hash}
+						href={hrefFor(code)}
 						onfocus={() => (hash = window.location.hash)}
 						onmouseenter={() => (hash = window.location.hash)}
 						hreflang={code}

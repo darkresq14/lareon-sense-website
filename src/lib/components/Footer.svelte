@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
-	import type { Dictionary, Language } from '#lib/i18n';
+	import type { Dictionary, Language, LegalDocId } from '#lib/i18n';
 	import LanguageSwitch from './LanguageSwitch.svelte';
 	import { sectionIds } from '#lib/i18n';
 
-	let { lang, t }: { lang: Language; t: Dictionary } = $props();
+	let { lang, t, currentLegal }: { lang: Language; t: Dictionary; currentLegal?: LegalDocId } =
+		$props();
 
 	const navLinks = $derived([
 		{ id: sectionIds.home, label: t.nav.home },
@@ -40,10 +41,17 @@
 			<div class="footer__col">
 				<h2 class="mono footer__title">{t.footer.legalTitle}</h2>
 				<ul>
-					{#each t.footer.legalItems as item (item.label)}
+					{#each t.footer.legalItems as item (item.doc)}
 						<li class="footer__legal">
-							<span>{item.label}</span>
-							<span class="mono footer__planned">{item.planned}</span>
+							<a
+								href={resolve('/[lang]/[doc]', { lang, doc: item.doc }) + '/'}
+								aria-current={item.doc === currentLegal ? 'page' : undefined}
+							>
+								{item.label}
+							</a>
+							{#if item.status}
+								<span class="mono footer__draft">{item.status}</span>
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -51,7 +59,7 @@
 
 			<div class="footer__col">
 				<h2 class="mono footer__title">{t.footer.langTitle}</h2>
-				<LanguageSwitch {lang} label={t.footer.langTitle} variant="footer" />
+				<LanguageSwitch {lang} label={t.footer.langTitle} variant="footer" {currentLegal} />
 			</div>
 		</div>
 
@@ -138,15 +146,20 @@
 		gap: var(--space-2);
 		min-height: var(--touch-target);
 		font-size: var(--text-caption);
-		color: var(--color-olive);
 	}
 
-	.footer__planned {
+	.footer__legal a[aria-current='page'] {
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.footer__draft {
 		font-size: var(--text-mono);
 		padding: 2px 10px;
-		border: var(--border);
+		border: 1px solid var(--color-ochre);
 		border-radius: var(--radius-pill);
-		background: var(--color-alabaster);
+		background: var(--tint-ochre-soft);
+		color: var(--color-charcoal);
 	}
 
 	.footer__bottom {

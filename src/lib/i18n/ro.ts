@@ -491,9 +491,9 @@ export const ro: Dictionary = {
 		navTitle: 'Navigație',
 		legalTitle: 'Legal',
 		legalItems: [
-			{ label: 'Politica de confidențialitate', planned: 'PLANIFICAT' },
-			{ label: 'Termeni și condiții', planned: 'PLANIFICAT' },
-			{ label: 'Politica de cookies', planned: 'PLANIFICAT' }
+			{ doc: 'privacy', label: 'Politica de confidențialitate', status: 'CIORNĂ' },
+			{ doc: 'terms', label: 'Termeni și condiții', status: 'CIORNĂ' },
+			{ doc: 'cookies', label: 'Politica de cookies', status: 'CIORNĂ' }
 		],
 		langTitle: 'Limbă',
 		disclaimer:
