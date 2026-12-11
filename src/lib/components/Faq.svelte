@@ -112,6 +112,13 @@
 		font-size: var(--text-caption);
 	}
 
+	.faq__panel p {
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.faq__chevron {
 			transition: none;

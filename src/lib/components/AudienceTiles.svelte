@@ -81,13 +81,14 @@
 		display: grid;
 		gap: var(--space-3);
 		max-width: 48ch;
-		margin-inline: auto;
-		text-align: center;
-		justify-items: center;
 	}
 
 	.tile__body p {
 		color: var(--color-olive);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.tile__more {
@@ -100,7 +101,6 @@
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 		width: fit-content;
-		margin-inline: auto;
 	}
 
 	@media (min-width: 900px) {

@@ -285,10 +285,6 @@
 </section>
 
 <style>
-	.who h2 {
-		text-align: center;
-	}
-
 	.who__top {
 		display: grid;
 		gap: var(--space-6);
@@ -300,8 +296,6 @@
 		display: grid;
 		gap: var(--space-4);
 		align-content: start;
-		justify-items: center;
-		text-align: center;
 	}
 
 	.who__headline {
@@ -331,8 +325,6 @@
 		display: grid;
 		gap: 4px;
 		padding: var(--space-4);
-		text-align: center;
-		justify-items: center;
 		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
 	}
 
@@ -354,7 +346,6 @@
 		display: grid;
 		gap: var(--space-3);
 		padding: var(--space-6);
-		text-align: center;
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
 
@@ -385,8 +376,6 @@
 	.mission-pillar {
 		display: grid;
 		gap: 6px;
-		text-align: center;
-		justify-items: center;
 	}
 
 	.mission-pillar + .mission-pillar {
@@ -397,7 +386,6 @@
 	.mission-pillar__head {
 		display: flex;
 		align-items: center;
-		justify-content: center;
 		gap: var(--space-2);
 	}
 
@@ -426,6 +414,10 @@
 		font-size: 0.9375rem;
 		line-height: 1.5;
 		color: var(--color-olive);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.who__sub {
@@ -436,21 +428,17 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--color-teal);
-		text-align: center;
 	}
 
 	.founder-quote {
 		display: grid;
 		gap: var(--space-4);
 		margin-top: var(--space-4);
-		max-width: 840px;
-		margin-inline: auto;
 		padding: var(--space-6);
 		background: var(--color-cream);
 		border: 1px solid var(--color-ochre);
 		border-radius: var(--radius-card);
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
-		text-align: center;
 	}
 
 	.founder-quote__mark {
@@ -460,12 +448,10 @@
 	.founder-quote__body {
 		display: grid;
 		gap: var(--space-3);
-		justify-items: center;
 	}
 
 	.founder-quote__text {
 		margin: 0;
-		margin-inline: auto;
 		display: grid;
 		gap: var(--space-3);
 		font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
@@ -474,11 +460,18 @@
 		max-width: 55ch;
 	}
 
+	.founder-quote__text p {
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
+	}
+
 	.founder-quote__footer {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		justify-content: center;
+		justify-content: space-between;
 		gap: var(--space-2) var(--space-4);
 		padding-top: var(--space-3);
 		border-top: var(--border);
@@ -556,6 +549,10 @@
 		color: var(--color-olive);
 		font-size: var(--text-caption);
 		margin-top: var(--space-1);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.values {
@@ -568,8 +565,6 @@
 		display: grid;
 		gap: var(--space-2);
 		align-content: start;
-		justify-items: center;
-		text-align: center;
 		padding: var(--space-5);
 		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
 	}
@@ -577,7 +572,6 @@
 	.value-card__head {
 		display: flex;
 		align-items: center;
-		justify-content: center;
 		gap: var(--space-3);
 	}
 
@@ -606,8 +600,13 @@
 	}
 
 	.value-card p {
+		padding-left: 22px;
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.contact-section {
@@ -632,6 +631,10 @@
 	.contact__intro {
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.contact__details {
@@ -761,21 +764,24 @@
 	@media (min-width: 640px) {
 		.mission-pillars {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0;
-		}
-
-		.mission-pillar {
-			padding-inline: var(--space-4);
+			gap: var(--space-5);
 		}
 
 		.mission-pillar + .mission-pillar {
 			padding-top: 0;
 			border-top: 0;
+			padding-left: var(--space-5);
 			border-left: var(--border);
 		}
 
 		.founder-quote {
 			padding: var(--space-7);
+		}
+
+		.founder-quote__body {
+			grid-template-columns: auto 1fr;
+			gap: var(--space-5);
+			align-items: start;
 		}
 	}
 

@@ -26,12 +26,6 @@
 </section>
 
 <style>
-	.why h2,
-	.why .section__intro {
-		text-align: center;
-		margin-inline: auto;
-	}
-
 	.cards {
 		display: grid;
 		gap: var(--space-4);
@@ -42,14 +36,19 @@
 		display: grid;
 		gap: var(--space-3);
 		align-content: start;
-		justify-items: center;
-		text-align: center;
 		padding: var(--space-6);
 	}
 
 	.why-card p {
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+	}
+
+	.why-card p:not(.why-card__proof) {
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.why-card__proof {

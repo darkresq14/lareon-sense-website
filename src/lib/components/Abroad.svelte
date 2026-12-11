@@ -86,6 +86,10 @@
 		padding-left: 22px;
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	@media (min-width: 900px) {

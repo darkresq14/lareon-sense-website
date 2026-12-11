@@ -97,6 +97,13 @@
 		max-width: 44ch;
 	}
 
+	.footer__brand p:not(.footer__company) {
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
+	}
+
 	.footer__company {
 		color: var(--color-olive) !important;
 	}
@@ -154,6 +161,10 @@
 		max-width: 72ch;
 		font-size: var(--text-caption);
 		color: var(--color-olive);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.footer__copyright {

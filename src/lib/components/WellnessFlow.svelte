@@ -359,12 +359,6 @@
 </section>
 
 <style>
-	.wellness h2,
-	.wellness .section__intro {
-		text-align: center;
-		margin-inline: auto;
-	}
-
 	.wellness__grid {
 		display: grid;
 		gap: var(--space-7);
@@ -411,6 +405,10 @@
 	.wellness__step-text {
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.mockup {

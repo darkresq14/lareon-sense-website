@@ -126,6 +126,10 @@ strong {
 	color: var(--color-olive);
 	font-size: var(--text-caption);
 	line-height: 1.6;
+	text-align: justify;
+	text-align-last: left;
+	hyphens: auto;
+	-webkit-hyphens: auto;
 }
 
 /* Type helpers */
@@ -145,6 +149,10 @@ strong {
 	font-size: var(--text-caption);
 	line-height: 1.6;
 	max-width: 48ch;
+	text-align: justify;
+	text-align-last: left;
+	hyphens: auto;
+	-webkit-hyphens: auto;
 }
 
 @media (min-width: 760px) {

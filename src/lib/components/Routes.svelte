@@ -128,8 +128,6 @@
 	.route__header {
 		display: grid;
 		gap: var(--space-2);
-		text-align: center;
-		justify-items: center;
 	}
 
 	.route__title {
@@ -139,6 +137,10 @@
 	.route__subtitle {
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.route__list {
@@ -158,6 +160,10 @@
 		margin: var(--space-1) 0 0;
 		font-size: var(--text-caption);
 		color: var(--color-olive);
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.route__photos {
@@ -204,8 +210,7 @@
 		margin-top: auto;
 		display: grid;
 		gap: var(--space-4);
-		text-align: center;
-		justify-items: center;
+		justify-items: start;
 		padding-top: var(--space-4);
 		border-top: var(--border);
 	}
@@ -213,7 +218,6 @@
 	.route__packages {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
 		gap: var(--space-2);
 	}
 
@@ -222,6 +226,10 @@
 		line-height: 1.45;
 		color: var(--color-olive);
 		max-width: 48ch;
+		text-align: justify;
+		text-align-last: left;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 
 	.package-pill {
