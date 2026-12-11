@@ -2,7 +2,7 @@
 
 @font-face {
 	font-family: 'Plus Jakarta Sans';
-	src: url('/fonts/PlusJakartaSans.ttf') format('truetype');
+	src: url('/fonts/PlusJakartaSans.woff2') format('woff2');
 	font-weight: 200 800;
 	font-style: normal;
 	font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
 	font-family: 'DM Sans';
-	src: url('/fonts/DMSans.ttf') format('truetype');
+	src: url('/fonts/DMSans.woff2') format('woff2');
 	font-weight: 100 1000;
 	font-style: normal;
 	font-display: swap;
@@ -18,7 +18,7 @@
 
 @font-face {
 	font-family: 'JetBrains Mono';
-	src: url('/fonts/JetBrainsMono.ttf') format('truetype');
+	src: url('/fonts/JetBrainsMono.woff2') format('woff2');
 	font-weight: 100 800;
 	font-style: normal;
 	font-display: swap;

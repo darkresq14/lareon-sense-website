@@ -11,7 +11,15 @@
 	let canvasEl: HTMLCanvasElement | undefined = $state();
 	let playing = $state(true);
 	let webglError = $state(false);
-	let isVisible = $state(true);
+	let isVisible = $state(false);
+
+	interface SceneController {
+		startLoop: () => void;
+		stopLoop: () => void;
+		renderSingleFrame: () => void;
+	}
+
+	let sceneController = $state<SceneController | null>(null);
 
 	interface ProjectedLabel {
 		key: string;
@@ -49,6 +57,19 @@
 		variant === 'home' ? t.tiles.scene3d.homeFooterBadge : t.tiles.scene3d.careFooterBadge
 	);
 
+	$effect(() => {
+		const ctrl = sceneController;
+		if (!ctrl) return;
+		if (playing && isVisible) {
+			ctrl.startLoop();
+		} else {
+			ctrl.stopLoop();
+			if (!playing && isVisible) {
+				ctrl.renderSingleFrame();
+			}
+		}
+	});
+
 	onMount(() => {
 		if (!stageEl || !canvasEl) return;
 
@@ -58,6 +79,7 @@
 		}
 
 		let disposed = false;
+		let started = false;
 		let rafId = 0;
 		let elapsed = 0;
 		let lastTs = 0;
@@ -69,8 +91,16 @@
 		let renderer: ThreeNS.WebGLRenderer | null = null;
 		let scene: ThreeNS.Scene | null = null;
 		let resizeObserver: ResizeObserver | null = null;
-		let intersectionObserver: IntersectionObserver | null = null;
-		let renderSingleFrame: (() => void) | null = null;
+		let loadObserver: IntersectionObserver | null = null;
+		let visibilityObserver: IntersectionObserver | null = null;
+
+		const stopLoop = () => {
+			if (rafId !== 0) {
+				cancelAnimationFrame(rafId);
+				rafId = 0;
+			}
+			lastTs = 0;
+		};
 
 		const onPointerMove = (e: PointerEvent) => {
 			if (!stageEl) return;
@@ -88,7 +118,10 @@
 		stageEl.addEventListener('pointermove', onPointerMove);
 		stageEl.addEventListener('pointerleave', onPointerLeave);
 
-		(async () => {
+		const initScene = async () => {
+			if (started || disposed) return;
+			started = true;
+
 			try {
 				const THREE = await import('three');
 				if (disposed || !stageEl || !canvasEl) return;
@@ -114,7 +147,8 @@
 				const sun = new THREE.DirectionalLight(0xfff4e0, 1.38);
 				sun.position.set(7.5, 13, 8.5);
 				sun.castShadow = true;
-				sun.shadow.mapSize.set(1024, 1024);
+				const shadowMapSize = window.innerWidth < 768 ? 512 : 1024;
+				sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
 				sun.shadow.camera.near = 2;
 				sun.shadow.camera.far = 32;
 				sun.shadow.camera.left = -9;
@@ -173,53 +207,73 @@
 					labels = nextLabels;
 				};
 
-				renderSingleFrame = () => renderFrame(elapsed);
+				const loop = (ts: number) => {
+					rafId = 0;
+					if (disposed || !playing || !isVisible) {
+						lastTs = 0;
+						return;
+					}
+					if (lastTs === 0) lastTs = ts;
+					const dt = Math.min(0.05, (ts - lastTs) / 1000);
+					lastTs = ts;
+
+					elapsed += dt;
+					renderFrame(elapsed);
+					rafId = requestAnimationFrame(loop);
+				};
+
+				const startLoop = () => {
+					if (disposed || rafId !== 0 || !playing || !isVisible) return;
+					lastTs = 0;
+					rafId = requestAnimationFrame(loop);
+				};
+
 				updateSize();
 				renderFrame(0);
 
 				resizeObserver = new ResizeObserver(() => {
 					updateSize();
-					if (!playing) renderFrame(elapsed);
+					if (rafId === 0) renderFrame(elapsed);
 				});
 				resizeObserver.observe(stageEl);
 
-				intersectionObserver = new IntersectionObserver(
-					(entries) => {
-						isVisible = entries[0]?.isIntersecting ?? true;
-					},
-					{ threshold: 0.05 }
-				);
-				intersectionObserver.observe(stageEl);
-
-				const loop = (ts: number) => {
-					if (disposed) return;
-					if (lastTs === 0) lastTs = ts;
-					const dt = Math.min(0.05, (ts - lastTs) / 1000);
-					lastTs = ts;
-
-					if (playing && isVisible) {
-						elapsed += dt;
-						renderFrame(elapsed);
-					}
-					rafId = requestAnimationFrame(loop);
+				sceneController = {
+					startLoop,
+					stopLoop,
+					renderSingleFrame: () => renderFrame(elapsed)
 				};
-				rafId = requestAnimationFrame(loop);
 			} catch {
 				webglError = true;
 			}
-		})();
+		};
 
-		$effect(() => {
-			if (!playing && renderSingleFrame) {
-				renderSingleFrame();
-			}
-		});
+		visibilityObserver = new IntersectionObserver(
+			(entries) => {
+				isVisible = entries[0]?.isIntersecting ?? false;
+			},
+			{ threshold: 0.05 }
+		);
+		visibilityObserver.observe(stageEl);
+
+		loadObserver = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					loadObserver?.disconnect();
+					loadObserver = null;
+					void initScene();
+				}
+			},
+			{ rootMargin: '250px' }
+		);
+		loadObserver.observe(stageEl);
 
 		return () => {
 			disposed = true;
-			cancelAnimationFrame(rafId);
+			stopLoop();
+			sceneController = null;
 			resizeObserver?.disconnect();
-			intersectionObserver?.disconnect();
+			loadObserver?.disconnect();
+			visibilityObserver?.disconnect();
 			stageEl?.removeEventListener('pointermove', onPointerMove);
 			stageEl?.removeEventListener('pointerleave', onPointerLeave);
 
@@ -264,11 +318,11 @@
 						<svg class="fp3d__hub-icon" width="12" height="12" viewBox="0 0 16 16" fill="none">
 							<path
 								d="M8 1.5 13 3.4v4.2c0 3.2-2.1 5.8-5 6.9-2.9-1.1-5-3.7-5-6.9V3.4L8 1.5Z"
-								fill="#2E6F5E"
+								fill="var(--color-moss)"
 							/>
 							<path
 								d="M6.2 8.2 7.4 9.4 10 6.8"
-								stroke="#FAF7F2"
+								stroke="var(--color-alabaster)"
 								stroke-width="1.5"
 								stroke-linecap="round"
 								stroke-linejoin="round"
@@ -324,7 +378,12 @@
 		width: 100%;
 		aspect-ratio: 16 / 10.5;
 		overflow: hidden;
-		background: radial-gradient(ellipse at 50% 42%, #faf7f2 0%, #f3ece0 65%, #e9dfd0 100%);
+		background: radial-gradient(
+			ellipse at 50% 42%,
+			var(--color-alabaster) 0%,
+			var(--color-cream) 65%,
+			var(--color-sand) 100%
+		);
 		container-type: inline-size;
 	}
 
@@ -348,7 +407,7 @@
 		box-shadow: 0 4px 12px rgba(27, 36, 34, 0.08);
 		font-family: var(--font-mono);
 		font-weight: 600;
-		font-size: clamp(9.5px, 1.7cqi, 11.5px);
+		font-size: clamp(12px, 2cqi, 13px);
 		line-height: 1.2;
 		letter-spacing: 0.04em;
 		color: var(--color-charcoal);
@@ -412,8 +471,8 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 36px;
-		padding: 0 14px;
+		min-height: 44px;
+		padding: 0 16px;
 		border: var(--border);
 		border-radius: var(--radius-pill);
 		background: var(--color-cream);
