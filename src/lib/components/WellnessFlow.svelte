@@ -359,6 +359,12 @@
 </section>
 
 <style>
+	.wellness h2,
+	.wellness .section__intro {
+		text-align: center;
+		margin-inline: auto;
+	}
+
 	.wellness__grid {
 		display: grid;
 		gap: var(--space-7);
@@ -409,8 +415,11 @@
 
 	.mockup {
 		display: grid;
-		gap: var(--space-4);
-		padding: var(--space-5);
+		gap: var(--space-3);
+		padding: var(--space-4);
+		max-width: 460px;
+		width: 100%;
+		margin-inline: auto;
 		box-shadow: 0 14px 32px rgba(27, 36, 34, 0.06);
 		container-type: inline-size;
 	}
@@ -425,7 +434,7 @@
 
 	.mockup__eyebrow {
 		color: var(--color-teal);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 	}
 
 	.mockup__badges {
@@ -435,7 +444,7 @@
 	}
 
 	.mockup__badge {
-		padding: 3px 10px;
+		padding: 2px 8px;
 		background: var(--color-sand);
 		border: var(--border);
 		border-radius: var(--radius-pill);
@@ -464,7 +473,7 @@
 		border: var(--border);
 		background: var(--color-cream);
 		color: var(--color-olive);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 		font-weight: 500;
 		cursor: pointer;
 		transition:
@@ -493,15 +502,15 @@
 
 	.gauge-panel {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-3);
 		align-items: center;
-		padding-top: var(--space-4);
+		padding-top: var(--space-3);
 		border-top: var(--border);
 	}
 
 	.gauge-wrap {
 		position: relative;
-		width: 210px;
+		width: 150px;
 		margin-inline: auto;
 	}
 
@@ -527,7 +536,7 @@
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: 8px;
+		bottom: 6px;
 		display: grid;
 		justify-items: center;
 		line-height: 1.1;
@@ -543,13 +552,13 @@
 	.gauge-score__num {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 2rem;
+		font-size: 1.625rem;
 		color: var(--color-charcoal);
 	}
 
 	.gauge-score__den {
 		font-family: var(--font-mono);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		color: var(--color-olive);
 	}
 
@@ -578,9 +587,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		padding: 4px 10px;
+		padding: 3px 9px;
 		border-radius: var(--radius-pill);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		font-weight: 700;
 		color: var(--color-charcoal);
 	}
@@ -601,25 +610,25 @@
 	}
 
 	.gauge-summary__text {
-		font-size: var(--text-caption);
+		font-size: 0.875rem;
 		color: var(--color-charcoal);
-		line-height: 1.45;
+		line-height: 1.4;
 	}
 
 	.plots-grid {
 		display: grid;
-		gap: var(--space-4);
-		padding-top: var(--space-4);
+		gap: var(--space-3);
+		padding-top: var(--space-3);
 		border-top: var(--border);
 	}
 
 	.plot-card {
 		display: grid;
-		gap: var(--space-2);
+		gap: 6px;
 	}
 
 	.plot-card + .plot-card {
-		padding-top: var(--space-4);
+		padding-top: var(--space-3);
 		border-top: var(--border);
 	}
 
@@ -633,7 +642,7 @@
 	.plot-card__title {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 		color: var(--color-teal);
 	}
 
@@ -669,7 +678,7 @@
 	.kpi-value {
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 1.375rem;
+		font-size: 1.1875rem;
 		line-height: 1.2;
 		color: var(--color-charcoal);
 	}
@@ -689,6 +698,7 @@
 	.plot-svg {
 		width: 100%;
 		height: auto;
+		max-height: 66px;
 	}
 
 	.plot-axis-label {
@@ -698,15 +708,15 @@
 	}
 
 	.plot-card__caption {
-		font-size: 0.875rem;
-		line-height: 1.4;
+		font-size: 0.8125rem;
+		line-height: 1.35;
 		color: var(--color-olive);
 	}
 
 	.activity-box {
 		display: grid;
-		gap: var(--space-3);
-		padding-top: var(--space-4);
+		gap: var(--space-2);
+		padding-top: var(--space-3);
 		border-top: var(--border);
 	}
 
@@ -725,7 +735,7 @@
 	.activity-bar__track {
 		display: flex;
 		gap: 3px;
-		height: 12px;
+		height: 10px;
 	}
 
 	.activity-bar__seg {
@@ -753,8 +763,8 @@
 	.activity-bar__legend {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-2) var(--space-3);
-		font-size: 0.875rem;
+		gap: 6px var(--space-2);
+		font-size: 0.8125rem;
 		color: var(--color-olive);
 	}
 
@@ -826,15 +836,15 @@
 		display: grid;
 		grid-template-columns: auto 1fr;
 		align-items: start;
-		gap: var(--space-3);
-		padding-top: var(--space-4);
+		gap: var(--space-2);
+		padding-top: var(--space-3);
 		border-top: var(--border);
-		font-size: var(--text-caption);
+		font-size: 0.875rem;
 		color: var(--color-charcoal);
 	}
 
 	.mockup__rec .dot {
-		margin-top: 8px;
+		margin-top: 6px;
 	}
 
 	.mockup__rec--ochre strong {
@@ -846,42 +856,45 @@
 	}
 
 	.mockup__footer {
-		font-size: 0.875rem;
+		font-size: 0.75rem;
 		color: var(--color-olive);
 	}
 
-	@container (min-width: 470px) {
+	@container (min-width: 380px) {
 		.gauge-panel {
-			grid-template-columns: 200px 1fr;
-			gap: var(--space-5);
+			grid-template-columns: 146px 1fr;
+			gap: var(--space-3);
 		}
 
 		.gauge-wrap {
-			width: 200px;
+			width: 146px;
 			margin-inline: 0;
 		}
 
 		.plots-grid {
 			grid-template-columns: 1fr 1fr;
-			gap: var(--space-5);
+			gap: var(--space-4);
 		}
 
 		.plot-card + .plot-card {
 			padding-top: 0;
 			border-top: 0;
-			padding-left: var(--space-5);
+			padding-left: var(--space-4);
 			border-left: var(--border);
 		}
 	}
 
 	@media (min-width: 960px) {
 		.wellness__grid {
-			grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+			grid-template-columns: minmax(0, 6.2fr) minmax(0, 4.8fr);
 			gap: var(--space-7);
 		}
 
 		.mockup {
-			padding: var(--space-6);
+			padding: var(--space-4) var(--space-5);
+			max-width: 460px;
+			margin-inline: 0;
+			justify-self: end;
 			position: sticky;
 			top: calc(var(--header-height-desktop) + 24px);
 		}

@@ -26,6 +26,12 @@
 </section>
 
 <style>
+	.why h2,
+	.why .section__intro {
+		text-align: center;
+		margin-inline: auto;
+	}
+
 	.cards {
 		display: grid;
 		gap: var(--space-4);
@@ -36,6 +42,8 @@
 		display: grid;
 		gap: var(--space-3);
 		align-content: start;
+		justify-items: center;
+		text-align: center;
 		padding: var(--space-6);
 	}
 

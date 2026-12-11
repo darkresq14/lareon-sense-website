@@ -21,7 +21,7 @@ export const en: Dictionary = {
 	hero: {
 		title: 'Intelligent ambient care for seniors: living alone or together.',
 		sub: 'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and gently distinguishes two seniors in the same room.',
-		primary: 'For home',
+		primary: 'For Homes',
 		secondary: 'For care homes',
 		tags: ['No wearables or buttons', 'Local Hub processing', '2-resident separation'],
 		tagsLabel: 'Key Lareon Sense capabilities',
@@ -76,52 +76,52 @@ export const en: Dictionary = {
 		}
 	},
 	fall: {
-		title: 'What happens on a fall',
+		title: 'What Happens During a Fall',
 		intro:
 			'From the moment of the incident to help arriving, with no buttons to press and no time lost.',
 		steps: [
 			{
 				title: 'The fall is detected instantly',
-				text: 'The radar sensor immediately recognizes a loss of balance and impact, even in the dark, in the bathroom, or if the person cannot call out for help.'
+				text: 'The radar sensor immediately recognizes a loss of balance and impact, even in complete darkness, in the bathroom, or when the person cannot call out for help.'
 			},
 			{
-				title: 'Automatic check, filters out everyday movements',
-				text: 'Within seconds, the system confirms a real fall and filters out everyday movements like bending down, sitting abruptly, or dropping an object on the floor.'
+				title: 'Automatic verification, without false alarms',
+				text: 'Within seconds, the system confirms it is a real fall rather than bending down, sitting abruptly, or dropping an object.'
 			},
 			{
-				title: 'Family or staff receive the alert',
-				text: "The notification arrives immediately on designated family members' phones or on care staff phones and smartwatches, clearly naming the room and resident involved."
+				title: 'Family or care staff are alerted right away',
+				text: "An instant notification reaches designated family members' phones or the care team's phones and smartwatches, clearly identifying the room and resident involved."
 			},
 			{
 				title: 'Timely intervention',
-				text: 'Help arrives in minutes rather than hours, reducing the risk of complications when a senior remains on the floor without support.'
+				text: 'Help arrives in minutes instead of hours, significantly reducing the complications that happen when a senior remains on the floor unaided.'
 			}
 		],
-		closingTitle: 'Every minute counts.',
+		closingTitle: 'Every minute matters.',
 		closingText:
-			'An unreported fall can turn a minor incident into a long hospital stay. With Lareon Sense, you do not rely on a panic button left on the nightstand.',
+			'A fall that goes unnoticed can turn a minor incident into a lengthy hospital stay. With Lareon Sense, safety never depends on a panic button left on the nightstand.',
 		nonMedicalNote: 'NON-MEDICAL SYSTEM · DOES NOT CALL 112; ALERTS DESIGNATED CONTACTS'
 	},
 	wellness: {
-		title: 'Beyond falls: anticipating risk early',
+		title: 'Beyond Emergencies: Anticipating Fall Risk Early',
 		intro:
-			'Most falls do not happen out of nowhere: daily routine shows warning signs days or weeks ahead.',
+			"Most falls don't happen out of nowhere: daily routines show subtle warning signs days or weeks in advance.",
 		steps: [
 			{
-				title: 'Learns normal routine (separately for each senior)',
-				text: 'In the first weeks, the system builds an individual baseline for each person: the 4 activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and routine shifts, automatically excluding visitors, carers, or pets.'
+				title: 'Learns their natural routine (individually for each senior)',
+				text: "Over the first few weeks, the system builds each person's everyday baseline: the 4 activity states, sleep rhythm, walking speed, nighttime visits, and other deviations from routine, automatically filtering out guests, caregivers, and pets."
 			},
 			{
-				title: 'Notices subtle changes over time',
-				text: 'Slower steps, more time spent resting, fragmented nights, or gradual motor decline are quiet signals that are hard to catch during a short phone call or weekend visit.'
+				title: 'Spots subtle changes over time',
+				text: 'Slower steps, more time spent resting, fragmented sleep, or a gradual decline in motor indicators are easy to miss during a quick phone call or a weekend visit.'
 			},
 			{
-				title: 'Computes the frailty index (non-medical)',
-				text: 'Changes across these daily habits are translated into a clear, easy-to-follow indicator showing routine stability and flagging periods of higher vulnerability early.'
+				title: 'Calculates a non-medical frailty index',
+				text: 'Changes in these patterns are translated into a clear, easy-to-follow indicator that reflects routine stability and flags periods of increased vulnerability early on.'
 			},
 			{
-				title: 'Early warning, preventive action',
-				text: 'The family or care team receives a clear summary before an incident happens: enough time for a call, a preventive check-up, or adjusting daily support.'
+				title: 'Early notice, preventive action',
+				text: "Families and care teams receive a clear summary before an incident happens, giving you time for a check-in call, a preventive doctor's visit, or an adjustment in daily support."
 			}
 		],
 		mockup: {
@@ -265,45 +265,45 @@ export const en: Dictionary = {
 		]
 	},
 	abroad: {
-		title: 'Far from Romania?',
-		subtitle: 'Care knows no time zone.',
-		text: 'When you are thousands of kilometres away, an unanswered phone call can derail your entire day. Lareon Sense gives you peace of mind knowing your parents are well, with full respect for their independence and privacy.',
+		title: 'Far From Home?',
+		subtitle: 'Care knows no time zones.',
+		text: 'When you live thousands of kilometers away, an unanswered phone call can derail your entire day. Lareon Sense gives you the quiet reassurance that your parents are doing well, with complete respect for their independence and privacy.',
 		cards: [
 			{
-				title: 'No answer when you call',
-				text: 'Glance at the app and see right away that everything is in its usual daily rhythm: the phone may simply be in another room or on silent.',
+				title: "They don't pick up when you call",
+				text: 'Glance at the app and see right away that everything is normal and the day is unfolding at their usual pace: the phone was probably just left in another room or on silent.',
 				tone: 'moss'
 			},
 			{
 				title: 'Something unexpected happens',
-				text: 'You receive an instant alert and can immediately notify a neighbour, a nearby relative, or emergency services.',
+				text: 'You receive an instant alert so you can immediately reach out to a neighbor, a nearby relative, or emergency services.',
 				tone: 'terracotta'
 			},
 			{
-				title: 'A tougher week, spotted early',
-				text: 'See early if sleep becomes restless or daily rhythm shifts, so you know right when it is time for a longer call or a visit.',
+				title: 'A tougher week, noticed early',
+				text: "Spot restless nights or shifts in their daily rhythm before they escalate, so you know exactly when it's time for a longer call or a visit.",
 				tone: 'ochre'
 			}
 		]
 	},
 	routes: {
-		homeTitle: 'For care at home',
-		homeSubtitle: 'Ideal for parents living alone or as a couple.',
+		homeTitle: 'For Home Care',
+		homeSubtitle: 'Ideal for parents living on their own or as a couple.',
 		homeItems: [
 			{
-				label: 'One family subscription, multiple phones connected',
-				text: 'Children, siblings, or close relatives: everyone involved can receive alerts and follow wellbeing directly from their own phone.'
+				label: 'One family subscription, multiple connected phones',
+				text: 'Children, siblings, or close relatives can all receive alerts and check in on wellbeing directly from their own phones.'
 			},
 			{
-				label: 'Discreet mounting, no renovations',
-				text: 'The sensors and Hub install quickly in key rooms (bedroom, living room, bathroom).'
+				label: 'Discreet setup, no renovations',
+				text: 'Sensors and the Home Hub install quickly in key rooms (bedroom, living room, bathroom).'
 			},
 			{
 				label: 'Instant alerts and routine summaries',
-				text: 'Immediate notifications in case of a fall alongside clear wellbeing trends.'
+				text: 'Immediate fall notifications paired with clear wellbeing trends.'
 			},
 			{
-				label: 'Effortless for parents',
+				label: 'Zero effort for your parents',
 				text: 'Nothing to wear, configure, or press.'
 			},
 			{
@@ -311,7 +311,13 @@ export const en: Dictionary = {
 				text: 'We guide you step by step, even if you live abroad.'
 			}
 		],
-		homePackages: ['Package 1 · 1 room', 'Package 2 · Apartment', 'Package 3 · House'],
+		homePackages: [
+			'Standard Package · 3 sensors + Home Hub',
+			'Smaller packages available',
+			'+ Extra sensors anytime'
+		],
+		homePackagesNote:
+			'The standard package suits both apartments and houses, and can be expanded with additional sensors at any time.',
 		homeMedia: [
 			{
 				image: 'products/family-app-en.webp',
@@ -325,25 +331,25 @@ export const en: Dictionary = {
 			}
 		],
 		homeCta: 'Request a call',
-		careTitle: 'For a care home',
+		careTitle: 'For Care Facilities',
 		careSubtitle:
-			'An ally for dedicated care teams aiming for faster response and a higher standard of care.',
+			'A quiet ally for dedicated care teams looking to respond even faster and maintain the highest standard of dignified care.',
 		careItems: [
 			{
 				label: 'Instant alerts on phone or smartwatch',
-				text: 'Staff on duty receive immediate notifications straight to their phone or smartwatch, wherever they are.'
+				text: 'On-duty staff receive essential notifications immediately on their phone or smartwatch, wherever they are on the floor.'
 			},
 			{
-				label: 'Coverage for single and double rooms',
-				text: 'Automatically differentiates two residents in the same room, with no mixed-up alarms.'
+				label: 'Built for single and double rooms',
+				text: 'Automatically distinguishes between two residents sharing a room, eliminating mixed-up alerts.'
 			},
 			{
-				label: 'Real support in day-to-day care',
-				text: 'Teams see early which residents show signs of vulnerability or need extra night-time attention, reducing risk and shift pressure.'
+				label: 'Everyday support for care teams',
+				text: 'Staff can see ahead of time which residents show signs of vulnerability or need extra attention overnight, helping reduce risks and ease shift pressure.'
 			},
 			{
-				label: 'Zero cameras, simple onboarding',
-				text: 'Full respect for resident dignity and the option to start quickly with a pilot program across a few dedicated rooms.'
+				label: 'Zero cameras, smooth rollout',
+				text: 'Full respect for resident dignity and the option to start quickly with a dedicated pilot across a few rooms.'
 			}
 		],
 		carePackages: ['Pilot Program · Dedicated rooms'],
@@ -352,14 +358,14 @@ export const en: Dictionary = {
 			caption: 'Pilot interface · Care station with room names and live status',
 			alt: 'Tablet at a care station desk displaying the Lareon Sense multi-room dashboard with 9 rooms, resident names, and live status'
 		},
-		careCta: 'Request a demo'
+		careCta: 'Become a pilot partner'
 	},
 	who: {
-		title: 'Who we are',
-		headline: 'An invisible presence, born from a deeply personal concern.',
+		title: 'About Us',
+		headline: 'An invisible presence, born from a deeply personal care.',
 		missionTitle: 'Our mission',
 		missionLead:
-			'To support seniors’ independence and peace of mind with calm, camera-free radar sensing.',
+			'Our mission is to keep seniors safe and well-cared for with intelligent, non-intrusive radar monitoring.',
 		missionPillars: [
 			{
 				title: 'For families',
@@ -371,12 +377,12 @@ export const en: Dictionary = {
 			}
 		],
 		paragraphs: [
-			'We started Lareon Sense from a need we experience every day ourselves: wanting to know our parents are safe while letting them age gracefully and independently in the comfort of their own home. At the same time, we know how vital and demanding care work is in senior homes, so we are building a discreet ally for care teams that makes their work easier and supports a higher standard of care.'
+			"We started Lareon Sense out of a need we feel ourselves every single day: we want to know our parents are safe, while giving them the freedom to age gracefully and independently in the comfort of their own home. At the same time, we know how vital, and demanding, senior care is in residential facilities. That's why we're building a reliable ally for care teams, designed to make their work lighter and support them in upholding the highest standard of dignified care."
 		],
 		quoteSignature: 'Mihaela-Daniela & Răzvan Bielz · Co-Founders, Lareon Sense',
 		stats: [
 			{ value: '25+ years', label: 'combined AI & engineering experience' },
-			{ value: '100% local', label: 'designed and built in Sibiu' }
+			{ value: 'Created in Sibiu', label: 'AI, software & direct support from Romania' }
 		],
 		valuesTitle: 'Our core values',
 		values: [
@@ -391,7 +397,7 @@ export const en: Dictionary = {
 				tone: 'moss'
 			},
 			{
-				title: 'Empathy',
+				title: 'Compassion',
 				text: 'We bring genuine warmth, kindness, and dignity to every decision, making care feel truly human.',
 				tone: 'ochre'
 			}
@@ -421,8 +427,7 @@ export const en: Dictionary = {
 			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us, with no call centre and no obligation.',
 		draftNote: 'DRAFT SITE: THIS FORM DOES NOT SEND YET.',
 		phoneLabel: 'Phone',
-		phoneValue: '+40 ··· ··· ···',
-		phoneNote: 'PLACEHOLDER',
+		phoneValue: '+40 771 405 377',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Hours',
@@ -434,7 +439,11 @@ export const en: Dictionary = {
 			contactPlaceholder: 'How do you prefer we reach you?',
 			audience: 'How can we help?',
 			audiencePlaceholder: 'Choose an option',
-			audienceOptions: ['For my parents at home', 'For a senior care home', 'Another question'],
+			audienceOptions: [
+				'For my parents at home',
+				'For a senior care home (pilot program)',
+				'Another question'
+			],
 			message: 'Your message',
 			messagePlaceholder: 'Tell us briefly about your situation or number of rooms',
 			submit: 'Send message',

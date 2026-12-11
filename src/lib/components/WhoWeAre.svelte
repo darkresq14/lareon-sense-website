@@ -175,8 +175,12 @@
 					<div class="contact__item">
 						<dt>{t.who.phoneLabel}</dt>
 						<dd>
-							<span class="contact__value">{t.who.phoneValue}</span>
-							<span class="mono">{t.who.phoneNote}</span>
+							<a class="contact__value" href="tel:{t.who.phoneValue.replace(/\s+/g, '')}">
+								{t.who.phoneValue}
+							</a>
+							{#if t.who.phoneNote}
+								<span class="mono">{t.who.phoneNote}</span>
+							{/if}
 						</dd>
 					</div>
 					<div class="contact__item">
@@ -281,6 +285,10 @@
 </section>
 
 <style>
+	.who h2 {
+		text-align: center;
+	}
+
 	.who__top {
 		display: grid;
 		gap: var(--space-6);
@@ -292,6 +300,8 @@
 		display: grid;
 		gap: var(--space-4);
 		align-content: start;
+		justify-items: center;
+		text-align: center;
 	}
 
 	.who__headline {
@@ -321,6 +331,8 @@
 		display: grid;
 		gap: 4px;
 		padding: var(--space-4);
+		text-align: center;
+		justify-items: center;
 		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
 	}
 
@@ -342,6 +354,7 @@
 		display: grid;
 		gap: var(--space-3);
 		padding: var(--space-6);
+		text-align: center;
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
 
@@ -372,6 +385,8 @@
 	.mission-pillar {
 		display: grid;
 		gap: 6px;
+		text-align: center;
+		justify-items: center;
 	}
 
 	.mission-pillar + .mission-pillar {
@@ -382,6 +397,7 @@
 	.mission-pillar__head {
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: var(--space-2);
 	}
 
@@ -420,17 +436,21 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--color-teal);
+		text-align: center;
 	}
 
 	.founder-quote {
 		display: grid;
 		gap: var(--space-4);
 		margin-top: var(--space-4);
+		max-width: 840px;
+		margin-inline: auto;
 		padding: var(--space-6);
 		background: var(--color-cream);
 		border: 1px solid var(--color-ochre);
 		border-radius: var(--radius-card);
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
+		text-align: center;
 	}
 
 	.founder-quote__mark {
@@ -440,10 +460,12 @@
 	.founder-quote__body {
 		display: grid;
 		gap: var(--space-3);
+		justify-items: center;
 	}
 
 	.founder-quote__text {
 		margin: 0;
+		margin-inline: auto;
 		display: grid;
 		gap: var(--space-3);
 		font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
@@ -456,7 +478,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		justify-content: space-between;
+		justify-content: center;
 		gap: var(--space-2) var(--space-4);
 		padding-top: var(--space-3);
 		border-top: var(--border);
@@ -546,6 +568,8 @@
 		display: grid;
 		gap: var(--space-2);
 		align-content: start;
+		justify-items: center;
+		text-align: center;
 		padding: var(--space-5);
 		box-shadow: 0 6px 18px rgba(27, 36, 34, 0.04);
 	}
@@ -553,6 +577,7 @@
 	.value-card__head {
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: var(--space-3);
 	}
 
@@ -581,7 +606,6 @@
 	}
 
 	.value-card p {
-		padding-left: 22px;
 		color: var(--color-olive);
 		font-size: var(--text-caption);
 	}
@@ -749,12 +773,6 @@
 
 		.founder-quote {
 			padding: var(--space-7);
-		}
-
-		.founder-quote__body {
-			grid-template-columns: auto 1fr;
-			gap: var(--space-5);
-			align-items: start;
 		}
 	}
 

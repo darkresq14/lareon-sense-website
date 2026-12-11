@@ -31,6 +31,12 @@
 </section>
 
 <style>
+	.fall h2,
+	.fall .section__intro {
+		text-align: center;
+		margin-inline: auto;
+	}
+
 	.steps {
 		display: grid;
 		gap: var(--space-6);
@@ -42,6 +48,8 @@
 		display: grid;
 		gap: var(--space-2);
 		align-content: start;
+		justify-items: center;
+		text-align: center;
 		padding-top: var(--space-4);
 		border-top: 2px solid var(--color-teal);
 	}
@@ -72,11 +80,14 @@
 		background: var(--color-alabaster);
 		border: var(--border);
 		border-radius: var(--radius-card);
+		text-align: center;
+		justify-items: center;
 	}
 
 	.fall__note {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: var(--space-2);
 		font-family: var(--font-display);
 		font-weight: 700;

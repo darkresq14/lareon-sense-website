@@ -109,7 +109,7 @@ export const ro: Dictionary = {
 		steps: [
 			{
 				title: 'Învață rutina firească (separat pentru fiecare senior)',
-				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: cele 4 stări de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină, excluzând automat musafirii, îngrijitorii sau animalele de companie.'
+				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: cele 4 stări de activitate, ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină, excluzând automat musafirii, îngrijitorii sau animalele de companie.'
 			},
 			{
 				title: 'Observă schimbările subtile în timp',
@@ -312,7 +312,13 @@ export const ro: Dictionary = {
 				text: 'Te ghidăm pas cu pas, chiar dacă locuiești în străinătate.'
 			}
 		],
-		homePackages: ['Pachet 1 · 1 cameră', 'Pachet 2 · Apartament', 'Pachet 3 · Casă'],
+		homePackages: [
+			'Pachet Standard · 3 senzori + Home Hub',
+			'Pachete mai mici disponibile',
+			'+ Senzori suplimentari oricând'
+		],
+		homePackagesNote:
+			'Pachetul standard este potrivit atât pentru apartamente, cât și pentru case, și se poate extinde oricând cu senzori suplimentari.',
 		homeMedia: [
 			{
 				image: 'products/family-app-ro.webp',
@@ -353,7 +359,7 @@ export const ro: Dictionary = {
 			caption: 'Interfață pilot · Stație îngrijire cu nume și status pe camere',
 			alt: 'Tabletă pe biroul stației de îngrijire afișând dashboard-ul Lareon Sense cu 9 camere, numele rezidenților și statusul fiecăruia'
 		},
-		careCta: 'Solicită o demonstrație'
+		careCta: 'Devino partener pilot'
 	},
 	who: {
 		title: 'Cine suntem',
@@ -377,7 +383,7 @@ export const ro: Dictionary = {
 		quoteSignature: 'Mihaela-Daniela și Răzvan Bielz · Fondatori Lareon Sense',
 		stats: [
 			{ value: '25+ ani', label: 'experiență combinată în AI și inginerie' },
-			{ value: '100% local', label: 'proiectat și construit în Sibiu' }
+			{ value: 'Conceput în Sibiu', label: 'AI, software și suport direct din România' }
 		],
 		valuesTitle: 'Valorile noastre',
 		values: [
@@ -392,7 +398,7 @@ export const ro: Dictionary = {
 				tone: 'moss'
 			},
 			{
-				title: 'Empatie',
+				title: 'Compasiune',
 				text: 'Punem căldură umană, grijă și respect în fiecare decizie, pentru o lume un pic mai blândă.',
 				tone: 'ochre'
 			}
@@ -422,8 +428,7 @@ export const ro: Dictionary = {
 			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
 		draftNote: 'SITE ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
 		phoneLabel: 'Telefon',
-		phoneValue: '+40 ··· ··· ···',
-		phoneNote: 'PLACEHOLDER',
+		phoneValue: '+40 771 405 377',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Program',
@@ -437,7 +442,7 @@ export const ro: Dictionary = {
 			audiencePlaceholder: 'Alege o opțiune',
 			audienceOptions: [
 				'Pentru părinții mei acasă',
-				'Pentru un cămin de seniori',
+				'Pentru un cămin de seniori (program pilot)',
 				'Altă întrebare'
 			],
 			message: 'Mesajul tău',

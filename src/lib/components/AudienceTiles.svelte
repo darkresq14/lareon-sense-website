@@ -81,6 +81,9 @@
 		display: grid;
 		gap: var(--space-3);
 		max-width: 48ch;
+		margin-inline: auto;
+		text-align: center;
+		justify-items: center;
 	}
 
 	.tile__body p {
@@ -97,6 +100,7 @@
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 		width: fit-content;
+		margin-inline: auto;
 	}
 
 	@media (min-width: 900px) {

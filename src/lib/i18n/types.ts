@@ -172,6 +172,7 @@ export interface Dictionary {
 		homeSubtitle: string;
 		homeItems: { label: string; text: string }[];
 		homePackages: string[];
+		homePackagesNote: string;
 		homeMedia: { image: string; caption: string; alt: string }[];
 		homeCta: string;
 		careTitle: string;
@@ -207,7 +208,7 @@ export interface Dictionary {
 		draftNote: string;
 		phoneLabel: string;
 		phoneValue: string;
-		phoneNote: string;
+		phoneNote?: string;
 		emailLabel: string;
 		emailValue: string;
 		hoursLabel: string;

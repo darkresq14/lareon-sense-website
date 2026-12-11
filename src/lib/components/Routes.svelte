@@ -54,6 +54,9 @@
 							<li class="package-pill">{pkg}</li>
 						{/each}
 					</ul>
+					{#if t.routes.homePackagesNote}
+						<p class="route__packages-note">{t.routes.homePackagesNote}</p>
+					{/if}
 					<a class="button button--primary" href={contactHref}>{t.routes.homeCta}</a>
 				</div>
 			</article>
@@ -125,6 +128,8 @@
 	.route__header {
 		display: grid;
 		gap: var(--space-2);
+		text-align: center;
+		justify-items: center;
 	}
 
 	.route__title {
@@ -199,7 +204,8 @@
 		margin-top: auto;
 		display: grid;
 		gap: var(--space-4);
-		justify-items: start;
+		text-align: center;
+		justify-items: center;
 		padding-top: var(--space-4);
 		border-top: var(--border);
 	}
@@ -207,7 +213,15 @@
 	.route__packages {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: var(--space-2);
+	}
+
+	.route__packages-note {
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--color-olive);
+		max-width: 48ch;
 	}
 
 	.package-pill {
