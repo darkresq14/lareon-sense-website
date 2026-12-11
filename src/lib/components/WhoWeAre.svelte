@@ -761,13 +761,16 @@
 	@media (min-width: 640px) {
 		.mission-pillars {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: var(--space-5);
+			gap: 0;
+		}
+
+		.mission-pillar {
+			padding-inline: var(--space-4);
 		}
 
 		.mission-pillar + .mission-pillar {
 			padding-top: 0;
 			border-top: 0;
-			padding-left: var(--space-5);
 			border-left: var(--border);
 		}
 

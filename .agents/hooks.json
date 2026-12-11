@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cmd /c if exist \"..\\.agent\\skills\\impeccable\\scripts\\impeccable.cmd\" \"..\\.agent\\skills\\impeccable\\scripts\\impeccable.cmd\" hook",
+            "command": "node ./run-impeccable-hook.mjs",
             "timeout": 5
           }
         ]
@@ -15,7 +15,7 @@
     "Stop": [
       {
         "type": "command",
-        "command": "cmd /c if exist \"..\\.agent\\skills\\impeccable\\scripts\\impeccable.cmd\" \"..\\.agent\\skills\\impeccable\\scripts\\impeccable.cmd\" hook",
+        "command": "node ./run-impeccable-hook.mjs",
         "timeout": 30
       }
     ]
