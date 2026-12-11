@@ -57,20 +57,20 @@ export const ro: Dictionary = {
 			homeAria:
 				'Scenă 3D animată: planul unei locuințe cu senzori radar în baie, dormitor și sufragerie, doi seniori și Lareon Hub local care păstrează datele privat în casă',
 			careAria:
-				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere și Hub Local la stația de îngrijire',
+				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere video și Hub Local la stația de îngrijire',
 			badgeLocal: '100% LOCAL · FĂRĂ CLOUD',
-			homeFooterBadge: 'HUB LOCAL · 0 CAMERE',
-			careFooterBadge: 'HUB LOCAL · 0 CAMERE',
+			homeFooterBadge: 'HUB 100% LOCAL · 0 CAMERE VIDEO',
+			careFooterBadge: 'HUB 100% LOCAL · 0 CAMERE VIDEO',
 			homeHub: 'LAREON HUB · LOCAL',
 			homeHubSub: 'Datele rămân în casă',
-			homeBath: 'BAIE · 0 CAMERE',
+			homeBath: 'BAIE · 0 CAMERE VIDEO',
 			homeDad: 'TATA · ACTIV',
 			homeMum: 'MAMA · REPAUS',
 			careHub: 'HUB LOCAL · CĂMIN',
 			careHubSub: 'Procesare pe loc',
 			careDouble: 'CAMERĂ DUBLĂ · A / B',
 			careAlert: 'CAM. 3 · ALERTĂ',
-			carePrivacy: '0 CAMERE',
+			carePrivacy: '0 CAMERE VIDEO',
 			pause: 'Oprește',
 			play: 'Pornește'
 		}
@@ -313,21 +313,20 @@ export const ro: Dictionary = {
 			}
 		],
 		homePackages: [
-			'Pachet Standard · 3 senzori + Home Hub',
-			'Pachete mai mici disponibile',
-			'+ Senzori suplimentari oricând'
+			'Standard · 3 senzori, 1 Hub',
+			'Pachete mai mici',
+			'Senzori suplimentari oricând'
 		],
-		homePackagesNote:
-			'Pachetul standard este potrivit atât pentru apartamente, cât și pentru case, și se poate extinde oricând cu senzori suplimentari.',
+		homePackagesNote: 'Potrivit pentru apartamente și case, extensibil oricând.',
 		homeMedia: [
 			{
 				image: 'products/family-app-ro.webp',
-				caption: 'Aplicația familiei · Interfață pilot (RO)',
+				caption: 'Aplicația familiei: starea ambilor părinți, dintr-o privire (pilot).',
 				alt: 'Telefon pe o masă de lemn afișând aplicația Lareon Sense cu starea de bine pentru Mama și Tata'
 			},
 			{
 				image: 'products/home-living-calm.webp',
-				caption: 'Acasă, fără camere · Senzor discret în colțul camerei',
+				caption: 'Senzor discret în colțul camerei, fără camere video.',
 				alt: 'Sufragerie luminoasă și liniștită cu fotoliu confortabil și un senzor radar discret montat în colțul superior al camerei'
 			}
 		],
@@ -353,10 +352,11 @@ export const ro: Dictionary = {
 				text: 'Respect complet pentru demnitatea rezidenților și posibilitatea de a începe rapid cu un program pilot pe câteva camere dedicate.'
 			}
 		],
-		carePackages: ['Program Pilot · Camere dedicate'],
+		carePackages: ['Program pilot · Camere dedicate'],
 		careMedia: {
 			image: 'products/care-dashboard-ro.webp',
-			caption: 'Interfață pilot · Stație îngrijire cu nume și status pe camere',
+			caption:
+				'Panoul stației de îngrijire: toate camerele și rezidenții, dintr-o privire (pilot).',
 			alt: 'Tabletă pe biroul stației de îngrijire afișând dashboard-ul Lareon Sense cu 9 camere, numele rezidenților și statusul fiecăruia'
 		},
 		careCta: 'Devino partener pilot'
@@ -380,10 +380,10 @@ export const ro: Dictionary = {
 		paragraphs: [
 			'Am pornit Lareon Sense dintr-o nevoie pe care o trăim și noi zi de zi: vrem să știm că părinții noștri sunt în siguranță, lăsându-i să îmbătrânească armonios și independent, în confortul propriei case. În același timp, știm cât de importantă și solicitantă este grija pentru seniori în cămine. De aceea construim un aliat discret pentru echipele de îngrijire, care să le facă munca mai ușoară și să le sprijine în menținerea unui standard superior de îngrijire.'
 		],
-		quoteSignature: 'Mihaela-Daniela și Răzvan Bielz · Fondatori Lareon Sense',
+		quoteSignature: 'Daniela și Răzvan Bielz · Fondatori Lareon Sense',
 		stats: [
 			{ value: '25+ ani', label: 'experiență combinată în AI și inginerie' },
-			{ value: 'Conceput în Sibiu', label: 'AI, software și suport direct din România' }
+			{ value: '100% local', label: 'proiectat și construit în Sibiu' }
 		],
 		valuesTitle: 'Valorile noastre',
 		values: [
@@ -407,8 +407,8 @@ export const ro: Dictionary = {
 		founders: [
 			{
 				image: 'team/daniela.webp',
-				photoAlt: 'Portret Mihaela-Daniela Bielz, Co-Fondator și CEO Lareon Sense',
-				name: 'Mihaela-Daniela Bielz',
+				photoAlt: 'Portret Daniela Bielz, Co-Fondator și CEO Lareon Sense',
+				name: 'Daniela Bielz',
 				role: 'Co-Fondator și CEO',
 				highlight: '13 ani · Machine Learning & Leadership',
 				bio: 'A construit de la zero modelele AI ale Lareon Sense: de la detecția căderilor și a rutinei zilnice, până la separarea a doi seniori în aceeași cameră. Cu 13 ani de experiență în machine learning și leadership tehnic, coordonează produsul și parteneriatele de pilot din teren.'

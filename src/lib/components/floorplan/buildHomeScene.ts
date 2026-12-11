@@ -237,24 +237,12 @@ export function buildHomeScene(THREE: THREE): FloorplanSceneResult {
 	);
 	root.add(arcBath.group, arcBed.group, arcLiving.group);
 
-	const sensors = [sensorBath, sensorBed, sensorLiving];
 	const arcs = [arcBath, arcBed, arcLiving];
-	const rings = [dadRing, mumRing];
 
 	function update(elapsed: number) {
-		for (const s of sensors) {
-			s.coneMaterial.uniforms.uTime.value = elapsed;
-		}
 		for (const a of arcs) {
 			a.update(elapsed);
 		}
-		for (const r of rings) {
-			r.update(elapsed);
-		}
-		hub.update(elapsed);
-		// Gentle breathing sway on standees
-		dadStandee.position.y = 0.02 + Math.sin(elapsed * 1.4) * 0.012;
-		mumStandee.position.y = 0.02 + Math.sin(elapsed * 1.2 + 1.1) * 0.01;
 	}
 
 	return {

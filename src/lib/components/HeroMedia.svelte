@@ -374,20 +374,20 @@
 	}
 
 	.hero-pill--sensor {
-		left: 38.5%;
+		left: 34.5%;
 		top: 16.5%;
 		color: var(--color-teal);
 		animation: hero-pill-a 10s ease-out -2.8s infinite;
 	}
 
 	.hero-pill--dad {
-		left: 56%;
+		left: 48%;
 		top: 6.5%;
 		animation: hero-pill-b 10s ease-out -2.8s infinite;
 	}
 
 	.hero-pill--mum {
-		left: 19%;
+		left: 17%;
 		top: 23.6%;
 		animation: hero-pill-c 10s ease-out -2.8s infinite;
 	}
@@ -414,28 +414,29 @@
 	.hero-phone {
 		position: absolute;
 		left: 70.5%;
-		top: 12.5%;
+		top: 9%;
 		width: 26.8%;
+		z-index: 3;
 		pointer-events: none;
 		animation: hero-phone-rise 10s cubic-bezier(0.16, 1, 0.3, 1) -2.8s infinite;
 	}
 
 	.hero-phone__bezel {
-		background: var(--color-alabaster);
-		border: 1.5px solid var(--color-divider);
+		background: var(--color-charcoal);
+		border: 1.5px solid rgba(250, 247, 242, 0.25);
 		border-radius: 2.8cqi;
-		padding: 0.85cqi;
+		padding: 0.7cqi;
 		box-shadow:
-			0 22px 44px rgba(27, 36, 34, 0.16),
-			0 6px 16px rgba(27, 36, 34, 0.08);
+			0 20px 40px rgba(27, 36, 34, 0.22),
+			0 6px 14px rgba(27, 36, 34, 0.12);
 	}
 
 	.hero-phone__screen {
-		background: var(--color-sand);
+		background: var(--color-cream);
 		border-radius: 2.1cqi;
-		padding: 1.1cqi 1cqi 2.2cqi;
+		padding: 1cqi 0.9cqi 1.5cqi;
 		display: grid;
-		gap: 1.1cqi;
+		gap: 0.85cqi;
 	}
 
 	.hero-phone__notch {
@@ -462,7 +463,7 @@
 		background: var(--color-alabaster);
 		border: var(--border);
 		border-radius: 1.45cqi;
-		padding: 1.05cqi 1.15cqi;
+		padding: 0.9cqi 1cqi;
 		box-shadow: 0 8px 18px rgba(27, 36, 34, 0.09);
 		display: grid;
 		gap: 0.55cqi;
@@ -626,7 +627,7 @@
 		}
 		54%,
 		84% {
-			transform: scale(1.03) translate(-0.7%, -0.3%);
+			transform: scale(1.015) translate(-0.4%, -0.2%);
 		}
 	}
 
@@ -798,28 +799,30 @@
 		44%,
 		95%,
 		100% {
-			opacity: 0;
-			transform: translateY(22%);
+			opacity: 1;
+			transform: translateY(0);
 		}
 		51%,
 		85% {
 			opacity: 1;
-			transform: translateY(0);
+			transform: translateY(-2px);
 		}
 	}
 
 	@keyframes hero-notif-land {
 		0%,
-		50%,
-		95%,
+		44%,
+		92%,
 		100% {
-			opacity: 0;
-			transform: translateY(10px) scale(0.94);
-		}
-		56%,
-		85% {
 			opacity: 1;
-			transform: translateY(0) scale(1);
+			transform: scale(1);
+			box-shadow: 0 8px 18px rgba(27, 36, 34, 0.09);
+		}
+		52%,
+		84% {
+			opacity: 1;
+			transform: scale(1.02);
+			box-shadow: 0 12px 24px rgba(35, 93, 99, 0.18);
 		}
 	}
 

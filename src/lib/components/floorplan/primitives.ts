@@ -526,21 +526,24 @@ export function buildHomeHub(
 	// Front glowing Moss Calm status light bar
 	addBox(THREE, group, w * 0.48, 0.026, 0.02, 0, 0.055 + h * 0.45, d / 2 + 0.006, ledMat, false);
 
-	// Two pulsing horizontal privacy sanctuary rings around the hub
+	// Two static concentric privacy sanctuary rings around the hub
 	const pulseRings: ThreeNS.Mesh[] = [];
 	const ringColors = [PALETTE.MOSS, PALETTE.TEAL];
+	const ringScales = [1.05, 1.45];
+	const ringOpacities = [0.34, 0.18];
 	for (let i = 0; i < 2; i++) {
 		const ringGeo = new THREE.RingGeometry(0.36, 0.42, 40);
 		ringGeo.rotateX(-Math.PI / 2);
 		const ringMat = new THREE.MeshBasicMaterial({
 			color: ringColors[i],
 			transparent: true,
-			opacity: 0.45,
+			opacity: ringOpacities[i],
 			side: THREE.DoubleSide,
 			depthWrite: false
 		});
 		const ring = new THREE.Mesh(ringGeo, ringMat);
 		ring.position.y = 0.025;
+		ring.scale.set(ringScales[i], 1, ringScales[i]);
 		group.add(ring);
 		pulseRings.push(ring);
 	}
@@ -587,13 +590,13 @@ export function buildLocalDataArc(
 	const tubeMat = new THREE.MeshBasicMaterial({
 		color: tubeColor,
 		transparent: true,
-		opacity: 0.34,
+		opacity: 0.38,
 		depthWrite: false
 	});
 	group.add(new THREE.Mesh(tubeGeo, tubeMat));
 
 	const beads: ThreeNS.Mesh[] = [];
-	const beadGeo = new THREE.SphereGeometry(0.062, 12, 12);
+	const beadGeo = new THREE.SphereGeometry(0.068, 12, 12);
 	const beadMat = new THREE.MeshBasicMaterial({ color: pulseColor });
 
 	for (let i = 0; i < 2; i++) {

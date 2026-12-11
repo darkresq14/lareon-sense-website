@@ -120,6 +120,19 @@
 						<p>{paragraph}</p>
 					{/each}
 				</blockquote>
+				<svg
+					class="founder-quote__mark founder-quote__mark--close"
+					viewBox="0 0 36 28"
+					width="32"
+					height="25"
+					fill="none"
+					aria-hidden="true"
+				>
+					<path
+						d="M14.4 2.4C8.2 5.6 4.4 10.7 4.4 16.6c0 4.6 3.1 8.2 7.2 8.2 3.6 0 6.4-2.7 6.4-6.3 0-3.4-2.6-6-5.9-6-0.7 0-1.4 0.1-2 0.3 0.7-3.4 2.8-6.4 6.2-8.4L14.4 2.4Zm17.6 0C25.8 5.6 22 10.7 22 16.6c0 4.6 3.1 8.2 7.2 8.2 3.6 0 6.4-2.7 6.4-6.3 0-3.4-2.6-6-5.9-6-0.7 0-1.4 0.1-2 0.3 0.7-3.4 2.8-6.4 6.2-8.4L32 2.4Z"
+						fill="var(--color-ochre)"
+					/>
+				</svg>
 			</div>
 			<figcaption class="founder-quote__footer">
 				<span class="mono founder-quote__sig">{t.who.quoteSignature}</span>
@@ -443,6 +456,11 @@
 
 	.founder-quote__mark {
 		flex: none;
+	}
+
+	.founder-quote__mark--close {
+		transform: rotate(180deg);
+		justify-self: end;
 	}
 
 	.founder-quote__body {
@@ -779,9 +797,13 @@
 		}
 
 		.founder-quote__body {
-			grid-template-columns: auto 1fr;
-			gap: var(--space-5);
+			grid-template-columns: auto minmax(0, 55ch) auto;
+			gap: var(--space-4);
 			align-items: start;
+		}
+
+		.founder-quote__mark--close {
+			align-self: end;
 		}
 	}
 

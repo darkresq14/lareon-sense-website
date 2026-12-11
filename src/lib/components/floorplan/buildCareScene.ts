@@ -286,23 +286,12 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 	);
 	root.add(arc1.group, arc2.group, arc3.group, arc4.group);
 
-	const sensors = [sensor1, sensor2, sensor3, sensor4];
 	const arcs = [arc1, arc2, arc3, arc4];
-	const rings = [resARing, resBRing, restRing, fallRing];
 
 	function update(elapsed: number) {
-		for (const s of sensors) {
-			s.coneMaterial.uniforms.uTime.value = elapsed;
-		}
 		for (const a of arcs) {
 			a.update(elapsed);
 		}
-		for (const r of rings) {
-			r.update(elapsed);
-		}
-		hub.update(elapsed);
-		resAStandee.position.y = 0.02 + Math.sin(elapsed * 1.4) * 0.01;
-		resBStandee.position.y = 0.02 + Math.sin(elapsed * 1.2 + 0.9) * 0.01;
 	}
 
 	return {

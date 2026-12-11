@@ -81,12 +81,8 @@
 		let disposed = false;
 		let started = false;
 		let rafId = 0;
-		let elapsed = 0;
+		let elapsed = 0.35;
 		let lastTs = 0;
-		let pointerX = 0;
-		let pointerY = 0;
-		let smoothPX = 0;
-		let smoothPY = 0;
 
 		let renderer: ThreeNS.WebGLRenderer | null = null;
 		let scene: ThreeNS.Scene | null = null;
@@ -101,22 +97,6 @@
 			}
 			lastTs = 0;
 		};
-
-		const onPointerMove = (e: PointerEvent) => {
-			if (!stageEl) return;
-			const rect = stageEl.getBoundingClientRect();
-			if (rect.width <= 0 || rect.height <= 0) return;
-			pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-			pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-		};
-
-		const onPointerLeave = () => {
-			pointerX = 0;
-			pointerY = 0;
-		};
-
-		stageEl.addEventListener('pointermove', onPointerMove);
-		stageEl.addEventListener('pointerleave', onPointerLeave);
 
 		const initScene = async () => {
 			if (started || disposed) return;
@@ -169,6 +149,26 @@
 				const camera = new THREE.PerspectiveCamera(27, 16 / 11, 0.5, 80);
 				const projVec = new THREE.Vector3();
 
+				const cosE = Math.cos(baseElevation);
+				camera.position.set(
+					target.x + distance * cosE * Math.sin(baseAzimuth),
+					target.y + distance * Math.sin(baseElevation),
+					target.z + distance * cosE * Math.cos(baseAzimuth)
+				);
+				camera.lookAt(target);
+				camera.updateMatrixWorld();
+
+				const projectLabels = () => {
+					const nextLabels: ProjectedLabel[] = [];
+					for (const [key, anchor] of Object.entries(built.labelAnchors)) {
+						projVec.copy(anchor).project(camera);
+						const x = Math.min(82, Math.max(18, (projVec.x * 0.5 + 0.5) * 100));
+						const y = Math.min(86, Math.max(16, (-projVec.y * 0.5 + 0.5) * 100));
+						nextLabels.push({ key, x, y });
+					}
+					labels = nextLabels;
+				};
+
 				const updateSize = () => {
 					if (!stageEl || !renderer) return;
 					const w = Math.max(1, stageEl.clientWidth);
@@ -180,31 +180,8 @@
 
 				const renderFrame = (timeSec: number) => {
 					if (!renderer || !scene) return;
-					smoothPX += (pointerX - smoothPX) * 0.06;
-					smoothPY += (pointerY - smoothPY) * 0.06;
-
-					const azim = baseAzimuth + Math.sin(timeSec * 0.22) * 0.16 + smoothPX * 0.04;
-					const elev = baseElevation + Math.sin(timeSec * 0.14) * 0.03 + smoothPY * 0.025;
-
-					const cosE = Math.cos(elev);
-					camera.position.set(
-						target.x + distance * cosE * Math.sin(azim),
-						target.y + distance * Math.sin(elev),
-						target.z + distance * cosE * Math.cos(azim)
-					);
-					camera.lookAt(target);
-
 					built.update(timeSec);
 					renderer.render(scene, camera);
-
-					const nextLabels: ProjectedLabel[] = [];
-					for (const [key, anchor] of Object.entries(built.labelAnchors)) {
-						projVec.copy(anchor).project(camera);
-						const x = Math.min(88, Math.max(12, (projVec.x * 0.5 + 0.5) * 100));
-						const y = Math.min(86, Math.max(16, (-projVec.y * 0.5 + 0.5) * 100));
-						nextLabels.push({ key, x, y });
-					}
-					labels = nextLabels;
 				};
 
 				const loop = (ts: number) => {
@@ -229,10 +206,12 @@
 				};
 
 				updateSize();
-				renderFrame(0);
+				projectLabels();
+				renderFrame(elapsed);
 
 				resizeObserver = new ResizeObserver(() => {
 					updateSize();
+					projectLabels();
 					if (rafId === 0) renderFrame(elapsed);
 				});
 				resizeObserver.observe(stageEl);
@@ -274,8 +253,6 @@
 			resizeObserver?.disconnect();
 			loadObserver?.disconnect();
 			visibilityObserver?.disconnect();
-			stageEl?.removeEventListener('pointermove', onPointerMove);
-			stageEl?.removeEventListener('pointerleave', onPointerLeave);
 
 			if (scene) {
 				scene.traverse((obj) => {

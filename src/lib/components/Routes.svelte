@@ -18,6 +18,7 @@
 			>
 				<div class="route__header">
 					<h2 class="route__title" id="route-home-title">{t.routes.homeTitle}</h2>
+					<span class="route__rule" aria-hidden="true"></span>
 					<p class="route__subtitle">{t.routes.homeSubtitle}</p>
 				</div>
 
@@ -43,7 +44,7 @@
 									decoding="async"
 								/>
 							</div>
-							<figcaption class="mono route-media-card__caption">{media.caption}</figcaption>
+							<figcaption class="route-media-card__caption">{media.caption}</figcaption>
 						</figure>
 					{/each}
 				</div>
@@ -68,6 +69,7 @@
 			>
 				<div class="route__header">
 					<h2 class="route__title" id="route-care-title">{t.routes.careTitle}</h2>
+					<span class="route__rule route__rule--ochre" aria-hidden="true"></span>
 					<p class="route__subtitle">{t.routes.careSubtitle}</p>
 				</div>
 
@@ -92,7 +94,7 @@
 								decoding="async"
 							/>
 						</div>
-						<figcaption class="mono route-media-card__caption">
+						<figcaption class="route-media-card__caption">
 							{t.routes.careMedia.caption}
 						</figcaption>
 					</figure>
@@ -127,20 +129,38 @@
 
 	.route__header {
 		display: grid;
-		gap: var(--space-2);
+		gap: var(--space-3);
+		padding-bottom: var(--space-4);
+		border-bottom: var(--border);
 	}
 
 	.route__title {
 		font-size: var(--text-h3);
 	}
 
+	.route__rule {
+		display: block;
+		width: 40px;
+		height: 3px;
+		border-radius: var(--radius-pill);
+		background: var(--color-teal);
+	}
+
+	.route__rule--ochre {
+		background: var(--color-ochre);
+	}
+
 	.route__subtitle {
-		color: var(--color-olive);
-		font-size: var(--text-caption);
-		text-align: justify;
-		text-align-last: left;
-		hyphens: auto;
-		-webkit-hyphens: auto;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.125rem;
+		line-height: 1.45;
+		color: var(--color-charcoal);
+		padding: var(--space-3) var(--space-4);
+		background: var(--color-cream);
+		border-radius: var(--radius-control);
+		text-align: left;
+		hyphens: none;
 	}
 
 	.route__list {
@@ -198,12 +218,14 @@
 	}
 
 	.route-media-card__caption {
-		padding: 10px 12px;
+		padding: 12px 14px;
 		background: var(--color-alabaster);
 		border-top: var(--border);
-		font-size: var(--text-mono);
-		line-height: 1.35;
-		color: var(--color-charcoal);
+		font-family: var(--font-body);
+		font-weight: 500;
+		font-size: var(--text-caption);
+		line-height: 1.45;
+		color: var(--color-olive);
 	}
 
 	.route__footer {

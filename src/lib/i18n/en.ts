@@ -59,8 +59,8 @@ export const en: Dictionary = {
 			careAria:
 				'Animated 3D cutaway: senior care wing with single and double rooms, camera-free radar sensors, and an on-site Local Hub at the care station',
 			badgeLocal: '100% LOCAL · NO CLOUD',
-			homeFooterBadge: 'LOCAL HUB · 0 CAMERAS',
-			careFooterBadge: 'ON-SITE HUB · 0 CAMERAS',
+			homeFooterBadge: '100% LOCAL HUB · 0 CAMERAS',
+			careFooterBadge: '100% LOCAL HUB · 0 CAMERAS',
 			homeHub: 'LAREON HUB · LOCAL',
 			homeHubSub: 'Data stays in the home',
 			homeBath: 'BATH · 0 CAMERAS',
@@ -296,7 +296,7 @@ export const en: Dictionary = {
 			},
 			{
 				label: 'Discreet setup, no renovations',
-				text: 'Sensors and the Home Hub install quickly in key rooms (bedroom, living room, bathroom).'
+				text: 'Sensors and the Lareon Hub install quickly in key rooms (bedroom, living room, bathroom).'
 			},
 			{
 				label: 'Instant alerts and routine summaries',
@@ -311,22 +311,17 @@ export const en: Dictionary = {
 				text: 'We guide you step by step, even if you live abroad.'
 			}
 		],
-		homePackages: [
-			'Standard Package · 3 sensors + Home Hub',
-			'Smaller packages available',
-			'+ Extra sensors anytime'
-		],
-		homePackagesNote:
-			'The standard package suits both apartments and houses, and can be expanded with additional sensors at any time.',
+		homePackages: ['Standard · 3 sensors, 1 Hub', 'Smaller packages', 'Extra sensors anytime'],
+		homePackagesNote: 'Fits apartments and houses, expandable anytime.',
 		homeMedia: [
 			{
 				image: 'products/family-app-en.webp',
-				caption: 'Family app · Pilot interface',
+				caption: 'Family app: both parents’ wellbeing at a glance (pilot).',
 				alt: 'Smartphone on a wooden table displaying the Lareon Sense family app showing Mum and Dad are fine'
 			},
 			{
 				image: 'products/home-living-calm.webp',
-				caption: 'At home, camera-free · Discreet sensor in the room corner',
+				caption: 'Discreet corner sensor at home, with zero cameras.',
 				alt: 'Sunlit peaceful living room with a comfortable armchair and a discreet radar sensor mounted high in the room corner'
 			}
 		],
@@ -352,10 +347,10 @@ export const en: Dictionary = {
 				text: 'Full respect for resident dignity and the option to start quickly with a dedicated pilot across a few rooms.'
 			}
 		],
-		carePackages: ['Pilot Program · Dedicated rooms'],
+		carePackages: ['Pilot program · Dedicated rooms'],
 		careMedia: {
 			image: 'products/care-dashboard-en.webp',
-			caption: 'Pilot interface · Care station with room names and live status',
+			caption: 'Care station overview: every room and resident at a glance (pilot).',
 			alt: 'Tablet at a care station desk displaying the Lareon Sense multi-room dashboard with 9 rooms, resident names, and live status'
 		},
 		careCta: 'Become a pilot partner'
@@ -379,10 +374,10 @@ export const en: Dictionary = {
 		paragraphs: [
 			"We started Lareon Sense out of a need we feel ourselves every single day: we want to know our parents are safe, while giving them the freedom to age gracefully and independently in the comfort of their own home. At the same time, we know how vital, and demanding, senior care is in residential facilities. That's why we're building a reliable ally for care teams, designed to make their work lighter and support them in upholding the highest standard of dignified care."
 		],
-		quoteSignature: 'Mihaela-Daniela & Răzvan Bielz · Co-Founders, Lareon Sense',
+		quoteSignature: 'Daniela & Răzvan Bielz · Co-Founders, Lareon Sense',
 		stats: [
 			{ value: '25+ years', label: 'combined AI & engineering experience' },
-			{ value: 'Created in Sibiu', label: 'AI, software & direct support from Romania' }
+			{ value: '100% local', label: 'designed and built in Sibiu' }
 		],
 		valuesTitle: 'Our core values',
 		values: [
@@ -406,8 +401,8 @@ export const en: Dictionary = {
 		founders: [
 			{
 				image: 'team/daniela.webp',
-				photoAlt: 'Portrait of Mihaela-Daniela Bielz, Co-Founder and CEO of Lareon Sense',
-				name: 'Mihaela-Daniela Bielz',
+				photoAlt: 'Portrait of Daniela Bielz, Co-Founder and CEO of Lareon Sense',
+				name: 'Daniela Bielz',
 				role: 'Co-Founder & CEO',
 				highlight: '13 years · Machine Learning & Leadership',
 				bio: "Built Lareon Sense's AI models from scratch: from fall detection and daily routine analysis to separating two seniors in the same room. With 13 years in machine learning and technical leadership, she leads product direction and field pilot partnerships."
