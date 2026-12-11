@@ -321,12 +321,12 @@ export const ro: Dictionary = {
 		homeMedia: [
 			{
 				image: 'products/family-app-ro.webp',
-				caption: 'Aplicația familiei: starea ambilor părinți, dintr-o privire (pilot).',
+				caption: 'Aplicația familiei: ambii părinți, dintr-o privire (pilot).',
 				alt: 'Telefon pe o masă de lemn afișând aplicația Lareon Sense cu starea de bine pentru Mama și Tata'
 			},
 			{
 				image: 'products/home-living-calm.webp',
-				caption: 'Senzor discret în colțul camerei, fără camere video.',
+				caption: 'Montaj discret în colțul încăperii, zero camere video.',
 				alt: 'Sufragerie luminoasă și liniștită cu fotoliu confortabil și un senzor radar discret montat în colțul superior al camerei'
 			}
 		],
@@ -355,8 +355,7 @@ export const ro: Dictionary = {
 		carePackages: ['Program pilot · Camere dedicate'],
 		careMedia: {
 			image: 'products/care-dashboard-ro.webp',
-			caption:
-				'Panoul stației de îngrijire: toate camerele și rezidenții, dintr-o privire (pilot).',
+			caption: 'Panoul pentru cămine: toate camerele și rezidenții, în timp real (pilot).',
 			alt: 'Tabletă pe biroul stației de îngrijire afișând dashboard-ul Lareon Sense cu 9 camere, numele rezidenților și statusul fiecăruia'
 		},
 		careCta: 'Devino partener pilot'

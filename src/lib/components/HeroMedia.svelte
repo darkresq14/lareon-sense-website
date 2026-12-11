@@ -422,17 +422,17 @@
 	}
 
 	.hero-phone__bezel {
-		background: var(--color-charcoal);
-		border: 1.5px solid rgba(250, 247, 242, 0.25);
+		background: var(--color-alabaster);
+		border: 1px solid rgba(35, 93, 99, 0.22);
 		border-radius: 2.8cqi;
-		padding: 0.7cqi;
+		padding: 0.75cqi;
 		box-shadow:
-			0 20px 40px rgba(27, 36, 34, 0.22),
-			0 6px 14px rgba(27, 36, 34, 0.12);
+			0 16px 34px rgba(27, 36, 34, 0.12),
+			0 4px 12px rgba(27, 36, 34, 0.06);
 	}
 
 	.hero-phone__screen {
-		background: var(--color-cream);
+		background: var(--color-sand);
 		border-radius: 2.1cqi;
 		padding: 1cqi 0.9cqi 1.5cqi;
 		display: grid;
@@ -440,11 +440,11 @@
 	}
 
 	.hero-phone__notch {
-		width: 34%;
-		height: 1.25cqi;
+		width: 30%;
+		height: 0.9cqi;
 		margin: 0 auto;
 		border-radius: var(--radius-pill);
-		background: var(--color-charcoal);
+		background: rgba(27, 36, 34, 0.22);
 	}
 
 	.hero-phone__clock {
@@ -816,13 +816,13 @@
 		100% {
 			opacity: 1;
 			transform: scale(1);
-			box-shadow: 0 8px 18px rgba(27, 36, 34, 0.09);
+			box-shadow: 0 6px 14px rgba(27, 36, 34, 0.07);
 		}
 		52%,
 		84% {
 			opacity: 1;
 			transform: scale(1.02);
-			box-shadow: 0 12px 24px rgba(35, 93, 99, 0.18);
+			box-shadow: 0 10px 20px rgba(35, 93, 99, 0.13);
 		}
 	}
 

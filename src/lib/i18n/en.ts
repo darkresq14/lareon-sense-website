@@ -316,12 +316,12 @@ export const en: Dictionary = {
 		homeMedia: [
 			{
 				image: 'products/family-app-en.webp',
-				caption: 'Family app: both parents’ wellbeing at a glance (pilot).',
+				caption: 'Family app: both parents at a glance (pilot).',
 				alt: 'Smartphone on a wooden table displaying the Lareon Sense family app showing Mum and Dad are fine'
 			},
 			{
 				image: 'products/home-living-calm.webp',
-				caption: 'Discreet corner sensor at home, with zero cameras.',
+				caption: 'Discreet corner mount, zero cameras.',
 				alt: 'Sunlit peaceful living room with a comfortable armchair and a discreet radar sensor mounted high in the room corner'
 			}
 		],
@@ -350,7 +350,7 @@ export const en: Dictionary = {
 		carePackages: ['Pilot program · Dedicated rooms'],
 		careMedia: {
 			image: 'products/care-dashboard-en.webp',
-			caption: 'Care station overview: every room and resident at a glance (pilot).',
+			caption: 'Care facility dashboard: all rooms and residents in real time (pilot).',
 			alt: 'Tablet at a care station desk displaying the Lareon Sense multi-room dashboard with 9 rooms, resident names, and live status'
 		},
 		careCta: 'Become a pilot partner'
