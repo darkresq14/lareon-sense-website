@@ -55,7 +55,9 @@ figure {
 	margin: 0;
 }
 
-p {
+p,
+dd,
+figcaption {
 	text-wrap: pretty;
 }
 

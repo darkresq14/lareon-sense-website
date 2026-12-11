@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import Header from '#lib/components/Header.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import AudienceTiles from '#lib/components/AudienceTiles.svelte';
@@ -16,7 +16,11 @@
 	let { data }: PageProps = $props();
 	const lang = $derived(data.lang);
 	const t = $derived(data.t);
-	const other: 'ro' | 'en' = lang === 'ro' ? 'en' : 'ro';
+	const other = $derived<'ro' | 'en'>(lang === 'ro' ? 'en' : 'ro');
+
+	$effect(() => {
+		document.documentElement.lang = lang;
+	});
 </script>
 
 <svelte:head>
@@ -37,7 +41,7 @@
 		<WhyCards {t} />
 		<Abroad {t} />
 		<Routes {lang} {t} />
-		<WhoWeAre {lang} {t} />
+		<WhoWeAre {t} />
 		<Faq {t} />
 	</main>
 </Header>

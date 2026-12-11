@@ -23,13 +23,7 @@ export const ro: Dictionary = {
 		sub: 'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește cu grijă doi seniori în aceeași încăpere.',
 		primary: 'Pentru acasă',
 		secondary: 'Pentru cămine',
-		tags: [
-			'Fără camere video',
-			'Fără dispozitive purtabile',
-			'Procesare locală (Home Hub)',
-			'Detecție căderi',
-			'Separare 2 rezidenți'
-		],
+		tags: ['Fără brățări sau butoane', 'Procesare locală pe Hub', 'Separare 2 rezidenți'],
 		tagsLabel: 'Caracteristici cheie Lareon Sense',
 		mediaBadge: 'Fără camere video · Intimitate deplină',
 		videoLabel:
@@ -51,7 +45,7 @@ export const ro: Dictionary = {
 	tiles: {
 		homeTitle: 'Acasă',
 		homeText:
-			'Siguranța care le permite părinților tăi să îmbătrânească armonios și independent, în confortul propriei case. Senzorul veghează discret, recunoaște căderile și schimbările de rutină, fără camere video, fără brățări și fără să le schimbe felul în care trăiesc.',
+			'Siguranța care le permite părinților tăi să îmbătrânească armonios și independent, în confortul propriei case. Senzorul observă discret, recunoaște căderile și schimbările de rutină, fără camere video, fără brățări și fără să le schimbe felul în care trăiesc.',
 		homeLink: 'Vezi cum funcționează acasă →',
 		homePhoto: 'FOTO · SUFRAGERIE, SENZOR PE PERETE',
 		careTitle: 'Într-un cămin',
@@ -61,13 +55,13 @@ export const ro: Dictionary = {
 		carePhoto: 'FOTO · CAMERĂ DUBLĂ DE CĂMIN, DOI REZIDENȚI, SENZOR PE PERETE',
 		scene3d: {
 			homeAria:
-				'Scenă 3D animată: planul unei locuințe cu senzori radar în baie, dormitor și sufragerie, doi seniori și Home Hub local care păstrează datele privat în casă',
+				'Scenă 3D animată: planul unei locuințe cu senzori radar în baie, dormitor și sufragerie, doi seniori și Lareon Hub local care păstrează datele privat în casă',
 			careAria:
 				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere și Hub Local la stația de îngrijire',
 			badgeLocal: '100% LOCAL · FĂRĂ CLOUD',
-			homeFooterBadge: 'HOME HUB LOCAL · 0 CAMERE',
+			homeFooterBadge: 'HUB LOCAL · 0 CAMERE',
 			careFooterBadge: 'HUB LOCAL · 0 CAMERE',
-			homeHub: 'HOME HUB · LOCAL',
+			homeHub: 'LAREON HUB · LOCAL',
 			homeHubSub: 'Datele rămân în casă',
 			homeBath: 'BAIE · 0 CAMERE',
 			homeDad: 'TATA · ACTIV',
@@ -91,8 +85,8 @@ export const ro: Dictionary = {
 				text: 'Senzorul radar recunoaște imediat pierderea echilibrului și impactul, chiar și în întuneric, în baie sau dacă persoana nu poate striga după ajutor.'
 			},
 			{
-				title: 'Verificare automată, fără alarme false',
-				text: 'Sistemul confirmă în câteva secunde că este o cădere reală și nu o aplecare, o așezare bruscă sau un obiect scăpat pe jos.'
+				title: 'Verificare automată, distinge mișcările obișnuite',
+				text: 'Sistemul confirmă în câteva secunde că este o cădere reală și verifică mișcările obișnuite precum o aplecare, o așezare bruscă sau un obiect scăpat pe jos.'
 			},
 			{
 				title: 'Familia sau echipa primește alerta',
@@ -109,7 +103,7 @@ export const ro: Dictionary = {
 		nonMedicalNote: 'SISTEM NON-MEDICAL · NU SUNĂ LA 112, CI ALERTEAZĂ PERSOANELE DESEMNATE'
 	},
 	wellness: {
-		title: 'Dincolo de urgențe: cum anticipăm riscul de cădere',
+		title: 'Dincolo de căderi: cum anticipăm riscul din timp',
 		intro:
 			'Cele mai multe căderi nu apar din senin: rutina zilnică dă semne cu zile sau săptămâni înainte.',
 		steps: [
@@ -147,11 +141,11 @@ export const ro: Dictionary = {
 					summary: 'Ritmul lui Ion este constant, cu mers vioi și somn odihnitor.',
 					gait: {
 						title: 'Viteză de mers',
-						value: '0.94',
+						value: '0,94',
 						unit: 'm/s',
 						delta: '+2%',
 						deltaTone: 'moss',
-						baselineLabel: 'Medie 0.92',
+						baselineLabel: 'Medie 0,92',
 						caption: 'Pași constanți față de profilul obișnuit.',
 						points: [0.91, 0.92, 0.93, 0.92, 0.94, 0.93, 0.94, 0.94],
 						baselineValue: 0.92,
@@ -159,7 +153,7 @@ export const ro: Dictionary = {
 					},
 					night: {
 						title: 'Vizite nocturne',
-						value: '1.4 / noapte',
+						value: '1,4 / noapte',
 						sleepDuration: '7h 45m somn',
 						delta: 'Normal',
 						deltaTone: 'moss',
@@ -179,10 +173,10 @@ export const ro: Dictionary = {
 					activityTitle: 'Distribuție activitate (24h)',
 					activityDelta: 'În grafic',
 					activityStates: [
-						{ label: 'Activ', pct: 41, hours: '9.8h', kind: 'active' },
-						{ label: 'Repaus', pct: 36, hours: '8.6h', kind: 'rest' },
-						{ label: 'Staționar', pct: 14, hours: '3.4h', kind: 'still' },
-						{ label: 'Absent', pct: 9, hours: '2.2h', kind: 'away' }
+						{ label: 'Activ', pct: 41, hours: '9,8h', kind: 'active' },
+						{ label: 'Repaus', pct: 36, hours: '8,6h', kind: 'rest' },
+						{ label: 'Staționar', pct: 14, hours: '3,4h', kind: 'still' },
+						{ label: 'Absent', pct: 9, hours: '2,2h', kind: 'away' }
 					],
 					recommendationLabel: 'Stare',
 					recommendationText:
@@ -200,21 +194,21 @@ export const ro: Dictionary = {
 					summary: 'Ritmul Elenei a încetinit treptat în ultimele 10 zile.',
 					gait: {
 						title: 'Viteză de mers',
-						value: '0.74',
+						value: '0,74',
 						unit: 'm/s',
 						delta: '-16%',
 						deltaTone: 'terracotta',
-						baselineLabel: 'Medie 0.88',
-						caption: 'Deplasare mai lentă decât media de 0.88 m/s.',
+						baselineLabel: 'Medie 0,88',
+						caption: 'Deplasare mai lentă decât media de 0,88 m/s.',
 						points: [0.89, 0.88, 0.87, 0.84, 0.81, 0.79, 0.76, 0.74],
 						baselineValue: 0.88,
 						xLabels: ['Z1', 'Z7', 'Azi']
 					},
 					night: {
 						title: 'Vizite nocturne',
-						value: '3.8 / noapte',
+						value: '3,8 / noapte',
 						sleepDuration: '6h 10m somn',
-						delta: '+1.9 / noapte',
+						delta: '+1,9 / noapte',
 						deltaTone: 'ochre',
 						baselineLabel: 'Medie 2',
 						caption: 'Somn fragmentat și ridicări mai dese.',
@@ -232,17 +226,17 @@ export const ro: Dictionary = {
 					activityTitle: 'Distribuție activitate (24h)',
 					activityDelta: 'Repaus +14%',
 					activityStates: [
-						{ label: 'Activ', pct: 24, hours: '5.8h', kind: 'active' },
-						{ label: 'Repaus', pct: 52, hours: '12.5h', kind: 'rest' },
-						{ label: 'Staționar', pct: 18, hours: '4.3h', kind: 'still' },
-						{ label: 'Absent', pct: 6, hours: '1.4h', kind: 'away' }
+						{ label: 'Activ', pct: 24, hours: '5,8h', kind: 'active' },
+						{ label: 'Repaus', pct: 52, hours: '12,5h', kind: 'rest' },
+						{ label: 'Staționar', pct: 18, hours: '4,3h', kind: 'still' },
+						{ label: 'Absent', pct: 6, hours: '1,4h', kind: 'away' }
 					],
 					recommendationLabel: 'Recomandare',
 					recommendationText:
 						'Risc crescut de oboseală și instabilitate: merită o verificare preventivă.'
 				}
 			],
-			footerNote: 'INDICE NON-MEDICAL · PROCESAT LOCAL PE HOME HUB'
+			footerNote: 'INDICE NON-MEDICAL · PROCESAT LOCAL PE HUB'
 		}
 	},
 	why: {
@@ -265,9 +259,9 @@ export const ro: Dictionary = {
 				proof: '0 DISPOZITIVE PE CORP'
 			},
 			{
-				title: 'Datele rămân în casă, pe Home Hub',
-				text: 'Toate datele brute sunt înregistrate și procesate local, pe Home Hub-ul din locuință, și nu părăsesc niciodată casa. Către telefon ajung doar informații în formă agregată: alerte de siguranță și tendințe de rutină.',
-				proof: 'PROCESARE LOCALĂ · HOME HUB'
+				title: 'Datele rămân în casă, pe Hub',
+				text: 'Toate datele brute sunt înregistrate și procesate local, pe Lareon Hub-ul din locuință, și nu părăsesc niciodată casa. Către telefon ajung doar informații în formă agregată: alerte de siguranță și tendințe de rutină.',
+				proof: 'PROCESARE LOCALĂ · LAREON HUB'
 			}
 		]
 	},
@@ -303,7 +297,7 @@ export const ro: Dictionary = {
 			},
 			{
 				label: 'Montaj discret, fără renovări',
-				text: 'Senzorii și Home Hub-ul se instalează rapid în camerele esențiale (dormitor, living, baie).'
+				text: 'Senzorii și Hub-ul se instalează rapid în camerele esențiale (dormitor, living, baie).'
 			},
 			{
 				label: 'Alerte instant și rezumate de rutină',
@@ -366,7 +360,7 @@ export const ro: Dictionary = {
 		headline: 'O prezență invizibilă, născută dintr-o grijă foarte personală.',
 		missionTitle: 'Misiunea noastră',
 		missionLead:
-			'Să protejăm liniștea și independența seniorilor prin monitorizare radar inteligentă: o prezență invizibilă care le poartă de grijă.',
+			'Să sprijinim liniștea și independența seniorilor prin detecție radar inteligentă, fără camere video: o prezență discretă care le poartă de grijă.',
 		missionPillars: [
 			{
 				title: 'Pentru familii',
@@ -419,21 +413,21 @@ export const ro: Dictionary = {
 				name: 'Răzvan Bielz',
 				role: 'Co-Fondator și CTO',
 				highlight: '12 ani · Hardware, Software & Edge AI',
-				bio: 'A proiectat și construit prima versiune hardware și infrastructura locală (Home Hub), astfel încât datele să rămână procesate sigur în locuință. Cu 12 ani în inginerie software și arhitectură AI, transformă tehnologia complexă într-un sistem simplu și de încredere, zi de zi.'
+				bio: 'A proiectat și construit prima versiune hardware și infrastructura locală (Lareon Hub), astfel încât datele să rămână procesate sigur în locuință. Cu 12 ani în inginerie software și arhitectură AI, transformă tehnologia complexă într-un sistem simplu și de încredere, zi de zi.'
 			}
 		],
 		madeIn: 'BLZ LABS SRL · Sibiu, România',
 		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
 			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
-		draftNote: 'SIT ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
+		draftNote: 'SITE ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
 		phoneLabel: 'Telefon',
 		phoneValue: '+40 ··· ··· ···',
 		phoneNote: 'PLACEHOLDER',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Program',
-		hoursValue: 'Luni - Vineri, 09:00 - 18:00',
+		hoursValue: 'Luni – Vineri, 09:00 – 18:00, ora României (EET/EEST)',
 		form: {
 			name: 'Nume',
 			namePlaceholder: 'Numele tău',
@@ -449,46 +443,46 @@ export const ro: Dictionary = {
 			message: 'Mesajul tău',
 			messagePlaceholder: 'Spune-ne pe scurt despre situația ta sau numărul de camere',
 			submit: 'Trimite mesajul',
-			errorSummary: 'Mesajul nu a fost trimis. Verificați câmpurile marcate.',
+			errorSummary: 'Mesajul nu a fost trimis. Verifică câmpurile marcate.',
 			errors: {
-				name: 'Introduceți numele.',
-				contact: 'Introduceți o adresă de email sau un număr de telefon.',
-				audience: 'Alegeți o opțiune.'
+				name: 'Introdu numele tău.',
+				contact: 'Introdu o adresă de email sau un număr de telefon.',
+				audience: 'Alege o opțiune.'
 			},
 			confirmationTitle: 'Mulțumim. Mesajul tău este notat.',
 			confirmationText:
-				'Acest formular nu trimite încă nimic: este o primă versiune a site-ului. Scrieți-ne direct la contact@lareonsense.com.',
-			again: 'Scrieți alt mesaj'
+				'Acest formular nu trimite încă nimic: este o primă versiune a site-ului. Scrie-ne direct la contact@lareonsense.com.',
+			again: 'Scrie alt mesaj'
 		}
 	},
 	faq: {
-		title: 'Întrebări frecvente (FAQ)',
+		title: 'Întrebări frecvente',
 		items: [
 			{
 				q: 'Ce detectează senzorul exact?',
-				a: 'Lareon Sense folosește unde radar discrete (mmWave) pentru a detecta căderile și pentru a urmări tiparele de mișcare: stările de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutina obișnuită. Nu înregistrează imagini și nu captează sunet.'
+				a: 'Lareon Sense folosește unde radar discrete (mmWave) pentru a detecta căderile și pentru a observa tiparele de mișcare: stările de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutina obișnuită. Nu înregistrează imagini și nu captează sunet.'
 			},
 			{
 				q: 'Unde se montează și cum se instalează?',
-				a: 'Senzorul se fixează discret pe perete, la înălțime, și comunică cu Home Hub-ul din locuință. Totul se conectează la o priză obișnuită și la internet, fără cabluri trase prin pereți și fără modificări în casă.'
+				a: 'Senzorul se fixează discret pe perete, la înălțime, și comunică cu Hub-ul din locuință. Totul se conectează la o priză obișnuită și la internet, fără cabluri trase prin pereți și fără modificări în casă.'
 			},
 			{
 				q: 'Ce se întâmplă dacă locuiesc două persoane în aceeași cameră, sau dacă vin musafiri ori există animale de companie?',
-				a: 'Sistemul este construit special pentru a separa două persoane (părinți sau colegi de cameră într-un cămin), urmărind separat rutina fiecăreia și excluzând automat musafirii, îngrijitorii sau animalele domestice.'
+				a: 'Sistemul este construit special pentru a separa două persoane (părinți sau colegi de cameră într-un cămin), observând separat rutina fiecăreia și excluzând automat musafirii, îngrijitorii sau animalele domestice.'
 			},
 			{
 				q: 'Trebuie ca seniorul să poarte o brățară sau să folosească un telefon?',
-				a: 'Nu. Acesta este principalul avantaj al monitorizării ambientale: seniorul nu trebuie să poarte nimic, să încarce baterii sau să știe să folosească o aplicație. Mai mulți membri ai familiei pot conecta propriile telefoane sub același abonament de familie.'
+				a: 'Nu. Acesta este principalul avantaj al îngrijirii ambientale: seniorul nu trebuie să poarte nimic, să încarce baterii sau să știe să folosească o aplicație. Mai mulți membri ai familiei pot conecta propriile telefoane sub același abonament de familie.'
 			},
 			{
 				q: 'Unde sunt stocate datele și cât de sigur este sistemul?',
-				a: 'Datele sunt înregistrate și procesate local, pe Home Hub-ul din locuință, și nu părăsesc efectiv casa. Către aplicație sunt transmise exclusiv informații în formă agregată (alerte și tendințe de rutină). Nu există fotografii, filmări sau înregistrări audio, iar întregul sistem respectă standardele europene de confidențialitate (GDPR).'
+				a: 'Datele sunt înregistrate și procesate local, pe Hub-ul din locuință, și nu părăsesc efectiv casa. Către aplicație sunt transmise exclusiv informații în formă agregată (alerte și tendințe de rutină). Nu există fotografii, filmări sau înregistrări audio, iar sistemul este proiectat cu confidențialitate locală din construcție (privacy-by-design); politica completă de confidențialitate va fi publicată înainte de lansarea publică.'
 			}
 		]
 	},
 	footer: {
 		tagline:
-			'Lareon Sense: o prezență invizibilă care le poartă de grijă, cu monitorizare radar inteligentă, fără camere video și cu procesare locală.',
+			'Lareon Sense: o prezență discretă acasă, cu detecție radar inteligentă, fără camere video și cu procesare locală.',
 		companyLine: 'BLZ LABS SRL · Sibiu, România',
 		navTitle: 'Navigație',
 		legalTitle: 'Legal',

@@ -112,14 +112,20 @@
 					{/each}
 				</div>
 
-				<div class="gauge-panel">
-					<div class="gauge-wrap" aria-hidden="true">
-						<svg class="gauge-svg" viewBox="0 0 220 122" width="220" height="122">
+				<div class="gauge-panel" aria-live="polite" aria-atomic="true">
+					<div class="gauge-wrap">
+						<svg
+							class="gauge-svg"
+							viewBox="0 0 220 122"
+							width="220"
+							height="122"
+							aria-hidden="true"
+						>
 							<!-- Soft inner guide arc -->
 							<path
 								d="M 40 104 A 70 70 0 0 1 180 104"
 								fill="none"
-								stroke="#DED4C2"
+								stroke="var(--color-divider)"
 								stroke-width="1.5"
 								stroke-dasharray="3 5"
 							/>
@@ -127,7 +133,7 @@
 							<path
 								d="M 26 104 A 84 84 0 0 1 194 104"
 								fill="none"
-								stroke="#EFE7D8"
+								stroke="var(--color-sand)"
 								stroke-width="16"
 								stroke-linecap="round"
 							/>
@@ -136,7 +142,7 @@
 								class="gauge-arc"
 								d="M 26 104 A 84 84 0 0 1 194 104"
 								fill="none"
-								stroke={profile.tone === 'ochre' ? '#D39B38' : '#2E6F5E'}
+								stroke={profile.tone === 'ochre' ? 'var(--color-ochre)' : 'var(--color-moss)'}
 								stroke-width="16"
 								stroke-linecap="round"
 								stroke-dasharray={gaugeArcLen}
@@ -147,8 +153,8 @@
 								cx={gaugeKnobX}
 								cy={gaugeKnobY}
 								r="6"
-								fill="#FAF7F2"
-								stroke={profile.tone === 'ochre' ? '#B84A39' : '#235D63'}
+								fill="var(--color-alabaster)"
+								stroke={profile.tone === 'ochre' ? 'var(--color-terracotta)' : 'var(--color-teal)'}
 								stroke-width="3"
 							/>
 							<!-- Scale ticks -->
@@ -194,12 +200,16 @@
 								<linearGradient id="{uid}-gait-area" x1="0" y1="0" x2="0" y2="1">
 									<stop
 										offset="0"
-										stop-color={profile.gait.deltaTone === 'terracotta' ? '#D39B38' : '#2E6F5E'}
+										stop-color={profile.gait.deltaTone === 'terracotta'
+											? 'var(--color-ochre)'
+											: 'var(--color-moss)'}
 										stop-opacity="0.22"
 									/>
 									<stop
 										offset="1"
-										stop-color={profile.gait.deltaTone === 'terracotta' ? '#D39B38' : '#2E6F5E'}
+										stop-color={profile.gait.deltaTone === 'terracotta'
+											? 'var(--color-ochre)'
+											: 'var(--color-moss)'}
 										stop-opacity="0.02"
 									/>
 								</linearGradient>
@@ -210,7 +220,7 @@
 								y1={gaitBaseY}
 								x2="210"
 								y2={gaitBaseY}
-								stroke="#DED4C2"
+								stroke="var(--color-divider)"
 								stroke-width="1.5"
 								stroke-dasharray="4 4"
 							/>
@@ -222,7 +232,9 @@
 							<path
 								d={gaitLinePath}
 								fill="none"
-								stroke={profile.gait.deltaTone === 'terracotta' ? '#B84A39' : '#2E6F5E'}
+								stroke={profile.gait.deltaTone === 'terracotta'
+									? 'var(--color-terracotta)'
+									: 'var(--color-moss)'}
 								stroke-width="2.5"
 								stroke-linecap="round"
 								stroke-linejoin="round"
@@ -234,10 +246,12 @@
 									r={idx === gaitCoords.length - 1 ? 4.2 : 2.2}
 									fill={idx === gaitCoords.length - 1
 										? profile.gait.deltaTone === 'terracotta'
-											? '#B84A39'
-											: '#2E6F5E'
-										: '#FAF7F2'}
-									stroke={profile.gait.deltaTone === 'terracotta' ? '#B84A39' : '#2E6F5E'}
+											? 'var(--color-terracotta)'
+											: 'var(--color-moss)'
+										: 'var(--color-alabaster)'}
+									stroke={profile.gait.deltaTone === 'terracotta'
+										? 'var(--color-terracotta)'
+										: 'var(--color-moss)'}
 									stroke-width="1.8"
 								/>
 							{/each}
@@ -271,7 +285,7 @@
 								y1={nightBaseY}
 								x2="210"
 								y2={nightBaseY}
-								stroke="#DED4C2"
+								stroke="var(--color-divider)"
 								stroke-width="1.5"
 								stroke-dasharray="4 4"
 							/>
@@ -290,7 +304,11 @@
 									width={barW}
 									height={bh}
 									rx="4"
-									fill={bar.elevated ? (bar.count >= 4 ? '#B84A39' : '#D39B38') : '#4E8A88'}
+									fill={bar.elevated
+										? bar.count >= 4
+											? 'var(--color-terracotta)'
+											: 'var(--color-ochre)'
+										: 'var(--color-sage)'}
 								/>
 								<text x={bx + barW / 2} y="79" text-anchor="middle" class="plot-axis-label">
 									{bar.day}
@@ -421,7 +439,7 @@
 		background: var(--color-sand);
 		border: var(--border);
 		border-radius: var(--radius-pill);
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		color: var(--color-charcoal);
 	}
 
@@ -440,7 +458,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
-		min-height: 40px;
+		min-height: 44px;
 		padding: 6px 14px;
 		border-radius: var(--radius-pill);
 		border: var(--border);
@@ -477,10 +495,8 @@
 		display: grid;
 		gap: var(--space-4);
 		align-items: center;
-		padding: var(--space-4);
-		background: var(--color-cream);
-		border: var(--border);
-		border-radius: var(--radius-control);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.gauge-wrap {
@@ -539,7 +555,7 @@
 
 	.gauge-label {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: var(--color-olive);
@@ -570,17 +586,17 @@
 	}
 
 	.status-chip--ochre {
-		background: #f5e6c8;
-		border: 1px solid #d39b38;
+		background: var(--tint-ochre);
+		border: 1px solid var(--color-ochre);
 	}
 
 	.status-chip--moss {
-		background: #dfece6;
-		border: 1px solid #2e6f5e;
+		background: var(--tint-moss);
+		border: 1px solid var(--color-moss);
 	}
 
 	.delta-tag {
-		font-size: 0.8125rem;
+		font-size: var(--text-mono);
 		color: var(--color-olive);
 	}
 
@@ -592,16 +608,19 @@
 
 	.plots-grid {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.plot-card {
 		display: grid;
 		gap: var(--space-2);
-		padding: var(--space-4);
-		background: var(--color-cream);
-		border: var(--border);
-		border-radius: var(--radius-control);
+	}
+
+	.plot-card + .plot-card {
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.plot-card__head {
@@ -621,23 +640,23 @@
 	.delta-pill {
 		padding: 2px 8px;
 		border-radius: var(--radius-pill);
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		font-weight: 600;
 	}
 
 	.delta-pill--terracotta {
-		background: #f6e0dc;
-		color: #8f3426;
+		background: var(--tint-terracotta);
+		color: var(--tint-terracotta-ink);
 	}
 
 	.delta-pill--ochre {
-		background: #f5e6c8;
-		color: #1b2422;
+		background: var(--tint-ochre);
+		color: var(--color-charcoal);
 	}
 
 	.delta-pill--moss {
-		background: #dfece6;
-		color: #215345;
+		background: var(--tint-moss);
+		color: var(--tint-moss-ink);
 	}
 
 	.plot-card__kpi {
@@ -657,12 +676,12 @@
 
 	.kpi-unit {
 		font-family: var(--font-mono);
-		font-size: 0.8125rem;
+		font-size: var(--text-mono);
 		color: var(--color-olive);
 	}
 
 	.kpi-sub {
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		color: var(--color-olive);
 		margin-left: auto;
 	}
@@ -687,10 +706,8 @@
 	.activity-box {
 		display: grid;
 		gap: var(--space-3);
-		padding: var(--space-4);
-		background: var(--color-cream);
-		border: var(--border);
-		border-radius: var(--radius-control);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.activity-box__head {
@@ -701,7 +718,7 @@
 	}
 
 	.activity-box__delta {
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		color: var(--color-olive);
 	}
 
@@ -754,12 +771,12 @@
 	}
 
 	.legend-val {
-		font-size: 0.8125rem;
+		font-size: var(--text-mono);
 		color: var(--color-charcoal);
 	}
 
 	.legend-hours {
-		font-size: 0.8125rem;
+		font-size: var(--text-mono);
 		color: var(--color-olive);
 	}
 
@@ -810,8 +827,8 @@
 		grid-template-columns: auto 1fr;
 		align-items: start;
 		gap: var(--space-3);
-		padding: var(--space-4);
-		border-radius: var(--radius-control);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 		font-size: var(--text-caption);
 		color: var(--color-charcoal);
 	}
@@ -820,14 +837,12 @@
 		margin-top: 8px;
 	}
 
-	.mockup__rec--ochre {
-		background: #f5ebd6;
-		border: 1px solid #d39b38;
+	.mockup__rec--ochre strong {
+		color: var(--color-charcoal);
 	}
 
-	.mockup__rec--moss {
-		background: #e6f0ec;
-		border: 1px solid #2e6f5e;
+	.mockup__rec--moss strong {
+		color: var(--tint-moss-ink);
 	}
 
 	.mockup__footer {
@@ -848,6 +863,14 @@
 
 		.plots-grid {
 			grid-template-columns: 1fr 1fr;
+			gap: var(--space-5);
+		}
+
+		.plot-card + .plot-card {
+			padding-top: 0;
+			border-top: 0;
+			padding-left: var(--space-5);
+			border-left: var(--border);
 		}
 	}
 

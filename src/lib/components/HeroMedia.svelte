@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { asset } from '$app/paths';
 	import type { Dictionary } from '#lib/i18n';
 
 	let { t }: { t: Dictionary } = $props();
@@ -201,18 +201,20 @@
 			</div>
 		</div>
 
-		<button
-			type="button"
-			class="hero-toggle hero-toggle--stage"
-			aria-pressed={!playing}
-			onclick={togglePlayback}
-		>
-			{playing ? t.hero.pause : t.hero.play}
-		</button>
+		<div class="hero-stage__bar">
+			<button
+				type="button"
+				class="hero-toggle hero-toggle--stage"
+				aria-pressed={!playing}
+				onclick={togglePlayback}
+			>
+				{playing ? t.hero.pause : t.hero.play}
+			</button>
 
-		<div class="hero-badge">
-			<span class="hero-badge__dot" aria-hidden="true"></span>
-			<span>{t.hero.mediaBadge}</span>
+			<div class="hero-badge">
+				<span class="hero-badge__dot" aria-hidden="true"></span>
+				<span>{t.hero.mediaBadge}</span>
+			</div>
 		</div>
 	</div>
 
@@ -272,7 +274,7 @@
 		position: absolute;
 		inset: 0;
 		transform-origin: 58% 48%;
-		animation: hero-drift 10s ease-in-out infinite;
+		animation: hero-drift 10s ease-in-out -2.8s infinite;
 	}
 
 	.hero-room-img {
@@ -303,13 +305,13 @@
 	}
 
 	.hero-sensor-halo {
-		animation: hero-sensor-glow 10s ease-in-out infinite;
+		animation: hero-sensor-glow 10s ease-in-out -2.8s infinite;
 	}
 
 	.hero-sensor-led {
 		transform-box: view-box;
 		transform-origin: 894px 176px;
-		animation: hero-led-pulse 10s ease-in-out infinite;
+		animation: hero-led-pulse 10s ease-in-out -2.8s infinite;
 	}
 
 	.hero-ripples {
@@ -320,46 +322,46 @@
 	.hero-ripple-1 {
 		transform-box: view-box;
 		transform-origin: 884px 185px;
-		animation: hero-ripple-a 10s ease-out infinite;
+		animation: hero-ripple-a 10s ease-out -2.8s infinite;
 	}
 
 	.hero-ripple-2 {
 		transform-box: view-box;
 		transform-origin: 884px 185px;
-		animation: hero-ripple-b 10s ease-out infinite;
+		animation: hero-ripple-b 10s ease-out -2.8s infinite;
 	}
 
 	.hero-beam-group {
 		transform-box: view-box;
 		transform-origin: 884px 185px;
-		animation: hero-beam-sweep 10s ease-in-out infinite;
+		animation: hero-beam-sweep 10s ease-in-out -2.8s infinite;
 	}
 
 	.hero-ring-dad {
 		transform-box: view-box;
 		transform-origin: 1048px 815px;
-		animation: hero-ring-dad 10s ease-out infinite;
+		animation: hero-ring-dad 10s ease-out -2.8s infinite;
 	}
 
 	.hero-ring-mum {
 		transform-box: view-box;
 		transform-origin: 550px 865px;
-		animation: hero-ring-mum 10s ease-out infinite;
+		animation: hero-ring-mum 10s ease-out -2.8s infinite;
 	}
 
 	.hero-pill {
 		position: absolute;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.55cqi;
-		padding: 0.45cqi 0.95cqi;
+		gap: clamp(5px, 0.65cqi, 8px);
+		padding: clamp(4px, 0.55cqi, 6px) clamp(8px, 1.1cqi, 12px);
 		border-radius: var(--radius-pill);
 		background: var(--color-alabaster);
 		border: var(--border);
 		box-shadow: 0 4px 14px rgba(27, 36, 34, 0.08);
 		font-family: var(--font-mono);
 		font-weight: 600;
-		font-size: 1.32cqi;
+		font-size: clamp(0.6875rem, 1.85cqi, 0.875rem);
 		letter-spacing: 0.05em;
 		line-height: 1.2;
 		color: var(--color-charcoal);
@@ -372,27 +374,27 @@
 	}
 
 	.hero-pill--sensor {
-		left: 41.2%;
+		left: 38.5%;
 		top: 16.5%;
 		color: var(--color-teal);
-		animation: hero-pill-a 10s ease-out infinite;
+		animation: hero-pill-a 10s ease-out -2.8s infinite;
 	}
 
 	.hero-pill--dad {
-		left: 58.6%;
-		top: 7.4%;
-		animation: hero-pill-b 10s ease-out infinite;
+		left: 56%;
+		top: 6.5%;
+		animation: hero-pill-b 10s ease-out -2.8s infinite;
 	}
 
 	.hero-pill--mum {
-		left: 22.8%;
+		left: 19%;
 		top: 23.6%;
-		animation: hero-pill-c 10s ease-out infinite;
+		animation: hero-pill-c 10s ease-out -2.8s infinite;
 	}
 
 	.hero-dot {
-		width: 0.72cqi;
-		height: 0.72cqi;
+		width: clamp(6px, 0.85cqi, 8px);
+		height: clamp(6px, 0.85cqi, 8px);
 		border-radius: 50%;
 		flex-shrink: 0;
 	}
@@ -411,11 +413,11 @@
 
 	.hero-phone {
 		position: absolute;
-		left: 74.6%;
-		top: 15.5%;
-		width: 22.2%;
+		left: 70.5%;
+		top: 12.5%;
+		width: 26.8%;
 		pointer-events: none;
-		animation: hero-phone-rise 10s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+		animation: hero-phone-rise 10s cubic-bezier(0.16, 1, 0.3, 1) -2.8s infinite;
 	}
 
 	.hero-phone__bezel {
@@ -448,7 +450,7 @@
 		text-align: center;
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 4.1cqi;
+		font-size: clamp(1rem, 3.6cqi, 1.5rem);
 		line-height: 1;
 		letter-spacing: -0.03em;
 		color: var(--color-charcoal);
@@ -464,7 +466,7 @@
 		box-shadow: 0 8px 18px rgba(27, 36, 34, 0.09);
 		display: grid;
 		gap: 0.55cqi;
-		animation: hero-notif-land 10s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+		animation: hero-notif-land 10s cubic-bezier(0.16, 1, 0.3, 1) -2.8s infinite;
 	}
 
 	.hero-notif-card__head {
@@ -473,7 +475,7 @@
 		gap: 0.55cqi;
 		font-family: var(--font-display);
 		font-weight: 700;
-		font-size: 1.28cqi;
+		font-size: clamp(0.6875rem, 1.65cqi, 0.8125rem);
 		color: var(--color-charcoal);
 	}
 
@@ -481,13 +483,13 @@
 		margin-left: auto;
 		font-family: var(--font-body);
 		font-weight: 400;
-		font-size: 1.05cqi;
+		font-size: clamp(0.625rem, 1.35cqi, 0.75rem);
 		color: var(--color-olive);
 	}
 
 	.hero-notif-card__title {
 		font-weight: 700;
-		font-size: 1.28cqi;
+		font-size: clamp(0.6875rem, 1.65cqi, 0.8125rem);
 		line-height: 1.25;
 		color: var(--color-charcoal);
 	}
@@ -497,7 +499,7 @@
 		gap: 0.35cqi;
 		padding-top: 0.25cqi;
 		border-top: var(--border);
-		font-size: 1.12cqi;
+		font-size: clamp(0.6875rem, 1.5cqi, 0.75rem);
 		line-height: 1.3;
 		color: var(--color-olive);
 	}
@@ -534,18 +536,24 @@
 		outline-offset: 2px;
 	}
 
-	.hero-toggle--stage {
+	.hero-stage__bar {
 		position: absolute;
-		left: 14px;
+		inset-inline: 14px;
 		bottom: 14px;
 		z-index: 4;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		pointer-events: none;
+	}
+
+	.hero-toggle--stage {
+		pointer-events: auto;
+		flex: none;
 	}
 
 	.hero-badge {
-		position: absolute;
-		right: 14px;
-		bottom: 14px;
-		z-index: 4;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
@@ -571,6 +579,26 @@
 	}
 
 	.hero-dock {
+		display: none;
+	}
+
+	.hero-dock__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+
+	.hero-dock__meta {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		font-weight: 500;
+		color: var(--color-olive);
+		letter-spacing: 0.04em;
+	}
+
+	.hero-dock__card {
 		display: none;
 	}
 
@@ -795,6 +823,17 @@
 		}
 	}
 
+	@media (max-width: 1179px) {
+		.hero-stage__bar {
+			display: none;
+		}
+
+		.hero-dock {
+			display: grid;
+			gap: var(--space-3);
+		}
+	}
+
 	@media (max-width: 639px) {
 		.hero-stage {
 			border-radius: 16px;
@@ -802,8 +841,7 @@
 
 		.hero-phone,
 		.hero-pill--sensor,
-		.hero-toggle--stage,
-		.hero-badge,
+		.hero-stage__bar,
 		.hero-pill__full {
 			display: none;
 		}
@@ -813,7 +851,7 @@
 		}
 
 		.hero-pill {
-			font-size: 2.3cqi;
+			font-size: clamp(0.6875rem, 2.3cqi, 0.8125rem);
 			padding: 0.8cqi 1.5cqi;
 			gap: 1cqi;
 		}
@@ -831,27 +869,6 @@
 		.hero-pill--mum {
 			left: 23%;
 			top: 22%;
-		}
-
-		.hero-dock {
-			display: grid;
-			gap: var(--space-3);
-		}
-
-		.hero-dock__bar {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: var(--space-2);
-		}
-
-		.hero-dock__meta {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-			font-weight: 500;
-			color: var(--color-olive);
-			letter-spacing: 0.04em;
 		}
 
 		.hero-dock__card {

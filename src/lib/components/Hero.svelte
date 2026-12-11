@@ -50,22 +50,22 @@
 
 <style>
 	.hero {
-		padding-block: var(--space-7) var(--space-8);
+		padding-block: var(--space-5) var(--space-7);
 	}
 
 	.hero__grid {
 		display: grid;
-		gap: var(--space-6);
+		gap: var(--space-5);
 		align-items: center;
 	}
 
 	.hero__text {
 		display: grid;
-		gap: var(--space-5);
+		gap: var(--space-4);
 	}
 
 	.hero__text h1 {
-		font-size: clamp(2rem, 1.3rem + 2.5vw, 2.75rem);
+		font-size: clamp(1.875rem, 1.25rem + 2.5vw, 2.75rem);
 		line-height: 1.14;
 	}
 
@@ -116,6 +116,10 @@
 		.hero__grid {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 			gap: var(--space-8);
+		}
+
+		.hero__text {
+			gap: var(--space-5);
 		}
 	}
 </style>

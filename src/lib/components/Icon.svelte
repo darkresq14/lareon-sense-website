@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { AssetPath } from '$app/types';
-	import { asset, resolve } from '$app/paths';
+	import { asset } from '$app/paths';
 	// Brand badge icon from the brand book (static/brand). Decorative by default.
 	let {
 		name,

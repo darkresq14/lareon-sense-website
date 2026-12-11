@@ -17,6 +17,15 @@
 	--color-moss: #2e6f5e; /* Moss Calm, success / all quiet */
 	--color-terracotta: #b84a39; /* offline / action needed */
 
+	/* Semantic tints */
+	--tint-ochre: #f5e6c8;
+	--tint-ochre-soft: #f5ebd6;
+	--tint-moss: #dfece6;
+	--tint-moss-soft: #e6f0ec;
+	--tint-moss-ink: #215345;
+	--tint-terracotta: #f6e0dc;
+	--tint-terracotta-ink: #8f3426;
+
 	/* Type */
 	--font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 	--font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
