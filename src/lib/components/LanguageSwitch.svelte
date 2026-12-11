@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { languageNames, languages } from '#lib/i18n';
 	import type { Language } from '#lib/i18n';
@@ -69,9 +69,10 @@
 	}
 
 	.lang--footer ul {
+		flex-wrap: wrap;
 		border: 0;
 		padding: 0;
-		gap: var(--space-4);
+		gap: var(--space-2) var(--space-4);
 		background: none;
 	}
 
@@ -79,8 +80,8 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: var(--touch-target);
-		min-height: 40px;
+		min-width: 44px;
+		min-height: 44px;
 		padding: 0 10px;
 		border-radius: var(--radius-pill);
 		font-family: var(--font-mono);

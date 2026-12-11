@@ -105,6 +105,7 @@
 		display: grid;
 		gap: var(--space-2);
 		align-content: start;
+		min-width: 0;
 	}
 
 	.footer__title {
@@ -134,8 +135,8 @@
 	}
 
 	.footer__planned {
-		font-size: 0.75rem;
-		padding: 2px 8px;
+		font-size: var(--text-mono);
+		padding: 2px 10px;
 		border: var(--border);
 		border-radius: var(--radius-pill);
 		background: var(--color-alabaster);
@@ -160,9 +161,22 @@
 		color: var(--color-olive);
 	}
 
-	@media (min-width: 900px) {
+	@media (min-width: 640px) {
+		.footer__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-6);
+		}
+	}
+
+	@media (min-width: 1024px) {
 		.footer__grid {
 			grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+			gap: var(--space-6);
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.footer__grid {
 			gap: var(--space-7);
 		}
 	}

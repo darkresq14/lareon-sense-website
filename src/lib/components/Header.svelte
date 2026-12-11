@@ -129,12 +129,14 @@
 	.brand {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: var(--space-3);
 		font-family: var(--font-display);
 		font-weight: 700;
 		font-size: 1.125rem;
 		color: var(--color-teal);
 		text-decoration: none;
+		min-width: 44px;
 		min-height: var(--touch-target);
 		white-space: nowrap;
 		flex: none;
@@ -201,7 +203,7 @@
 		cursor: pointer;
 	}
 
-	@media (min-width: 1000px) {
+	@media (min-width: 1120px) {
 		.header__row {
 			height: var(--header-height-desktop);
 		}

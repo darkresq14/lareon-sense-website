@@ -190,7 +190,7 @@
 		padding: 10px 12px;
 		background: var(--color-alabaster);
 		border-top: var(--border);
-		font-size: 0.75rem;
+		font-size: var(--text-mono);
 		line-height: 1.35;
 		color: var(--color-charcoal);
 	}

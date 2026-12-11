@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import { languageNames, languages } from '#lib/i18n';
 
@@ -34,18 +34,6 @@
 		{/each}
 	</ul>
 </main>
-
-<noscript>
-	<ul>
-		{#each languages as lang (lang)}
-			<li>
-				<a href={resolve('/[lang]', { lang }) + '/'} hreflang={lang} {lang}>
-					{languageNames[lang]}
-				</a>
-			</li>
-		{/each}
-	</ul>
-</noscript>
 
 <style>
 	.gate {

@@ -98,13 +98,24 @@
 	.faq__chevron {
 		flex: none;
 		color: var(--color-teal);
+		transition: transform var(--lift-duration) ease;
+	}
+
+	.faq__chevron--open {
+		transform: rotate(180deg);
 	}
 
 	.faq__panel {
 		padding: 0 0 var(--space-5);
-		max-width: 65ch;
+		max-width: 55ch;
 		color: var(--color-olive);
 		font-size: var(--text-caption);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq__chevron {
+			transition: none;
+		}
 	}
 
 	@media (min-width: 900px) {

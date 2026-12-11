@@ -23,13 +23,7 @@ export const en: Dictionary = {
 		sub: 'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and gently distinguishes two seniors in the same room.',
 		primary: 'For home',
 		secondary: 'For care homes',
-		tags: [
-			'Camera-free',
-			'No wearables',
-			'Local processing (Home Hub)',
-			'Fall detection',
-			'2-resident separation'
-		],
+		tags: ['No wearables or buttons', 'Local Hub processing', '2-resident separation'],
 		tagsLabel: 'Key Lareon Sense capabilities',
 		mediaBadge: 'No cameras · Complete privacy',
 		videoLabel:
@@ -51,7 +45,7 @@ export const en: Dictionary = {
 	tiles: {
 		homeTitle: 'At home',
 		homeText:
-			'Safety that lets your parents age gracefully and independently in the comfort of their own home. The sensor watches discreetly, notices falls and routine shifts, without cameras, bracelets, or changing how they live.',
+			'Safety that lets your parents age gracefully and independently in the comfort of their own home. The sensor senses discreetly, notices falls and routine shifts, without cameras, bracelets, or changing how they live.',
 		homeLink: 'See how it works at home →',
 		homePhoto: 'PHOTO · LIVING ROOM, SENSOR ON WALL',
 		careTitle: 'In a care home',
@@ -61,13 +55,13 @@ export const en: Dictionary = {
 		carePhoto: 'PHOTO · CARE HOME DOUBLE ROOM, TWO RESIDENTS, SENSOR ON WALL',
 		scene3d: {
 			homeAria:
-				'Animated 3D cutaway: home floorplan with radar sensors in bathroom, bedroom, and living room, two seniors, and a local Home Hub keeping all data private inside the home',
+				'Animated 3D cutaway: home floorplan with radar sensors in bathroom, bedroom, and living room, two seniors, and a local Lareon Hub keeping all data private inside the home',
 			careAria:
 				'Animated 3D cutaway: senior care wing with single and double rooms, camera-free radar sensors, and an on-site Local Hub at the care station',
 			badgeLocal: '100% LOCAL · NO CLOUD',
-			homeFooterBadge: 'LOCAL HOME HUB · 0 CAMERAS',
+			homeFooterBadge: 'LOCAL HUB · 0 CAMERAS',
 			careFooterBadge: 'ON-SITE HUB · 0 CAMERAS',
-			homeHub: 'HOME HUB · LOCAL',
+			homeHub: 'LAREON HUB · LOCAL',
 			homeHubSub: 'Data stays in the home',
 			homeBath: 'BATH · 0 CAMERAS',
 			homeDad: 'DAD · ACTIVE',
@@ -91,8 +85,8 @@ export const en: Dictionary = {
 				text: 'The radar sensor immediately recognizes a loss of balance and impact, even in the dark, in the bathroom, or if the person cannot call out for help.'
 			},
 			{
-				title: 'Automatic check, no false alarms',
-				text: 'Within seconds, the system confirms a real fall rather than bending down, sitting abruptly, or dropping an object on the floor.'
+				title: 'Automatic check, filters out everyday movements',
+				text: 'Within seconds, the system confirms a real fall and filters out everyday movements like bending down, sitting abruptly, or dropping an object on the floor.'
 			},
 			{
 				title: 'Family or staff receive the alert',
@@ -109,7 +103,7 @@ export const en: Dictionary = {
 		nonMedicalNote: 'NON-MEDICAL SYSTEM · DOES NOT CALL 112; ALERTS DESIGNATED CONTACTS'
 	},
 	wellness: {
-		title: 'Beyond emergencies: anticipating fall risk early',
+		title: 'Beyond falls: anticipating risk early',
 		intro:
 			'Most falls do not happen out of nowhere: daily routine shows warning signs days or weeks ahead.',
 		steps: [
@@ -241,7 +235,7 @@ export const en: Dictionary = {
 						'Increased risk of fatigue and instability: worth a preventive check-in.'
 				}
 			],
-			footerNote: 'NON-MEDICAL INDEX · PROCESSED LOCALLY ON HOME HUB'
+			footerNote: 'NON-MEDICAL INDEX · PROCESSED LOCALLY ON HUB'
 		}
 	},
 	why: {
@@ -255,7 +249,7 @@ export const en: Dictionary = {
 			},
 			{
 				title: 'Tells two people apart',
-				text: 'Whether parents live together or share a double room in a care home, Lareon Sense tracks each routine separately and ignores visitors, carers, or pets.',
+				text: 'Whether parents live together or share a double room in a care home, Lareon Sense follows each routine separately and ignores visitors, carers, or pets.',
 				proof: '2-RESIDENT RE-ID · A/B SEPARATION'
 			},
 			{
@@ -264,9 +258,9 @@ export const en: Dictionary = {
 				proof: '0 DEVICES ON THE BODY'
 			},
 			{
-				title: 'Data stays inside the home, on the Home Hub',
-				text: 'All raw data is recorded and processed locally on the Home Hub in the residence and never leaves the house. Only aggregated safety alerts and routine trends reach your phone.',
-				proof: 'LOCAL PROCESSING · HOME HUB'
+				title: 'Data stays inside the home, on the Hub',
+				text: 'All raw data is recorded and processed locally on the Lareon Hub in the residence and never leaves the house. Only aggregated safety alerts and routine trends reach your phone.',
+				proof: 'LOCAL PROCESSING · LAREON HUB'
 			}
 		]
 	},
@@ -302,7 +296,7 @@ export const en: Dictionary = {
 			},
 			{
 				label: 'Discreet mounting, no renovations',
-				text: 'The sensors and Home Hub install quickly in key rooms (bedroom, living room, bathroom).'
+				text: 'The sensors and Hub install quickly in key rooms (bedroom, living room, bathroom).'
 			},
 			{
 				label: 'Instant alerts and routine summaries',
@@ -365,7 +359,7 @@ export const en: Dictionary = {
 		headline: 'An invisible presence, born from a deeply personal concern.',
 		missionTitle: 'Our mission',
 		missionLead:
-			'To keep seniors safe and well-cared for with intelligent, non-intrusive radar monitoring.',
+			'To support seniors’ independence and peace of mind with calm, camera-free radar sensing.',
 		missionPillars: [
 			{
 				title: 'For families',
@@ -410,7 +404,7 @@ export const en: Dictionary = {
 				name: 'Mihaela-Daniela Bielz',
 				role: 'Co-Founder & CEO',
 				highlight: '13 years · Machine Learning & Leadership',
-				bio: "Built Lareon Sense's AI models from scratch: from fall detection and daily routine tracking to separating two seniors in the same room. With 13 years in machine learning and technical leadership, she leads product direction and field pilot partnerships."
+				bio: "Built Lareon Sense's AI models from scratch: from fall detection and daily routine analysis to separating two seniors in the same room. With 13 years in machine learning and technical leadership, she leads product direction and field pilot partnerships."
 			},
 			{
 				image: 'team/razvan.webp',
@@ -418,7 +412,7 @@ export const en: Dictionary = {
 				name: 'Răzvan Bielz',
 				role: 'Co-Founder & CTO',
 				highlight: '12 years · Hardware, Software & Edge AI',
-				bio: 'Designed and built the first hardware version and local Edge infrastructure (Home Hub) so all data stays safely processed inside the home. With 12 years in software engineering and AI architecture, he turns complex sensing into a simple, dependable daily system.'
+				bio: 'Designed and built the first hardware version and local Edge infrastructure (Lareon Hub) so all data stays safely processed inside the home. With 12 years in software engineering and AI architecture, he turns complex sensing into a simple, dependable daily system.'
 			}
 		],
 		madeIn: 'BLZ LABS SRL · Sibiu, Romania',
@@ -432,7 +426,7 @@ export const en: Dictionary = {
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Hours',
-		hoursValue: 'Monday to Friday, 09:00 - 18:00',
+		hoursValue: 'Monday to Friday, 09:00 – 18:00 Romania time (EET/EEST)',
 		form: {
 			name: 'Name',
 			namePlaceholder: 'Your name',
@@ -457,19 +451,19 @@ export const en: Dictionary = {
 		}
 	},
 	faq: {
-		title: 'Frequently asked questions (FAQ)',
+		title: 'Frequently asked questions',
 		items: [
 			{
 				q: 'What exactly does the sensor detect?',
-				a: 'Lareon Sense uses discreet radar waves (mmWave) to detect falls and track movement patterns: activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and other deviations from normal routine. It never records images or captures audio.'
+				a: 'Lareon Sense uses discreet radar waves (mmWave) to detect falls and follow movement patterns: activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and other deviations from normal routine. It never records images or captures audio.'
 			},
 			{
 				q: 'Where is it mounted and how is it installed?',
-				a: 'The sensor mounts discreetly high on a wall and communicates with the Home Hub inside the residence. Everything plugs into a standard power outlet and connects to the internet, with no cables run through walls and no home modifications.'
+				a: 'The sensor mounts discreetly high on a wall and communicates with the Hub inside the residence. Everything plugs into a standard power outlet and connects to the internet, with no cables run through walls and no home modifications.'
 			},
 			{
 				q: 'What if two people live in the same room, or visitors or pets are present?',
-				a: 'The system is purpose-built to separate two people (parents or roommates in a care home), tracking each routine independently while automatically excluding visitors, carers, or domestic pets.'
+				a: 'The system is purpose-built to separate two people (parents or roommates in a care home), following each routine independently while automatically excluding visitors, carers, or domestic pets.'
 			},
 			{
 				q: 'Does the senior need to wear a bracelet or use a phone?',
@@ -477,13 +471,13 @@ export const en: Dictionary = {
 			},
 			{
 				q: 'Where is the data stored and how secure is the system?',
-				a: 'Data is recorded and processed locally on the Home Hub inside the home and never leaves the house. Only aggregated information (safety alerts and routine trends) is sent to the app. There are no photos, video, or audio recordings, and the entire system complies with European privacy standards (GDPR).'
+				a: 'Data is recorded and processed locally on the Hub inside the home and never leaves the house. Only aggregated information (safety alerts and routine trends) is sent to the app. There are no photos, video, or audio recordings, and the system is built with local privacy-by-design; the full privacy policy will be published prior to public launch.'
 			}
 		]
 	},
 	footer: {
 		tagline:
-			'Lareon Sense: an invisible presence that watches over them, with intelligent radar monitoring, camera-free and locally processed.',
+			'Lareon Sense: a quiet presence at home, with camera-free radar sensing and local processing.',
 		companyLine: 'BLZ LABS SRL · Sibiu, Romania',
 		navTitle: 'Navigation',
 		legalTitle: 'Legal',

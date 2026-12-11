@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { AssetPath } from '$app/types';
 	import { asset } from '$app/paths';
-	import type { Dictionary, Language } from '#lib/i18n';
+	import type { Dictionary } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import { tick } from 'svelte';
 
-	let { lang, t }: { lang: Language; t: Dictionary } = $props();
+	let { t }: { t: Dictionary } = $props();
 
 	let name = $state('');
 	let contact = $state('');
@@ -77,7 +77,7 @@
 			</div>
 
 			<div class="card mission-card">
-				<p class="mono mission-card__eyebrow">{t.who.missionTitle}</p>
+				<h3 class="mono mission-card__eyebrow">{t.who.missionTitle}</h3>
 				<p class="mission-card__lead">{t.who.missionLead}</p>
 				<ul class="mission-pillars">
 					{#each t.who.missionPillars as pillar, index (pillar.title)}
@@ -112,7 +112,7 @@
 				>
 					<path
 						d="M14.4 2.4C8.2 5.6 4.4 10.7 4.4 16.6c0 4.6 3.1 8.2 7.2 8.2 3.6 0 6.4-2.7 6.4-6.3 0-3.4-2.6-6-5.9-6-0.7 0-1.4 0.1-2 0.3 0.7-3.4 2.8-6.4 6.2-8.4L14.4 2.4Zm17.6 0C25.8 5.6 22 10.7 22 16.6c0 4.6 3.1 8.2 7.2 8.2 3.6 0 6.4-2.7 6.4-6.3 0-3.4-2.6-6-5.9-6-0.7 0-1.4 0.1-2 0.3 0.7-3.4 2.8-6.4 6.2-8.4L32 2.4Z"
-						fill="#D39B38"
+						fill="var(--color-ochre)"
 					/>
 				</svg>
 				<blockquote class="founder-quote__text">
@@ -162,10 +162,14 @@
 				</li>
 			{/each}
 		</ul>
+	</div>
+</section>
 
-		<div class="contact" id={sectionIds.contact}>
+<section class="section contact-section" id={sectionIds.contact} aria-labelledby="contact-title">
+	<div class="container">
+		<div class="contact">
 			<div class="contact__aside">
-				<h3 class="contact__title">{t.who.contactTitle}</h3>
+				<h2 class="contact__title" id="contact-title">{t.who.contactTitle}</h2>
 				<p class="contact__intro">{t.who.contactIntro}</p>
 				<dl class="contact__details">
 					<div class="contact__item">
@@ -229,8 +233,6 @@
 								id="f-contact"
 								name="contact"
 								type="text"
-								inputmode="email"
-								autocomplete="off"
 								placeholder={t.who.form.contactPlaceholder}
 								required
 								bind:value={contact}
@@ -344,6 +346,10 @@
 	}
 
 	.mission-card__eyebrow {
+		font-family: var(--font-mono);
+		font-weight: 500;
+		font-size: var(--text-mono);
+		line-height: 1.5;
 		color: var(--color-teal);
 	}
 
@@ -357,17 +363,20 @@
 
 	.mission-pillars {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		margin-top: var(--space-2);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.mission-pillar {
 		display: grid;
 		gap: 6px;
-		padding: var(--space-4);
-		background: var(--color-cream);
-		border: var(--border);
-		border-radius: var(--radius-control);
+	}
+
+	.mission-pillar + .mission-pillar {
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.mission-pillar__head {
@@ -419,7 +428,7 @@
 		margin-top: var(--space-4);
 		padding: var(--space-6);
 		background: var(--color-cream);
-		border: 1px solid #d39b38;
+		border: 1px solid var(--color-ochre);
 		border-radius: var(--radius-card);
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
@@ -440,7 +449,7 @@
 		font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
 		line-height: 1.65;
 		color: var(--color-charcoal);
-		max-width: 70ch;
+		max-width: 55ch;
 	}
 
 	.founder-quote__footer {
@@ -516,7 +525,7 @@
 		border-radius: var(--radius-pill);
 		background: var(--color-sand);
 		border: var(--border);
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		color: var(--color-charcoal);
 		margin-block: 2px;
 	}
@@ -577,13 +586,13 @@
 		font-size: var(--text-caption);
 	}
 
+	.contact-section {
+		scroll-margin-top: var(--space-5);
+	}
+
 	.contact {
 		display: grid;
 		gap: var(--space-6);
-		margin-top: var(--space-8);
-		padding-top: var(--space-7);
-		border-top: var(--border);
-		scroll-margin-top: var(--space-5);
 	}
 
 	.contact__aside {
@@ -593,7 +602,7 @@
 	}
 
 	.contact__title {
-		font-size: var(--text-h3);
+		font-size: var(--text-h2);
 	}
 
 	.contact__intro {
@@ -626,6 +635,12 @@
 
 	.contact__value {
 		font-weight: 700;
+	}
+
+	a.contact__value {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 
 	.contact__form-wrap {
@@ -722,6 +737,14 @@
 	@media (min-width: 640px) {
 		.mission-pillars {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-5);
+		}
+
+		.mission-pillar + .mission-pillar {
+			padding-top: 0;
+			border-top: 0;
+			padding-left: var(--space-5);
+			border-left: var(--border);
 		}
 
 		.founder-quote {
