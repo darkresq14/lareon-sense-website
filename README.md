@@ -28,19 +28,19 @@ All copy lives in `src/lib/i18n/ro.ts` and `src/lib/i18n/en.ts`. The shape is `s
 
 ## Publishing
 
-The site is published with GitHub Pages at **https://darkresq14.github.io/lareon-sense-website/**. No domain is attached, so it lives under the `/lareon-sense-website/` base path.
+The site is hosted on **Cloudflare Workers Static Assets** at **https://lareonsense.com** (Worker `lareon-sense-website`, configured in `wrangler.jsonc`). `www.lareonsense.com` 301-redirects to `https://lareonsense.com`, and `lareonsense.ro/*` 301-redirects to `https://lareonsense.com/ro/`. See [`docs/infrastructure.md`](docs/infrastructure.md) for full domain registrar (Hosterion), DNS, redirect, and Cloudflare Email Routing details.
 
-- Every push to `master` runs `.github/workflows/deploy.yml`: it installs, runs `pnpm run build` and uploads `build/` with `actions/deploy-pages`. Merging a pull request is therefore a deployment. The workflow can also be started by hand (`workflow_dispatch`).
-- The base path is set in one place, `paths.base` in `vite.config.ts`. Links and asset URLs in the components go through `resolve()` and `asset()` from `$app/paths`, so they pick the prefix up from there. `trailingSlash: 'always'` in `src/routes/+layout.ts` makes the build emit `ro/index.html` and `en/index.html`, which GitHub Pages needs for `/ro/` and `/en/`.
-- When the repository moves to the `blz-labs` org, the URL becomes `https://blz-labs.github.io/lareon-sense-website/` and nothing changes here, as long as the repository keeps its name. With a user or org site (`blz-labs.github.io`) or a custom domain the base path goes away: set `paths.base` to `''` in `vite.config.ts` and the links follow. The workflow stays as it is; set the domain in the repository's Pages settings.
-- To check the build the way Pages serves it, run `pnpm run build` and `pnpm run preview`, then open `http://localhost:4173/lareon-sense-website/`.
+- Pull requests and pushes to `master` run `.github/workflows/deploy.yml`: it installs dependencies, runs `pnpm run check`, `pnpm run format:check`, and `pnpm run build`.
+- On pushes to `master` (and manual `workflow_dispatch` runs), the workflow deploys `build/` to Cloudflare Workers using `cloudflare/wrangler-action@v4`. Merging a pull request therefore deploys to production. Pull request checks pass without Cloudflare credentials.
+- Required GitHub Actions repository secrets for deployment:
+  - `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Workers edit permissions for the BLZ LABS account.
+  - `CLOUDFLARE_ACCOUNT_ID` — BLZ LABS Cloudflare account ID.
+- The site is served at the root (`paths.base: ''` in `vite.config.ts`). Links and asset URLs in the components go through `resolve()` and `asset()` from `$app/paths`. `trailingSlash: 'always'` in `src/routes/+layout.ts` emits `ro/index.html` and `en/index.html` for clean `/ro/` and `/en/` URLs.
+- To check the static build locally, run `pnpm run build` and `pnpm run preview`, then open `http://localhost:4173/`.
 
-## Before launch (Domain & Hosting Cutover Checklist)
+## Before launch (Remaining Checklist)
 
-- **Domains (temporary)**: Legal docs currently reference `lareonsense.ro` and `blz-labs.ro`. Confirm the final purchased domain(s) and update `src/lib/i18n/legal.ts` if different.
-- **Email address (temporary)**: `contact@lareonsense.com` is used across `ro.ts`, `en.ts`, and `legal.ts`. Confirm or replace with the final `.ro` domain email (and forwarding setup) once purchased.
 - **Contact form backend**: The contact form in `WhoWeAre.svelte` does not send yet. Connect it to a backend or form service, remove `draftNote`, and update Privacy §6 with the form processor (and EEA/non-EEA transfer safeguard if applicable).
-- **Custom domain & SEO**: Set `paths.base` to `''` in `vite.config.ts`, update `canonical`, `hreflang`, `og:url`, and `og:image` in `src/routes/[lang]/+page.svelte` and `src/routes/[lang]/[doc]/+page.svelte` to absolute `https://...` URLs, and add `static/sitemap.xml` + `Sitemap:` in `static/robots.txt`.
 - **Analytics & cookies**: The site is currently cookie-free. Before enabling cookie-based analytics (e.g. GA4), add an opt-in cookie consent banner and update the table in `src/lib/i18n/legal.ts` (RO & EN Cookie Policy).
 - **Newsletter (optional)**: Privacy §4–§5 already cover newsletter/launch-update opt-ins; if adding a newsletter later, add an unchecked consent checkbox on the form.
-- **Build checks**: Every build must pass `pnpm run check` and `pnpm run build`. CI runs both on every pull request.
+- **Build checks**: Every build must pass `pnpm run check`, `pnpm run format:check`, and `pnpm run build`. CI runs these on every pull request.

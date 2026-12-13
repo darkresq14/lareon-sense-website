@@ -1,26 +1,24 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Workers
 
-# Builds the static site and publishes it to https://darkresq14.github.io/lareon-sense-website/.
-# Type checks and formatting are covered by ci.yml; this workflow only builds and deploys.
+# Runs install, checks, and build on pull requests and pushes to master.
+# Deploys build/ to Cloudflare Workers Static Assets (https://lareonsense.com)
+# only on pushes to master and manual workflow_dispatch runs.
 on:
   push:
     branches: [master]
+  pull_request:
   workflow_dispatch:
 
-# Permissions required by actions/deploy-pages.
 permissions:
-  pages: write
-  id-token: write
   contents: read
 
-# Only one deployment at a time; a new push replaces a queued or running one.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    name: Build the static site
+  build-and-deploy:
+    name: Build and deploy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,22 +33,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check types and components (svelte-check)
+        run: pnpm run check
+
+      - name: Check formatting
+        run: pnpm run format:check
+
       - name: Build the static site
         run: pnpm run build
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to Cloudflare Workers
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/master') || github.event_name == 'workflow_dispatch'
+        uses: cloudflare/wrangler-action@v4
         with:
-          path: build
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

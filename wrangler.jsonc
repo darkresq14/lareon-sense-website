@@ -1,0 +1,13 @@
+{
+	"name": "lareon-sense-website",
+	"compatibility_date": "2026-12-13",
+	"assets": {
+		"directory": "./build"
+	},
+	"routes": [
+		{
+			"pattern": "lareonsense.com",
+			"custom_domain": true
+		}
+	]
+}
