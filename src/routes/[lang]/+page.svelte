@@ -13,12 +13,17 @@
 	import Footer from '#lib/components/Footer.svelte';
 	import type { PageProps } from './$types';
 
+	const SITE_ORIGIN = 'https://lareonsense.com';
+
 	let { data }: PageProps = $props();
 	const lang = $derived(data.lang);
 	const t = $derived(data.t);
 	const other = $derived<'ro' | 'en'>(lang === 'ro' ? 'en' : 'ro');
 	const ogLocale = $derived(lang === 'ro' ? 'ro_RO' : 'en_US');
-	const ogImage = asset('hero/hero-room-base.webp');
+	const canonicalUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]', { lang })}/`);
+	const otherUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]', { lang: other })}/`);
+	const defaultUrl = `${SITE_ORIGIN}${resolve('/')}`;
+	const ogImage = `${SITE_ORIGIN}${asset('hero/hero-room-base.webp')}`;
 
 	$effect(() => {
 		document.documentElement.lang = lang;
@@ -31,6 +36,7 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Lareon Sense" />
 	<meta property="og:locale" content={ogLocale} />
+	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:title" content={t.meta.title} />
 	<meta property="og:description" content={t.meta.description} />
 	<meta property="og:image" content={ogImage} />
@@ -38,10 +44,10 @@
 	<meta name="twitter:title" content={t.meta.title} />
 	<meta name="twitter:description" content={t.meta.description} />
 	<meta name="twitter:image" content={ogImage} />
-	<link rel="canonical" href={resolve('/[lang]', { lang }) + '/'} />
-	<link rel="alternate" hreflang={lang} href={resolve('/[lang]', { lang }) + '/'} />
-	<link rel="alternate" hreflang={other} href={resolve('/[lang]', { lang: other }) + '/'} />
-	<link rel="alternate" hreflang="x-default" href={resolve('/')} />
+	<link rel="canonical" href={canonicalUrl} />
+	<link rel="alternate" hreflang={lang} href={canonicalUrl} />
+	<link rel="alternate" hreflang={other} href={otherUrl} />
+	<link rel="alternate" hreflang="x-default" href={defaultUrl} />
 </svelte:head>
 
 <Header {lang} {t}>

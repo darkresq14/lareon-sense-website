@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url>
+		<loc>https://lareonsense.com/ro/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://lareonsense.com/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/en/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://lareonsense.com/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/ro/privacy/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/privacy/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/privacy/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/en/privacy/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/privacy/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/privacy/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/ro/terms/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/terms/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/terms/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/en/terms/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/terms/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/terms/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/ro/cookies/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/cookies/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/cookies/" />
+	</url>
+	<url>
+		<loc>https://lareonsense.com/en/cookies/</loc>
+		<xhtml:link rel="alternate" hreflang="ro" href="https://lareonsense.com/ro/cookies/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://lareonsense.com/en/cookies/" />
+	</url>
+</urlset>

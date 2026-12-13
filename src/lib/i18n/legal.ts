@@ -102,7 +102,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Prezentul document descrie modul în care BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271 (denumită în continuare „BLZ LABS” sau „Operatorul”), care dezvoltă și operează soluția Lareon Sense, prelucrează datele cu caracter personal ale vizitatorilor site-urilor lareonsense.ro / blz-labs.ro și ale persoanelor care ne contactează.'
+								text: 'Prezentul document descrie modul în care BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271 (denumită în continuare „BLZ LABS” sau „Operatorul”), care dezvoltă și operează soluția Lareon Sense, prelucrează datele cu caracter personal ale vizitatorilor site-urilor lareonsense.com / lareonsense.ro și ale persoanelor care ne contactează.'
 							},
 							{
 								kind: 'paragraph',
@@ -357,7 +357,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Acest site (lareonsense.ro / blz-labs.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com, telefon / WhatsApp: +40 771 405 377.'
+								text: 'Acest site (lareonsense.com / lareonsense.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com, telefon / WhatsApp: +40 771 405 377.'
 							},
 							{
 								kind: 'paragraph',
@@ -516,7 +516,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Pe site-urile lareonsense.ro / blz-labs.ro adoptăm o abordare minimalistă: în versiunea curentă, site-ul funcționează fără cookie-uri opționale, de analiză sau de marketing și fără stocare locală în browser pentru selectarea limbii (limba RO/EN este gestionată direct prin adresa URL).'
+								text: 'Pe site-urile lareonsense.com / lareonsense.ro adoptăm o abordare minimalistă: în versiunea curentă, site-ul funcționează fără cookie-uri opționale, de analiză sau de marketing și fără stocare locală în browser pentru selectarea limbii (limba RO/EN este gestionată direct prin adresa URL).'
 							},
 							{
 								kind: 'table',
@@ -629,7 +629,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'This document describes how BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271 (hereinafter referred to as “BLZ LABS” or the “Controller”), which develops and operates the Lareon Sense solution, processes the personal data of visitors to lareonsense.ro / blz-labs.ro and of people who contact us.'
+								text: 'This document describes how BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271 (hereinafter referred to as “BLZ LABS” or the “Controller”), which develops and operates the Lareon Sense solution, processes the personal data of visitors to lareonsense.com / lareonsense.ro and of people who contact us.'
 							},
 							{
 								kind: 'paragraph',
@@ -886,7 +886,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'This website (lareonsense.ro / blz-labs.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com, phone / WhatsApp: +40 771 405 377.'
+								text: 'This website (lareonsense.com / lareonsense.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com, phone / WhatsApp: +40 771 405 377.'
 							},
 							{
 								kind: 'paragraph',
@@ -1045,7 +1045,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'On lareonsense.ro / blz-labs.ro we take a minimal approach: in its current version, the website operates without optional, analytics, or marketing cookies and without browser local storage for language selection (RO/EN is handled directly via the URL).'
+								text: 'On lareonsense.com / lareonsense.ro we take a minimal approach: in its current version, the website operates without optional, analytics, or marketing cookies and without browser local storage for language selection (RO/EN is handled directly via the URL).'
 							},
 							{
 								kind: 'table',

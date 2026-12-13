@@ -5,6 +5,8 @@
 	import Footer from '#lib/components/Footer.svelte';
 	import type { PageProps } from './$types';
 
+	const SITE_ORIGIN = 'https://lareonsense.com';
+
 	let { data }: PageProps = $props();
 	const lang = $derived(data.lang);
 	const docId = $derived(data.docId);
@@ -13,6 +15,10 @@
 	const doc = $derived(data.doc);
 	const other = $derived<'ro' | 'en'>(lang === 'ro' ? 'en' : 'ro');
 	const ogLocale = $derived(lang === 'ro' ? 'ro_RO' : 'en_US');
+	const canonicalUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]/[doc]', { lang, doc: docId })}/`);
+	const otherUrl = $derived(
+		`${SITE_ORIGIN}${resolve('/[lang]/[doc]', { lang: other, doc: docId })}/`
+	);
 
 	$effect(() => {
 		document.documentElement.lang = lang;
@@ -25,22 +31,15 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Lareon Sense" />
 	<meta property="og:locale" content={ogLocale} />
+	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:title" content={doc.metaTitle} />
 	<meta property="og:description" content={doc.metaDescription} />
 	<meta name="twitter:card" content="summary" />
 	<meta name="twitter:title" content={doc.metaTitle} />
 	<meta name="twitter:description" content={doc.metaDescription} />
-	<link rel="canonical" href={resolve('/[lang]/[doc]', { lang, doc: docId }) + '/'} />
-	<link
-		rel="alternate"
-		hreflang={lang}
-		href={resolve('/[lang]/[doc]', { lang, doc: docId }) + '/'}
-	/>
-	<link
-		rel="alternate"
-		hreflang={other}
-		href={resolve('/[lang]/[doc]', { lang: other, doc: docId }) + '/'}
-	/>
+	<link rel="canonical" href={canonicalUrl} />
+	<link rel="alternate" hreflang={lang} href={canonicalUrl} />
+	<link rel="alternate" hreflang={other} href={otherUrl} />
 </svelte:head>
 
 <Header {lang} {t} currentLegal={docId}>
