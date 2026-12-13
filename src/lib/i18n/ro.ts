@@ -421,7 +421,7 @@ export const ro: Dictionary = {
 				bio: 'A proiectat și construit prima versiune hardware și infrastructura locală (Lareon Hub), astfel încât datele să rămână procesate sigur în locuință. Cu 12 ani în inginerie software și arhitectură AI, transformă tehnologia complexă într-un sistem simplu și de încredere, zi de zi.'
 			}
 		],
-		madeIn: 'BLZ LABS S.R.L. · Sibiu, România',
+		madeIn: 'Sibiu, România',
 		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
 			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
@@ -433,8 +433,6 @@ export const ro: Dictionary = {
 		whatsappAction: 'Scrie-ne pe WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
-		hoursLabel: 'Program',
-		hoursValue: 'Luni – Vineri, 09:00 – 18:00, ora României (EET/EEST)',
 		form: {
 			name: 'Nume',
 			namePlaceholder: 'Numele tău',

@@ -215,12 +215,6 @@
 							<a class="contact__value" href="mailto:{t.who.emailValue}">{t.who.emailValue}</a>
 						</dd>
 					</div>
-					<div class="contact__item">
-						<dt>{t.who.hoursLabel}</dt>
-						<dd>
-							<span class="contact__value">{t.who.hoursValue}</span>
-						</dd>
-					</div>
 				</dl>
 			</div>
 

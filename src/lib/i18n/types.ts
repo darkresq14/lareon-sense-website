@@ -216,8 +216,6 @@ export interface Dictionary {
 		whatsappAction: string;
 		emailLabel: string;
 		emailValue: string;
-		hoursLabel: string;
-		hoursValue: string;
 		form: {
 			name: string;
 			namePlaceholder: string;

@@ -416,7 +416,7 @@ export const en: Dictionary = {
 				bio: 'Designed and built the first hardware version and local Edge infrastructure (Lareon Hub) so all data stays safely processed inside the home. With 12 years in software engineering and AI architecture, he turns complex sensing into a simple, dependable daily system.'
 			}
 		],
-		madeIn: 'BLZ LABS S.R.L. · Sibiu, Romania',
+		madeIn: 'Sibiu, Romania',
 		contactTitle: 'Talk directly with us',
 		contactIntro:
 			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us, with no call centre and no obligation.',
@@ -428,8 +428,6 @@ export const en: Dictionary = {
 		whatsappAction: 'Message us on WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
-		hoursLabel: 'Hours',
-		hoursValue: 'Monday to Friday, 09:00 – 18:00 Romania time (EET/EEST)',
 		form: {
 			name: 'Name',
 			namePlaceholder: 'Your name',

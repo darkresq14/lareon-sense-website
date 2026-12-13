@@ -86,11 +86,11 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 	addWall(THREE, root, -1.6, -3.0, -1.6, -0.35, wallH);
 	addWall(THREE, root, 2.0, -3.0, 2.0, -0.35, wallH);
 
-	// Corridor walls with doorways into each room
-	addWall(THREE, root, -5.6, -0.35, -4.1, -0.35, wallH * 0.68);
-	addWall(THREE, root, -2.9, -0.35, -1.0, -0.35, wallH * 0.68);
-	addWall(THREE, root, 0.1, -0.35, 2.5, -0.35, wallH * 0.68);
-	addWall(THREE, root, 3.6, -0.35, 5.6, -0.35, wallH * 0.68);
+	// Corridor cutaway walls with doorways into each room (kept low so room floors and residents stay unobstructed)
+	addWall(THREE, root, -5.6, -0.35, -4.1, -0.35, lowH);
+	addWall(THREE, root, -2.9, -0.35, -1.0, -0.35, lowH);
+	addWall(THREE, root, 0.1, -0.35, 2.5, -0.35, lowH);
+	addWall(THREE, root, 3.6, -0.35, 5.6, -0.35, lowH);
 
 	// Front zone dividers (low cutaway so front row stays completely readable)
 	addWall(THREE, root, -2.1, 0.85, -2.1, 3.0, lowH * 1.45);
@@ -195,12 +195,12 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 	restStandee.position.copy(restPos);
 	root.add(restStandee);
 
-	// Room 3 fall detected pictogram (Terracotta ring)
-	const fallPos = new THREE.Vector3(4.32, 0.02, -0.92);
-	const fallRing = buildPresenceRing(THREE, PALETTE.TERRACOTTA, 0.56, 0.9);
+	// Room 3 fall detected pictogram (Terracotta ring + fallen senior on the floor)
+	const fallPos = new THREE.Vector3(4.25, 0.02, -1.22);
+	const fallRing = buildPresenceRing(THREE, PALETTE.TERRACOTTA, 0.62, 0.9);
 	fallRing.group.position.copy(fallPos);
 	root.add(fallRing.group);
-	const fallStandee = createPictogramStandee(THREE, fallTex, 1.08, 0.96);
+	const fallStandee = createPictogramStandee(THREE, fallTex, 1.28, 1.12);
 	fallStandee.position.copy(fallPos);
 	root.add(fallStandee);
 
@@ -228,7 +228,7 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 	const sensor3 = buildWallSensor(
 		THREE,
 		new THREE.Vector3(5.42, 1.32, -2.82),
-		new THREE.Vector3(4.05, 0.12, -1.1),
+		new THREE.Vector3(4.22, 0.12, -1.22),
 		PALETTE.TERRACOTTA,
 		2.55,
 		0.95,
@@ -304,7 +304,7 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 		},
 		labelAnchors: {
 			doubleRoom: new THREE.Vector3(-3.2, 1.75, -1.3),
-			alert: new THREE.Vector3(4.32, 1.52, -0.92)
+			alert: new THREE.Vector3(4.25, 1.48, -1.22)
 		},
 		update
 	};

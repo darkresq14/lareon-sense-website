@@ -550,69 +550,87 @@ export function createCareResidentRestingTexture(THREE: THREE): ThreeNS.CanvasTe
 }
 
 /**
- * Calm, respectful storybook pictogram of a senior slipped on the floor (fall detected).
+ * Calm, respectful storybook pictogram of a senior fallen on the floor (fall detected).
  */
 export function createSeniorFallCheckTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	const { canvas, ctx } = makeCanvas(512);
 
-	// Soft floor rug patch shadow under resident
-	ctx.fillStyle = 'rgba(184, 74, 57, 0.14)';
+	// Soft floor shadow patch under fallen resident
+	ctx.fillStyle = 'rgba(184, 74, 57, 0.16)';
 	ctx.beginPath();
-	ctx.ellipse(256, 434, 152, 36, 0, 0, Math.PI * 2);
+	ctx.ellipse(256, 466, 178, 34, 0, 0, Math.PI * 2);
 	ctx.fill();
 
-	// Slippers
-	ctx.fillStyle = SHOE;
-	ctx.strokeStyle = INK;
-	ctx.lineWidth = 5.5;
-	ctx.beginPath();
-	ctx.ellipse(386, 436, 26, 13, 0.25, 0, Math.PI * 2);
-	ctx.fill();
-	ctx.stroke();
-
-	// Legs resting sideways on the floor
+	// Back leg & slipper resting on the floor
 	ctx.fillStyle = SLATE_PANTS;
 	ctx.strokeStyle = INK;
 	ctx.lineWidth = 6;
 	ctx.beginPath();
-	ctx.moveTo(228, 376);
-	ctx.quadraticCurveTo(310, 370, 382, 412);
-	ctx.lineTo(368, 444);
-	ctx.quadraticCurveTo(294, 424, 218, 428);
+	ctx.moveTo(232, 392);
+	ctx.quadraticCurveTo(324, 376, 408, 412);
+	ctx.lineTo(396, 444);
+	ctx.quadraticCurveTo(314, 420, 224, 434);
 	ctx.closePath();
 	ctx.fill();
 	ctx.stroke();
 
-	// Tilted torso in warm cream/ochre sweater
-	ctx.fillStyle = OCHRE;
+	ctx.fillStyle = SHOE;
+	ctx.lineWidth = 5.5;
 	ctx.beginPath();
-	ctx.moveTo(148, 318);
-	ctx.quadraticCurveTo(192, 290, 242, 316);
-	ctx.lineTo(246, 422);
-	ctx.lineTo(144, 412);
+	ctx.ellipse(416, 430, 26, 13, 0.25, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.stroke();
+
+	// Front leg bent slightly forward on the floor
+	ctx.fillStyle = SLATE_PANTS;
+	ctx.lineWidth = 6;
+	ctx.beginPath();
+	ctx.moveTo(212, 404);
+	ctx.quadraticCurveTo(298, 408, 374, 452);
+	ctx.lineTo(356, 478);
+	ctx.quadraticCurveTo(282, 450, 202, 454);
 	ctx.closePath();
 	ctx.fill();
 	ctx.stroke();
 
-	// Supporting arm reaching gently to floor
+	ctx.fillStyle = SHOE;
+	ctx.lineWidth = 5.5;
+	ctx.beginPath();
+	ctx.ellipse(382, 466, 26, 13, 0.3, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.stroke();
+
+	// Reclined/slipped torso in Warm Hearth Ochre cardigan
+	ctx.fillStyle = OCHRE;
+	ctx.lineWidth = 6;
+	ctx.beginPath();
+	ctx.moveTo(132, 336);
+	ctx.quadraticCurveTo(184, 304, 240, 336);
+	ctx.lineTo(246, 454);
+	ctx.lineTo(134, 448);
+	ctx.closePath();
+	ctx.fill();
+	ctx.stroke();
+
+	// Supporting arm reaching down to the floor
 	ctx.fillStyle = OCHRE_SHADE;
 	ctx.beginPath();
-	ctx.moveTo(154, 336);
-	ctx.lineTo(106, 414);
-	ctx.lineTo(134, 424);
-	ctx.lineTo(176, 364);
+	ctx.moveTo(142, 356);
+	ctx.lineTo(86, 444);
+	ctx.lineTo(116, 456);
+	ctx.lineTo(166, 386);
 	ctx.closePath();
 	ctx.fill();
 	ctx.stroke();
 
 	ctx.fillStyle = SKIN;
 	ctx.beginPath();
-	ctx.arc(114, 422, 13, 0, Math.PI * 2);
+	ctx.arc(96, 454, 14, 0, Math.PI * 2);
 	ctx.fill();
 	ctx.stroke();
 
 	// Head tilted calmly
-	drawHead(ctx, 198, 254, 42, 46, { bob: true });
+	drawHead(ctx, 184, 268, 45, 50, { bob: true, lookingDown: true });
 
 	return toTexture(THREE, canvas);
 }
