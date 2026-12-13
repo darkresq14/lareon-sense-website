@@ -3,14 +3,23 @@
 	import { onMount } from 'svelte';
 	import { languageNames, languages } from '#lib/i18n';
 
-	// At prerender time the server does not know the browser language, so the site root is a
-	// tiny static page that picks a language on the client and redirects (through `resolve` from $app/paths).
+	// In production, Cloudflare Workers redirects / at the edge using Accept-Language.
+	// This static fallback remains prerendered for local vite dev/preview and no-JS access,
+	// defaulting unmatched languages to /en/ to match production behavior.
 	onMount(() => {
-		const preferred = (navigator.languages ?? [navigator.language])
-			.map((tag) => tag.toLowerCase().split('-')[0])
-			.find((code) => languages.includes(code as (typeof languages)[number]));
+		const browserLanguages = navigator.languages?.length
+			? navigator.languages
+			: [navigator.language];
+		const preferred =
+			browserLanguages
+				.filter(Boolean)
+				.map((tag) => tag.toLowerCase().split('-')[0])
+				.find((code): code is (typeof languages)[number] =>
+					languages.includes(code as (typeof languages)[number])
+				) ?? 'en';
+		const search = window.location.search;
 		const hash = window.location.hash;
-		if (preferred) window.location.replace(resolve('/[lang]', { lang: preferred }) + '/' + hash);
+		window.location.replace(resolve('/[lang]', { lang: preferred }) + '/' + search + hash);
 	});
 </script>
 

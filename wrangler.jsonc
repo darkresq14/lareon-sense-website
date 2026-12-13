@@ -1,8 +1,11 @@
 {
 	"name": "lareon-sense-website",
+	"main": "./worker/index.ts",
 	"compatibility_date": "2026-12-13",
 	"assets": {
-		"directory": "./build"
+		"directory": "./build",
+		"binding": "ASSETS",
+		"run_worker_first": ["/"]
 	},
 	"routes": [
 		{

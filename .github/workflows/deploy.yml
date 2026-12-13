@@ -36,6 +36,9 @@ jobs:
       - name: Check types and components (svelte-check)
         run: pnpm run check
 
+      - name: Run unit tests
+        run: pnpm run test
+
       - name: Check formatting
         run: pnpm run format:check
 

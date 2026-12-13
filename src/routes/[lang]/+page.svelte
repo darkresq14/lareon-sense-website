@@ -22,7 +22,7 @@
 	const ogLocale = $derived(lang === 'ro' ? 'ro_RO' : 'en_US');
 	const canonicalUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]', { lang })}/`);
 	const otherUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]', { lang: other })}/`);
-	const defaultUrl = `${SITE_ORIGIN}${resolve('/')}`;
+	const defaultUrl = `${SITE_ORIGIN}${resolve('/[lang]', { lang: 'en' })}/`;
 	const ogImage = `${SITE_ORIGIN}${asset('hero/hero-room-base.webp')}`;
 
 	$effect(() => {
