@@ -22,7 +22,7 @@ All DNS, static hosting, redirects, and inbound email routing run on the **BLZ L
 - **Authoritative DNS**: Managed in Cloudflare for both `lareonsense.com` and `lareonsense.ro`.
 - **Hosting**: Migrated from GitHub Pages to **Cloudflare Workers Static Assets** (Worker `lareon-sense-website`, configured in [`wrangler.jsonc`](../wrangler.jsonc)).
 - **Canonical domain**: `https://lareonsense.com` attached via a Worker Custom Domain route (`lareonsense.com`).
-- **Deployment**: `.github/workflows/deploy.yml` installs dependencies, runs `pnpm run check`, `pnpm run format:check`, and `pnpm run build` on pull requests and pushes to `master`, and deploys `build/` with `cloudflare/wrangler-action@v4` on pushes to `master` (and `workflow_dispatch`).
+- **Deployment**: `.github/workflows/deploy.yml` installs dependencies, runs `pnpm run check`, `pnpm run test`, `pnpm run format:check`, and `pnpm run build` on pull requests and pushes to `master`, and deploys the Worker and `build/` static assets with `cloudflare/wrangler-action@v4` on pushes to `master` (and `workflow_dispatch`).
 - **Required GitHub Actions secrets**:
   - `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Workers edit permissions for the BLZ LABS account.
   - `CLOUDFLARE_ACCOUNT_ID` — BLZ LABS Cloudflare account ID.
@@ -33,6 +33,15 @@ All DNS, static hosting, redirects, and inbound email routing run on the **BLZ L
 | --- | --- | --- |
 | `www.lareonsense.com` | `https://lareonsense.com` | 301 Permanent Redirect |
 | `lareonsense.ro/*` | `https://lareonsense.com/ro/` | 301 Permanent Redirect |
+
+### Edge Root Language Redirect (`/`)
+
+The Worker script [`worker/index.ts`](../worker/index.ts) runs ahead of static assets only on `/` (`assets.run_worker_first: ["/"]` with `assets.binding: "ASSETS"` in [`wrangler.jsonc`](../wrangler.jsonc)):
+
+- **Scope**: Intercepts `GET` and `HEAD` requests to `/`. All other paths and HTTP methods pass through directly to static assets (`env.ASSETS.fetch(request)`).
+- **Language resolution**: Parses `Accept-Language` with q-weight precedence (ignoring `q=0` and preserving header order on ties). Redirects to `/ro/` when `ro` ranks higher than `en` (or only `ro` is present); defaults to `/en/` for `en`, other languages, or missing/malformed headers.
+- **Response headers**: Returns `302 Found` with `Location` (`/ro/` or `/en/`, preserving any query string such as UTM parameters), `Vary: Accept-Language`, and `Cache-Control: private, no-store`.
+- **Privacy**: Zero cookies are read or set, and no GeoIP lookup (`cf.country`) is performed.
 
 ### Email Routing
 

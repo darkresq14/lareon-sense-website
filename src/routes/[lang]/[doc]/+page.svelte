@@ -19,6 +19,9 @@
 	const otherUrl = $derived(
 		`${SITE_ORIGIN}${resolve('/[lang]/[doc]', { lang: other, doc: docId })}/`
 	);
+	const defaultUrl = $derived(
+		`${SITE_ORIGIN}${resolve('/[lang]/[doc]', { lang: 'en', doc: docId })}/`
+	);
 
 	$effect(() => {
 		document.documentElement.lang = lang;
@@ -40,6 +43,7 @@
 	<link rel="canonical" href={canonicalUrl} />
 	<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 	<link rel="alternate" hreflang={other} href={otherUrl} />
+	<link rel="alternate" hreflang="x-default" href={defaultUrl} />
 </svelte:head>
 
 <Header {lang} {t} currentLegal={docId}>
