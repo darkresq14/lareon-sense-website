@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { AssetPath } from '$app/types';
-	import { asset } from '$app/paths';
-	import type { Dictionary } from '#lib/i18n';
+	import { asset, resolve } from '$app/paths';
+	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
 	import { tick } from 'svelte';
 
-	let { t }: { t: Dictionary } = $props();
+	let { lang, t }: { lang: Language; t: Dictionary } = $props();
 
 	let name = $state('');
 	let contact = $state('');
@@ -197,6 +197,19 @@
 						</dd>
 					</div>
 					<div class="contact__item">
+						<dt>{t.who.whatsappLabel}</dt>
+						<dd>
+							<a
+								class="contact__value"
+								href={t.who.whatsappHref}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t.who.whatsappAction}
+							</a>
+						</dd>
+					</div>
+					<div class="contact__item">
 						<dt>{t.who.emailLabel}</dt>
 						<dd>
 							<a class="contact__value" href="mailto:{t.who.emailValue}">{t.who.emailValue}</a>
@@ -290,6 +303,13 @@
 						</div>
 
 						<button type="submit" class="button button--primary">{t.who.form.submit}</button>
+						<p class="form-privacy">
+							{t.who.form.privacyNoticeLead}<a
+								href={resolve('/[lang]/[doc]', { lang, doc: 'privacy' }) + '/'}
+							>
+								{t.who.form.privacyLinkLabel}
+							</a>.
+						</p>
 					</form>
 				{/if}
 			</div>
@@ -762,6 +782,11 @@
 
 	form .button {
 		justify-self: start;
+	}
+
+	.form-privacy {
+		font-size: var(--text-caption);
+		color: var(--color-olive);
 	}
 
 	.confirmation {

@@ -211,6 +211,9 @@ export interface Dictionary {
 		phoneLabel: string;
 		phoneValue: string;
 		phoneNote?: string;
+		whatsappLabel: string;
+		whatsappHref: string;
+		whatsappAction: string;
 		emailLabel: string;
 		emailValue: string;
 		hoursLabel: string;
@@ -226,6 +229,8 @@ export interface Dictionary {
 			message: string;
 			messagePlaceholder: string;
 			submit: string;
+			privacyNoticeLead: string;
+			privacyLinkLabel: string;
 			errorSummary: string;
 			errors: { name: string; contact: string; audience: string };
 			confirmationTitle: string;

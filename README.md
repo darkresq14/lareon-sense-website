@@ -35,8 +35,12 @@ The site is published with GitHub Pages at **https://darkresq14.github.io/lareon
 - When the repository moves to the `blz-labs` org, the URL becomes `https://blz-labs.github.io/lareon-sense-website/` and nothing changes here, as long as the repository keeps its name. With a user or org site (`blz-labs.github.io`) or a custom domain the base path goes away: set `paths.base` to `''` in `vite.config.ts` and the links follow. The workflow stays as it is; set the domain in the repository's Pages settings.
 - To check the build the way Pages serves it, run `pnpm run build` and `pnpm run preview`, then open `http://localhost:4173/lareon-sense-website/`.
 
-## Before launch
+## Before launch (Domain & Hosting Cutover Checklist)
 
-- The contact form does not send anything. Connect it to a backend or a form service before launch.
-- Phone number, email address, founder cards and the legal pages in the footer are placeholders. Search for `PLACEHOLDER`.
-- Every build must pass `pnpm run check` and `pnpm run build`. CI runs both on every pull request.
+- **Domains (temporary)**: Legal docs currently reference `lareonsense.ro` and `blz-labs.ro`. Confirm the final purchased domain(s) and update `src/lib/i18n/legal.ts` if different.
+- **Email address (temporary)**: `contact@lareonsense.com` is used across `ro.ts`, `en.ts`, and `legal.ts`. Confirm or replace with the final `.ro` domain email (and forwarding setup) once purchased.
+- **Contact form backend**: The contact form in `WhoWeAre.svelte` does not send yet. Connect it to a backend or form service, remove `draftNote`, and update Privacy §6 with the form processor (and EEA/non-EEA transfer safeguard if applicable).
+- **Custom domain & SEO**: Set `paths.base` to `''` in `vite.config.ts`, update `canonical`, `hreflang`, `og:url`, and `og:image` in `src/routes/[lang]/+page.svelte` and `src/routes/[lang]/[doc]/+page.svelte` to absolute `https://...` URLs, and add `static/sitemap.xml` + `Sitemap:` in `static/robots.txt`.
+- **Analytics & cookies**: The site is currently cookie-free. Before enabling cookie-based analytics (e.g. GA4), add an opt-in cookie consent banner and update the table in `src/lib/i18n/legal.ts` (RO & EN Cookie Policy).
+- **Newsletter (optional)**: Privacy §4–§5 already cover newsletter/launch-update opt-ins; if adding a newsletter later, add an unchecked consent checkbox on the form.
+- **Build checks**: Every build must pass `pnpm run check` and `pnpm run build`. CI runs both on every pull request.

@@ -21,7 +21,7 @@ export const en: Dictionary = {
 	hero: {
 		title: 'Intelligent ambient care for seniors: living alone or together.',
 		sub: 'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and gently distinguishes two seniors in the same room.',
-		primary: 'For Homes',
+		primary: 'For homes',
 		secondary: 'For care homes',
 		tags: ['No wearables or buttons', 'Local Hub processing', '2-resident separation'],
 		tagsLabel: 'Key Lareon Sense capabilities',
@@ -58,7 +58,7 @@ export const en: Dictionary = {
 				'Animated 3D cutaway: home floorplan with radar sensors in bathroom, bedroom, and living room, two seniors, and a local Lareon Hub keeping all data private inside the home',
 			careAria:
 				'Animated 3D cutaway: senior care wing with single and double rooms, camera-free radar sensors, and an on-site Local Hub at the care station',
-			badgeLocal: '100% LOCAL · NO CLOUD',
+			badgeLocal: 'LOCAL HUB PROCESSING',
 			homeFooterBadge: '100% LOCAL HUB · 0 CAMERAS',
 			careFooterBadge: '100% LOCAL HUB · 0 CAMERAS',
 			homeHub: 'LAREON HUB · LOCAL',
@@ -85,7 +85,7 @@ export const en: Dictionary = {
 				text: 'The radar sensor immediately recognizes a loss of balance and impact, even in complete darkness, in the bathroom, or when the person cannot call out for help.'
 			},
 			{
-				title: 'Automatic verification, without false alarms',
+				title: 'Automatic verification, distinguishing everyday movements',
 				text: 'Within seconds, the system confirms it is a real fall rather than bending down, sitting abruptly, or dropping an object.'
 			},
 			{
@@ -356,7 +356,7 @@ export const en: Dictionary = {
 		careCta: 'Become a pilot partner'
 	},
 	who: {
-		title: 'About Us',
+		title: 'Who we are',
 		headline: 'An invisible presence, born from a deeply personal care.',
 		missionTitle: 'Our mission',
 		missionLead:
@@ -416,13 +416,16 @@ export const en: Dictionary = {
 				bio: 'Designed and built the first hardware version and local Edge infrastructure (Lareon Hub) so all data stays safely processed inside the home. With 12 years in software engineering and AI architecture, he turns complex sensing into a simple, dependable daily system.'
 			}
 		],
-		madeIn: 'BLZ LABS SRL · Sibiu, Romania',
+		madeIn: 'BLZ LABS S.R.L. · Sibiu, Romania',
 		contactTitle: 'Talk directly with us',
 		contactIntro:
 			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us, with no call centre and no obligation.',
 		draftNote: 'DRAFT SITE: THIS FORM DOES NOT SEND YET.',
 		phoneLabel: 'Phone',
 		phoneValue: '+40 771 405 377',
+		whatsappLabel: 'WhatsApp',
+		whatsappHref: 'https://wa.me/40771405377',
+		whatsappAction: 'Message us on WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Hours',
@@ -442,6 +445,8 @@ export const en: Dictionary = {
 			message: 'Your message',
 			messagePlaceholder: 'Tell us briefly about your situation or number of rooms',
 			submit: 'Send message',
+			privacyNoticeLead: 'By submitting this form, you confirm you have read our ',
+			privacyLinkLabel: 'Privacy Policy',
 			errorSummary: 'The message was not sent. Check the marked fields.',
 			errors: {
 				name: 'Enter your name.',
@@ -475,24 +480,24 @@ export const en: Dictionary = {
 			},
 			{
 				q: 'Where is the data stored and how secure is the system?',
-				a: 'Data is recorded and processed locally on the Hub inside the home and never leaves the house. Only aggregated information (safety alerts and routine trends) is sent to the app. There are no photos, video, or audio recordings, and the system is built with local privacy-by-design; the full privacy policy will be published prior to public launch.'
+				a: 'Raw sensor data is recorded and processed locally on the Hub inside the home and never leaves the house. Only aggregated information (safety alerts and routine trends) is sent to the app. There are no photos, video, or audio recordings, and the system is built with local privacy-by-design. Full details are available in our Privacy Policy.'
 			}
 		]
 	},
 	footer: {
 		tagline:
 			'Lareon Sense: a quiet presence at home, with camera-free radar sensing and local processing.',
-		companyLine: 'BLZ LABS SRL · Sibiu, Romania',
+		companyLine: 'BLZ LABS S.R.L. · Sibiu, Romania',
 		navTitle: 'Navigation',
 		legalTitle: 'Legal',
 		legalItems: [
-			{ doc: 'privacy', label: 'Privacy policy', status: 'DRAFT' },
-			{ doc: 'terms', label: 'Terms and conditions', status: 'DRAFT' },
-			{ doc: 'cookies', label: 'Cookie policy', status: 'DRAFT' }
+			{ doc: 'privacy', label: 'Privacy policy' },
+			{ doc: 'terms', label: 'Terms and conditions' },
+			{ doc: 'cookies', label: 'Cookie policy' }
 		],
 		langTitle: 'Language',
 		disclaimer:
 			'Lareon Sense is not a medical device and does not replace medical alert services or emergency calls.',
-		copyright: '© 2026 Lareon Sense. All rights reserved.'
+		copyright: '© 2026 BLZ LABS S.R.L. · Lareon Sense. All rights reserved.'
 	}
 };

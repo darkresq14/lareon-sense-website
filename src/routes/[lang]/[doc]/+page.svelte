@@ -12,6 +12,7 @@
 	const legal = $derived(data.legal);
 	const doc = $derived(data.doc);
 	const other = $derived<'ro' | 'en'>(lang === 'ro' ? 'en' : 'ro');
+	const ogLocale = $derived(lang === 'ro' ? 'ro_RO' : 'en_US');
 
 	$effect(() => {
 		document.documentElement.lang = lang;
@@ -21,6 +22,14 @@
 <svelte:head>
 	<title>{doc.metaTitle}</title>
 	<meta name="description" content={doc.metaDescription} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Lareon Sense" />
+	<meta property="og:locale" content={ogLocale} />
+	<meta property="og:title" content={doc.metaTitle} />
+	<meta property="og:description" content={doc.metaDescription} />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content={doc.metaTitle} />
+	<meta name="twitter:description" content={doc.metaDescription} />
 	<link rel="canonical" href={resolve('/[lang]/[doc]', { lang, doc: docId }) + '/'} />
 	<link
 		rel="alternate"

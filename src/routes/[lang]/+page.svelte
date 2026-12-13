@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import Header from '#lib/components/Header.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import AudienceTiles from '#lib/components/AudienceTiles.svelte';
@@ -17,6 +17,8 @@
 	const lang = $derived(data.lang);
 	const t = $derived(data.t);
 	const other = $derived<'ro' | 'en'>(lang === 'ro' ? 'en' : 'ro');
+	const ogLocale = $derived(lang === 'ro' ? 'ro_RO' : 'en_US');
+	const ogImage = asset('hero/hero-room-base.webp');
 
 	$effect(() => {
 		document.documentElement.lang = lang;
@@ -26,6 +28,16 @@
 <svelte:head>
 	<title>{t.meta.title}</title>
 	<meta name="description" content={t.meta.description} />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Lareon Sense" />
+	<meta property="og:locale" content={ogLocale} />
+	<meta property="og:title" content={t.meta.title} />
+	<meta property="og:description" content={t.meta.description} />
+	<meta property="og:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={t.meta.title} />
+	<meta name="twitter:description" content={t.meta.description} />
+	<meta name="twitter:image" content={ogImage} />
 	<link rel="canonical" href={resolve('/[lang]', { lang }) + '/'} />
 	<link rel="alternate" hreflang={lang} href={resolve('/[lang]', { lang }) + '/'} />
 	<link rel="alternate" hreflang={other} href={resolve('/[lang]', { lang: other }) + '/'} />
@@ -41,7 +53,7 @@
 		<WhyCards {t} />
 		<Abroad {t} />
 		<Routes {lang} {t} />
-		<WhoWeAre {t} />
+		<WhoWeAre {lang} {t} />
 		<Faq {t} />
 	</main>
 </Header>

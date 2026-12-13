@@ -58,7 +58,7 @@ export const ro: Dictionary = {
 				'Scenă 3D animată: planul unei locuințe cu senzori radar în baie, dormitor și sufragerie, doi seniori și Lareon Hub local care păstrează datele privat în casă',
 			careAria:
 				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere video și Hub Local la stația de îngrijire',
-			badgeLocal: '100% LOCAL · FĂRĂ CLOUD',
+			badgeLocal: 'PROCESARE LOCALĂ PE HUB',
 			homeFooterBadge: 'HUB 100% LOCAL · 0 CAMERE VIDEO',
 			careFooterBadge: 'HUB 100% LOCAL · 0 CAMERE VIDEO',
 			homeHub: 'LAREON HUB · LOCAL',
@@ -421,13 +421,16 @@ export const ro: Dictionary = {
 				bio: 'A proiectat și construit prima versiune hardware și infrastructura locală (Lareon Hub), astfel încât datele să rămână procesate sigur în locuință. Cu 12 ani în inginerie software și arhitectură AI, transformă tehnologia complexă într-un sistem simplu și de încredere, zi de zi.'
 			}
 		],
-		madeIn: 'BLZ LABS SRL · Sibiu, România',
+		madeIn: 'BLZ LABS S.R.L. · Sibiu, România',
 		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
 			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
 		draftNote: 'SITE ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
 		phoneLabel: 'Telefon',
 		phoneValue: '+40 771 405 377',
+		whatsappLabel: 'WhatsApp',
+		whatsappHref: 'https://wa.me/40771405377',
+		whatsappAction: 'Scrie-ne pe WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		hoursLabel: 'Program',
@@ -447,6 +450,8 @@ export const ro: Dictionary = {
 			message: 'Mesajul tău',
 			messagePlaceholder: 'Spune-ne pe scurt despre situația ta sau numărul de camere',
 			submit: 'Trimite mesajul',
+			privacyNoticeLead: 'Prin trimiterea mesajului, confirmi că ai citit ',
+			privacyLinkLabel: 'Politica de confidențialitate',
 			errorSummary: 'Mesajul nu a fost trimis. Verifică câmpurile marcate.',
 			errors: {
 				name: 'Introdu numele tău.',
@@ -480,24 +485,24 @@ export const ro: Dictionary = {
 			},
 			{
 				q: 'Unde sunt stocate datele și cât de sigur este sistemul?',
-				a: 'Datele sunt înregistrate și procesate local, pe Hub-ul din locuință, și nu părăsesc efectiv casa. Către aplicație sunt transmise exclusiv informații în formă agregată (alerte și tendințe de rutină). Nu există fotografii, filmări sau înregistrări audio, iar sistemul este proiectat cu confidențialitate locală din construcție (privacy-by-design); politica completă de confidențialitate va fi publicată înainte de lansarea publică.'
+				a: 'Datele brute sunt înregistrate și procesate local, pe Hub-ul din locuință, și nu părăsesc casa. Către aplicație sunt transmise exclusiv informații în formă agregată (alerte de siguranță și tendințe de rutină). Nu există fotografii, filmări sau înregistrări audio, iar sistemul este proiectat cu confidențialitate locală din construcție (privacy-by-design). Detaliile complete sunt disponibile în Politica de confidențialitate.'
 			}
 		]
 	},
 	footer: {
 		tagline:
 			'Lareon Sense: o prezență discretă acasă, cu detecție radar inteligentă, fără camere video și cu procesare locală.',
-		companyLine: 'BLZ LABS SRL · Sibiu, România',
+		companyLine: 'BLZ LABS S.R.L. · Sibiu, România',
 		navTitle: 'Navigație',
 		legalTitle: 'Legal',
 		legalItems: [
-			{ doc: 'privacy', label: 'Politica de confidențialitate', status: 'CIORNĂ' },
-			{ doc: 'terms', label: 'Termeni și condiții', status: 'CIORNĂ' },
-			{ doc: 'cookies', label: 'Politica de cookies', status: 'CIORNĂ' }
+			{ doc: 'privacy', label: 'Politica de confidențialitate' },
+			{ doc: 'terms', label: 'Termeni și condiții' },
+			{ doc: 'cookies', label: 'Politica de cookies' }
 		],
 		langTitle: 'Limbă',
 		disclaimer:
 			'Lareon Sense nu este dispozitiv medical și nu înlocuiește serviciile de alertare medicală sau apelurile de urgență.',
-		copyright: '© 2026 Lareon Sense. Toate drepturile rezervate.'
+		copyright: '© 2026 BLZ LABS S.R.L. · Lareon Sense. Toate drepturile rezervate.'
 	}
 };

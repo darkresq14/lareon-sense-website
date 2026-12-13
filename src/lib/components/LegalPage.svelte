@@ -51,20 +51,22 @@
 			{/if}
 		</header>
 
-		<aside class="legal__notice" aria-labelledby="legal-notice-title">
-			<div class="legal__notice-head">
-				<span class="mono legal__notice-badge">{doc.draftBadge}</span>
-				<h2 id="legal-notice-title" class="legal__notice-title">{doc.draftTitle}</h2>
-			</div>
-			<p class="legal__notice-intro">{doc.draftIntro}</p>
-			<ul class="legal__notice-list">
-				{#each doc.pendingItems as item (item)}
-					<li>
-						<LegalInline text={item} todoHint={legal.todoHint} />
-					</li>
-				{/each}
-			</ul>
-		</aside>
+		{#if doc.pendingItems.length > 0 && doc.draftBadge && doc.draftTitle && doc.draftIntro}
+			<aside class="legal__notice" aria-labelledby="legal-notice-title">
+				<div class="legal__notice-head">
+					<span class="mono legal__notice-badge">{doc.draftBadge}</span>
+					<h2 id="legal-notice-title" class="legal__notice-title">{doc.draftTitle}</h2>
+				</div>
+				<p class="legal__notice-intro">{doc.draftIntro}</p>
+				<ul class="legal__notice-list">
+					{#each doc.pendingItems as item (item)}
+						<li>
+							<LegalInline text={item} todoHint={legal.todoHint} />
+						</li>
+					{/each}
+				</ul>
+			</aside>
+		{/if}
 
 		<div class="card legal__sheet">
 			{#each doc.sections as section (section.id)}

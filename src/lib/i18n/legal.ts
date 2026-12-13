@@ -26,9 +26,9 @@ export interface LegalDocument {
 	metaDescription: string;
 	updatedLabel: string;
 	updatedValue: string;
-	draftBadge: string;
-	draftTitle: string;
-	draftIntro: string;
+	draftBadge?: string;
+	draftTitle?: string;
+	draftIntro?: string;
 	pendingItems: string[];
 	sections: LegalSection[];
 }
@@ -93,19 +93,8 @@ export const legalCopy: Record<Language, LegalCopy> = {
 				metaDescription:
 					'Modul în care Lareon Sense prelucrează datele cu caracter personal ale vizitatorilor site-ului și ale persoanelor care ne contactează.',
 				updatedLabel: 'Ultima actualizare',
-				updatedValue: '[Data]',
-				draftBadge: 'DE COMPLETAT',
-				draftTitle: 'Datele societății urmează să fie completate înainte de lansare',
-				draftIntro:
-					'Câmpurile marcate cu fond ocru în text sunt provizorii și trebuie completate cu datele oficiale ale firmei:',
-				pendingItems: [
-					'Data ultimei actualizări: [Data]',
-					'Denumirea societății: [Denumirea societății, ex: Lareon Sense S.R.L.]',
-					'Sediul social: [Adresa completă]',
-					'Număr Registrul Comerțului: [J__/____/____]',
-					'Cod Unic de Înregistrare (CUI): [Cod Unic de Înregistrare]',
-					'Domeniul site-ului: [lareonsense.com]'
-				],
+				updatedValue: '13 decembrie 2026',
+				pendingItems: [],
 				sections: [
 					{
 						id: 'cine-suntem',
@@ -113,7 +102,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Prezentul document descrie modul în care [Denumirea societății, ex: Lareon Sense S.R.L.], cu sediul social în [Adresa completă], înregistrată la Registrul Comerțului sub nr. [J__/____/____], CUI [Cod Unic de Înregistrare] (denumită în continuare „Lareon Sense” sau „Operatorul”), prelucrează datele cu caracter personal ale vizitatorilor site-ului [lareonsense.com] și ale persoanelor care ne contactează.'
+								text: 'Prezentul document descrie modul în care BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271 (denumită în continuare „BLZ LABS” sau „Operatorul”), care dezvoltă și operează soluția Lareon Sense, prelucrează datele cu caracter personal ale vizitatorilor site-urilor lareonsense.ro / blz-labs.ro și ale persoanelor care ne contactează.'
 							},
 							{
 								kind: 'paragraph',
@@ -138,7 +127,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 									},
 									{
 										lead: 'Date tehnice și de accesare a site-ului:',
-										text: 'adresa IP, tipul dispozitivului, tipul de browser, sistemul de operare, paginile accesate (URL-uri), pagina de proveniență (referrer), data și ora accesării, precum și preferința de limbă (RO/EN), colectate automat de server pentru securitate și funcționare tehnică.'
+										text: 'adresa IP, tipul dispozitivului, tipul de browser, sistemul de operare, paginile accesate (URL-uri, inclusiv versiunea de limbă RO/EN), pagina de proveniență (referrer), data și ora accesării, colectate automat de server pentru securitate și funcționare tehnică.'
 									},
 									{
 										lead: 'Caracterul voluntar al furnizării datelor:',
@@ -359,20 +348,8 @@ export const legalCopy: Record<Language, LegalCopy> = {
 				metaDescription:
 					'Condițiile de utilizare a site-ului Lareon Sense, limitele sistemului non-medical și datele de identificare ale operatorului.',
 				updatedLabel: 'Ultima actualizare',
-				updatedValue: '[Data]',
-				draftBadge: 'DE COMPLETAT',
-				draftTitle: 'Datele societății și de contact urmează să fie completate',
-				draftIntro:
-					'Câmpurile marcate cu fond ocru în text sunt provizorii și trebuie completate cu informațiile oficiale ale firmei:',
-				pendingItems: [
-					'Data ultimei actualizări: [Data]',
-					'Domeniul site-ului: [lareonsense.com]',
-					'Denumirea societății: [Denumirea societății, ex: Lareon Sense S.R.L.]',
-					'Sediul social: [Adresa completă]',
-					'Număr Registrul Comerțului: [J__/____/____]',
-					'Cod Unic de Înregistrare (CUI): [Cod Unic de Înregistrare]',
-					'Număr telefon / WhatsApp: [Număr telefon]'
-				],
+				updatedValue: '13 decembrie 2026',
+				pendingItems: [],
 				sections: [
 					{
 						id: 'informatii-generale',
@@ -380,7 +357,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Acest site ([lareonsense.com]) este administrat de [Denumirea societății, ex: Lareon Sense S.R.L.], cu sediul social în [Adresa completă], înregistrată la Registrul Comerțului sub nr. [J__/____/____], CUI [Cod Unic de Înregistrare], email: contact@lareonsense.com, telefon / WhatsApp: [Număr telefon].'
+								text: 'Acest site (lareonsense.ro / blz-labs.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com, telefon / WhatsApp: +40 771 405 377.'
 							},
 							{
 								kind: 'paragraph',
@@ -516,17 +493,8 @@ export const legalCopy: Record<Language, LegalCopy> = {
 				metaDescription:
 					'Informații despre cookie-urile și tehnologiile de stocare locală utilizate pe site-ul Lareon Sense.',
 				updatedLabel: 'Ultima actualizare',
-				updatedValue: '[Data]',
-				draftBadge: 'DE COMPLETAT',
-				draftTitle: 'Date de confirmat și completat înainte de lansare',
-				draftIntro:
-					'Câmpurile marcate cu fond ocru trebuie confirmate sau ajustate în funcție de instrumentele active pe site:',
-				pendingItems: [
-					'Data ultimei actualizări: [Data]',
-					'Domeniul site-ului: [lareonsense.com]',
-					'Denumirile exacte ale cheilor / cookie-urilor: [ex: lang_pref / localStorage], [ex: cookie_consent]',
-					'Confirmarea sau eliminarea rândurilor pentru protecție anti-spam și analiză trafic (Turnstile / Plausible / Google Analytics)'
-				],
+				updatedValue: '13 decembrie 2026',
+				pendingItems: [],
 				sections: [
 					{
 						id: 'ce-sunt-cookie-urile',
@@ -534,7 +502,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Cookie-urile sunt fișiere text de mici dimensiuni stocate pe dispozitivul tău (computer, telefon sau tabletă) atunci când vizitezi un site web. Împreună cu tehnologii similare (precum localStorage din browser), ele ajută site-ul să funcționeze corect, să rețină preferințele tale (de exemplu, limba selectată) și, dacă îți dai acordul, să înțelegem cum este utilizat site-ul.'
+								text: 'Cookie-urile sunt fișiere text de mici dimensiuni stocate pe dispozitivul tău (computer, telefon sau tabletă) atunci când vizitezi un site web. Împreună cu tehnologii similare (precum localStorage din browser), ele pot ajuta site-ul să funcționeze corect, să rețină preferințe sau, cu acordul tău explicit, să ne ajute să înțelegem agregat cum este utilizat site-ul.'
 							},
 							{
 								kind: 'paragraph',
@@ -548,13 +516,13 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Pe site-ul [lareonsense.com] utilizăm un număr minim de tehnologii de stocare:'
+								text: 'Pe site-urile lareonsense.ro / blz-labs.ro adoptăm o abordare minimalistă: în versiunea curentă, site-ul funcționează fără cookie-uri opționale, de analiză sau de marketing și fără stocare locală în browser pentru selectarea limbii (limba RO/EN este gestionată direct prin adresa URL).'
 							},
 							{
 								kind: 'table',
 								headers: [
 									'Categorie',
-									'Denumire / Furnizor',
+									'Status / Furnizor',
 									'Scop',
 									'Consimțământ necesar',
 									'Durată'
@@ -562,31 +530,17 @@ export const legalCopy: Record<Language, LegalCopy> = {
 								rows: [
 									[
 										'Strict necesare',
-										'[ex: lang_pref / localStorage]',
-										'Memorează limba selectată pe site (RO/EN).',
+										'Niciunul (selectare limbă prin URL /ro/, /en/)',
+										'Site-ul nu setează cookie-uri sau chei localStorage în versiunea curentă.',
 										'Nu',
-										'Persistent / până la ștergere'
-									],
-									[
-										'Strict necesare',
-										'[ex: cookie_consent]',
-										'Salvează opțiunea ta privind bannerul de cookie-uri.',
-										'Nu',
-										'12 luni'
-									],
-									[
-										'Securitate / Anti-spam',
-										'[ex: Cloudflare Turnstile — sau eliminați dacă folosiți doar honeypot]',
-										'Protejează formularul de contact împotriva mesajelor automate (spam).',
-										'Nu',
-										'Sesiune'
+										'N/A'
 									],
 									[
 										'Analiză și performanță (opțional)',
-										'[ex: Plausible / Google Analytics — eliminați rândul dacă nu folosiți]',
-										'Ne ajută să înțelegem agregat cum este utilizat site-ul pentru a-l îmbunătăți.',
-										'Da (dacă folosește cookie-uri)',
-										'[ex: 1 – 14 luni]'
+										'Inactiv în prezent',
+										'Dacă vom introduce în viitor instrumente de analiză a traficului bazate pe cookie-uri, acestea vor fi activate exclusiv după implementarea unui banner de consimțământ și acordul tău explicit.',
+										'Da (consimțământ prealabil)',
+										'N/A'
 									],
 									[
 										'Marketing / Publicitate',
@@ -605,7 +559,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Dacă site-ul folosește cookie-uri opționale, poți modifica sau retrage oricând consimțământul din setările bannerului de cookie-uri.'
+								text: 'Dacă vom activa în viitor cookie-uri opționale de analiză, vei putea modifica sau retrage oricând consimțământul din setările bannerului de cookie-uri afișat pe site.'
 							},
 							{
 								kind: 'paragraph',
@@ -666,19 +620,8 @@ export const legalCopy: Record<Language, LegalCopy> = {
 				metaDescription:
 					'How Lareon Sense processes the personal data of website visitors and people who contact us.',
 				updatedLabel: 'Last updated',
-				updatedValue: '[Date]',
-				draftBadge: 'TO COMPLETE',
-				draftTitle: 'Company details still need to be filled in before launch',
-				draftIntro:
-					'The highlighted fields in the text below are placeholders and must be replaced with the official company details:',
-				pendingItems: [
-					'Last updated date: [Date]',
-					'Company name: [Company Name, e.g. Lareon Sense S.R.L.]',
-					'Registered office: [Full Address]',
-					'Trade Register number: [J__/____/____]',
-					'Tax ID (CUI): [Tax ID / CUI]',
-					'Website domain: [lareonsense.com]'
-				],
+				updatedValue: '13 December 2026',
+				pendingItems: [],
 				sections: [
 					{
 						id: 'who-we-are',
@@ -686,7 +629,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'This document describes how [Company Name, e.g. Lareon Sense S.R.L.], with its registered office at [Full Address], registered with the Trade Register under no. [J__/____/____], Tax ID (CUI) [Tax ID / CUI] (hereinafter referred to as “Lareon Sense” or the “Controller”), processes the personal data of visitors to [lareonsense.com] and of people who contact us.'
+								text: 'This document describes how BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271 (hereinafter referred to as “BLZ LABS” or the “Controller”), which develops and operates the Lareon Sense solution, processes the personal data of visitors to lareonsense.ro / blz-labs.ro and of people who contact us.'
 							},
 							{
 								kind: 'paragraph',
@@ -711,7 +654,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 									},
 									{
 										lead: 'Technical and website access data:',
-										text: 'IP address, device type, browser type, operating system, pages visited (URLs), referring page (referrer), date and time of access, and language preference (RO/EN), automatically collected by the server for security and technical operation.'
+										text: 'IP address, device type, browser type, operating system, pages visited (URLs, including the RO/EN language version), referring page (referrer), and date and time of access, automatically collected by the server for security and technical operation.'
 									},
 									{
 										lead: 'Voluntary nature of providing data:',
@@ -934,20 +877,8 @@ export const legalCopy: Record<Language, LegalCopy> = {
 				metaDescription:
 					'Terms of use for the Lareon Sense website, non-medical system limitations, and operator details.',
 				updatedLabel: 'Last updated',
-				updatedValue: '[Date]',
-				draftBadge: 'TO COMPLETE',
-				draftTitle: 'Company and contact details still need to be filled in',
-				draftIntro:
-					'The highlighted fields in the text below are placeholders and must be replaced with the official company details:',
-				pendingItems: [
-					'Last updated date: [Date]',
-					'Website domain: [lareonsense.com]',
-					'Company name: [Company Name, e.g. Lareon Sense S.R.L.]',
-					'Registered office: [Full Address]',
-					'Trade Register number: [J__/____/____]',
-					'Tax ID (CUI): [Tax ID / CUI]',
-					'Phone / WhatsApp number: [Phone Number]'
-				],
+				updatedValue: '13 December 2026',
+				pendingItems: [],
 				sections: [
 					{
 						id: 'general-information',
@@ -955,7 +886,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'This website ([lareonsense.com]) is operated by [Company Name, e.g. Lareon Sense S.R.L.], with its registered office at [Full Address], registered with the Trade Register under no. [J__/____/____], Tax ID (CUI) [Tax ID / CUI], email: contact@lareonsense.com, phone / WhatsApp: [Phone Number].'
+								text: 'This website (lareonsense.ro / blz-labs.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com, phone / WhatsApp: +40 771 405 377.'
 							},
 							{
 								kind: 'paragraph',
@@ -1091,17 +1022,8 @@ export const legalCopy: Record<Language, LegalCopy> = {
 				metaDescription:
 					'Information about cookies and local storage technologies used on the Lareon Sense website.',
 				updatedLabel: 'Last updated',
-				updatedValue: '[Date]',
-				draftBadge: 'TO COMPLETE',
-				draftTitle: 'Entries to confirm and complete before launch',
-				draftIntro:
-					'The highlighted fields below must be confirmed or adjusted depending on the tools active on the site:',
-				pendingItems: [
-					'Last updated date: [Date]',
-					'Website domain: [lareonsense.com]',
-					'Exact storage / cookie key names: [e.g. lang_pref / localStorage], [e.g. cookie_consent]',
-					'Confirm or remove rows for anti-spam protection and traffic analytics (Turnstile / Plausible / Google Analytics)'
-				],
+				updatedValue: '13 December 2026',
+				pendingItems: [],
 				sections: [
 					{
 						id: 'what-are-cookies',
@@ -1109,7 +1031,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Cookies are small text files stored on your device (computer, phone, or tablet) when you visit a website. Together with similar technologies (such as browser localStorage), they help the website function properly, remember your preferences (such as selected language), and, if you consent, help us understand how the site is used.'
+								text: 'Cookies are small text files stored on your device (computer, phone, or tablet) when you visit a website. Together with similar technologies (such as browser localStorage), they can help a website function properly, remember preferences, or — with your explicit consent — help us understand in aggregate how the site is used.'
 							},
 							{
 								kind: 'paragraph',
@@ -1123,39 +1045,31 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'On [lareonsense.com] we use a minimal set of storage technologies:'
+								text: 'On lareonsense.ro / blz-labs.ro we take a minimal approach: in its current version, the website operates without optional, analytics, or marketing cookies and without browser local storage for language selection (RO/EN is handled directly via the URL).'
 							},
 							{
 								kind: 'table',
-								headers: ['Category', 'Name / Provider', 'Purpose', 'Consent required', 'Duration'],
+								headers: [
+									'Category',
+									'Status / Provider',
+									'Purpose',
+									'Consent required',
+									'Duration'
+								],
 								rows: [
 									[
 										'Strictly necessary',
-										'[e.g. lang_pref / localStorage]',
-										'Remembers the selected site language (RO/EN).',
+										'None (language selected via /ro/, /en/ URL)',
+										'The current version of the website sets no cookies or localStorage keys.',
 										'No',
-										'Persistent / until cleared'
-									],
-									[
-										'Strictly necessary',
-										'[e.g. cookie_consent]',
-										'Stores your choice regarding the cookie banner.',
-										'No',
-										'12 months'
-									],
-									[
-										'Security / Anti-spam',
-										'[e.g. Cloudflare Turnstile — or remove if using only a honeypot]',
-										'Protects the contact form against automated messages (spam).',
-										'No',
-										'Session'
+										'N/A'
 									],
 									[
 										'Analytics and performance (optional)',
-										'[e.g. Plausible / Google Analytics — remove row if unused]',
-										'Helps us understand in aggregate how the website is used so we can improve it.',
-										'Yes (if it uses cookies)',
-										'[e.g. 1 – 14 months]'
+										'Currently inactive',
+										'If we introduce cookie-based traffic analytics in the future, they will only be activated after we add a cookie consent banner and you explicitly opt in.',
+										'Yes (prior opt-in consent)',
+										'N/A'
 									],
 									[
 										'Marketing / Advertising',
@@ -1174,7 +1088,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'If the website uses optional cookies, you can change or withdraw your consent at any time from the cookie banner settings.'
+								text: 'If we enable optional analytics cookies in the future, you will be able to manage or withdraw your consent at any time via the cookie banner settings displayed on the site.'
 							},
 							{
 								kind: 'paragraph',
