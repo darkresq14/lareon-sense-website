@@ -115,8 +115,8 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 
 	const arm2 = buildArmchair(THREE, PALETTE.SAND);
 	arm2.scale.setScalar(0.85);
-	arm2.position.set(0.95, 0.02, -1.62);
-	arm2.rotation.y = Math.PI * 0.28;
+	arm2.position.set(1.25, 0.02, -1.72);
+	arm2.rotation.y = -Math.PI * 0.32;
 	root.add(arm2);
 
 	// --- Room 3 (Right-back): Fall Alert Room ---

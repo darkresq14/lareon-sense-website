@@ -491,6 +491,10 @@ export function createCareResidentStandingTexture(THREE: THREE): ThreeNS.CanvasT
 export function createCareResidentRestingTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	const { canvas, ctx } = makeCanvas(512);
 
+	// Face left into the room interior (matching the Room 2 armchair orientation)
+	ctx.translate(512, 0);
+	ctx.scale(-1, 1);
+
 	// Slippers
 	ctx.fillStyle = SHOE;
 	ctx.strokeStyle = INK;
