@@ -195,12 +195,12 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 	restStandee.position.copy(restPos);
 	root.add(restStandee);
 
-	// Room 3 fall detected pictogram (Terracotta ring + fallen senior on the floor)
+	// Room 3 fall detected pictogram (Terracotta ring + fallen senior lying on the floor)
 	const fallPos = new THREE.Vector3(4.25, 0.02, -1.22);
-	const fallRing = buildPresenceRing(THREE, PALETTE.TERRACOTTA, 0.62, 0.9);
+	const fallRing = buildPresenceRing(THREE, PALETTE.TERRACOTTA, 0.64, 0.9);
 	fallRing.group.position.copy(fallPos);
 	root.add(fallRing.group);
-	const fallStandee = createPictogramStandee(THREE, fallTex, 1.28, 1.12);
+	const fallStandee = createPictogramStandee(THREE, fallTex, 1.48, 1.25);
 	fallStandee.position.copy(fallPos);
 	root.add(fallStandee);
 
@@ -304,7 +304,7 @@ export function buildCareScene(THREE: THREE): FloorplanSceneResult {
 		},
 		labelAnchors: {
 			doubleRoom: new THREE.Vector3(-3.2, 1.75, -1.3),
-			alert: new THREE.Vector3(4.25, 1.48, -1.22)
+			alert: new THREE.Vector3(4.25, 1.15, -1.22)
 		},
 		update
 	};

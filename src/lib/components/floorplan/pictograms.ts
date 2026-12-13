@@ -550,87 +550,122 @@ export function createCareResidentRestingTexture(THREE: THREE): ThreeNS.CanvasTe
 }
 
 /**
- * Calm, respectful storybook pictogram of a senior fallen on the floor (fall detected).
+ * Calm, respectful storybook pictogram of a senior lying flat on the floor after a fall.
  */
 export function createSeniorFallCheckTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	const { canvas, ctx } = makeCanvas(512);
 
-	// Soft floor shadow patch under fallen resident
+	// Soft floor shadow under the lying resident
 	ctx.fillStyle = 'rgba(184, 74, 57, 0.16)';
 	ctx.beginPath();
-	ctx.ellipse(256, 466, 178, 34, 0, 0, Math.PI * 2);
+	ctx.ellipse(260, 444, 206, 30, 0, 0, Math.PI * 2);
 	ctx.fill();
 
-	// Back leg & slipper resting on the floor
-	ctx.fillStyle = SLATE_PANTS;
-	ctx.strokeStyle = INK;
-	ctx.lineWidth = 6;
-	ctx.beginPath();
-	ctx.moveTo(232, 392);
-	ctx.quadraticCurveTo(324, 376, 408, 412);
-	ctx.lineTo(396, 444);
-	ctx.quadraticCurveTo(314, 420, 224, 434);
-	ctx.closePath();
-	ctx.fill();
-	ctx.stroke();
-
-	ctx.fillStyle = SHOE;
-	ctx.lineWidth = 5.5;
-	ctx.beginPath();
-	ctx.ellipse(416, 430, 26, 13, 0.25, 0, Math.PI * 2);
-	ctx.fill();
-	ctx.stroke();
-
-	// Front leg bent slightly forward on the floor
-	ctx.fillStyle = SLATE_PANTS;
-	ctx.lineWidth = 6;
-	ctx.beginPath();
-	ctx.moveTo(212, 404);
-	ctx.quadraticCurveTo(298, 408, 374, 452);
-	ctx.lineTo(356, 478);
-	ctx.quadraticCurveTo(282, 450, 202, 454);
-	ctx.closePath();
-	ctx.fill();
-	ctx.stroke();
-
-	ctx.fillStyle = SHOE;
-	ctx.lineWidth = 5.5;
-	ctx.beginPath();
-	ctx.ellipse(382, 466, 26, 13, 0.3, 0, Math.PI * 2);
-	ctx.fill();
-	ctx.stroke();
-
-	// Reclined/slipped torso in Warm Hearth Ochre cardigan
-	ctx.fillStyle = OCHRE;
-	ctx.lineWidth = 6;
-	ctx.beginPath();
-	ctx.moveTo(132, 336);
-	ctx.quadraticCurveTo(184, 304, 240, 336);
-	ctx.lineTo(246, 454);
-	ctx.lineTo(134, 448);
-	ctx.closePath();
-	ctx.fill();
-	ctx.stroke();
-
-	// Supporting arm reaching down to the floor
+	// Back arm resting forward on the floor beneath the shoulder
 	ctx.fillStyle = OCHRE_SHADE;
+	ctx.strokeStyle = INK;
+	ctx.lineWidth = 5.5;
 	ctx.beginPath();
-	ctx.moveTo(142, 356);
-	ctx.lineTo(86, 444);
-	ctx.lineTo(116, 456);
-	ctx.lineTo(166, 386);
+	ctx.moveTo(168, 404);
+	ctx.lineTo(138, 442);
+	ctx.lineTo(164, 448);
+	ctx.lineTo(192, 418);
 	ctx.closePath();
 	ctx.fill();
 	ctx.stroke();
 
 	ctx.fillStyle = SKIN;
 	ctx.beginPath();
-	ctx.arc(96, 454, 14, 0, Math.PI * 2);
+	ctx.arc(140, 445, 13, 0, Math.PI * 2);
 	ctx.fill();
 	ctx.stroke();
 
-	// Head tilted calmly
-	drawHead(ctx, 184, 268, 45, 50, { bob: true, lookingDown: true });
+	// Back leg lying stretched along the floor
+	ctx.fillStyle = OLIVE;
+	ctx.strokeStyle = INK;
+	ctx.lineWidth = 6;
+	ctx.beginPath();
+	ctx.moveTo(274, 368);
+	ctx.quadraticCurveTo(354, 370, 434, 392);
+	ctx.lineTo(428, 424);
+	ctx.quadraticCurveTo(350, 408, 270, 412);
+	ctx.closePath();
+	ctx.fill();
+	ctx.stroke();
+
+	// Back slipper
+	ctx.fillStyle = SHOE;
+	ctx.lineWidth = 5.5;
+	ctx.beginPath();
+	ctx.ellipse(446, 404, 15, 28, 0.18, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.stroke();
+
+	// Front leg resting naturally slightly forward on the floor
+	ctx.fillStyle = SLATE_PANTS;
+	ctx.lineWidth = 6;
+	ctx.beginPath();
+	ctx.moveTo(266, 392);
+	ctx.quadraticCurveTo(346, 396, 424, 422);
+	ctx.lineTo(414, 452);
+	ctx.quadraticCurveTo(338, 434, 260, 436);
+	ctx.closePath();
+	ctx.fill();
+	ctx.stroke();
+
+	// Front slipper
+	ctx.fillStyle = SHOE;
+	ctx.lineWidth = 5.5;
+	ctx.beginPath();
+	ctx.ellipse(434, 436, 15, 28, 0.24, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.stroke();
+
+	// Horizontal torso lying flat on the floor (Warm Hearth Ochre sweater)
+	ctx.fillStyle = OCHRE;
+	ctx.lineWidth = 6;
+	ctx.beginPath();
+	ctx.moveTo(148, 358);
+	ctx.quadraticCurveTo(216, 342, 286, 364);
+	ctx.lineTo(286, 438);
+	ctx.quadraticCurveTo(214, 444, 150, 430);
+	ctx.closePath();
+	ctx.fill();
+	ctx.stroke();
+
+	// Soft cream shirt collar at the neckline
+	ctx.fillStyle = CREAM;
+	ctx.lineWidth = 5;
+	ctx.beginPath();
+	ctx.ellipse(148, 394, 10, 28, 0, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.stroke();
+
+	// Front arm resting along the body onto the floor
+	ctx.fillStyle = OCHRE_SHADE;
+	ctx.lineWidth = 6;
+	ctx.beginPath();
+	ctx.moveTo(176, 368);
+	ctx.quadraticCurveTo(216, 396, 264, 422);
+	ctx.lineTo(250, 444);
+	ctx.quadraticCurveTo(198, 420, 162, 392);
+	ctx.closePath();
+	ctx.fill();
+	ctx.stroke();
+
+	ctx.fillStyle = SKIN;
+	ctx.lineWidth = 5.5;
+	ctx.beginPath();
+	ctx.arc(266, 434, 13, 0, Math.PI * 2);
+	ctx.fill();
+	ctx.stroke();
+
+	// Head resting horizontally on the floor on the left, aligned with the torso
+	ctx.save();
+	ctx.translate(106, 392);
+	ctx.rotate(-Math.PI / 2 + 0.12);
+	drawHead(ctx, 0, 0, 38, 43, { beard: true, lookingDown: true });
+	ctx.restore();
 
 	return toTexture(THREE, canvas);
 }
