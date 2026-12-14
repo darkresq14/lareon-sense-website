@@ -13,6 +13,18 @@ Static presentation site for Lareon Sense (BLZ LABS SRL, Sibiu). Romanian and En
 | `pnpm run check`   | Type-check with `svelte-check`           |
 | `pnpm run format`  | Format with Prettier                     |
 
+## Agent tooling
+
+- **Impeccable** (frontend design skill) is vendored in `.agent/skills/impeccable/` and committed to the repository, so there is nothing to install. Its review hooks are configured in `.agents/hooks.json`.
+- **Antigravity (`agy`)** plugins are installed per machine, not per repository. Before working on this repo with `agy`, check that `mattpocock-skills` is installed and add it if it is missing:
+
+  ```sh
+  agy plugin list
+  agy plugin install https://github.com/mattpocock/skills
+  ```
+
+See `AGENTS.md` for agent notes.
+
 ## Structure
 
 - `/` detects the browser language in the client and redirects to `/ro/` or `/en/`. Without JavaScript it shows links to both.
