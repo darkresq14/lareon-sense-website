@@ -15,13 +15,8 @@ Static presentation site for Lareon Sense (BLZ LABS SRL, Sibiu). Romanian and En
 
 ## Agent tooling
 
-- **Impeccable** (frontend design skill) is vendored in `.agent/skills/impeccable/` and committed to the repository, so there is nothing to install. Its review hooks are configured in `.agents/hooks.json`.
-- **Antigravity (`agy`)** plugins are installed per machine, not per repository. Before working on this repo with `agy`, check that `mattpocock-skills` is installed and add it if it is missing:
-
-  ```sh
-  agy plugin list
-  agy plugin install https://github.com/mattpocock/skills
-  ```
+- **`mattpocock/skills`** (27 engineering and productivity skills, `v1.3.2` from <https://github.com/mattpocock/skills>, commit `dc4eb4d`) is vendored flat under `.agents/skills/<name>/` and committed, so `agy`, pi, Codex, Cursor, and Copilot pick it up with no per-machine setup. Other harnesses such as Claude Code can symlink or mirror `.agents/skills/` into the folder they scan. To refresh, sync the 27 directories listed in upstream `.claude-plugin/plugin.json` flat into `.agents/skills/`.
+- **`impeccable`** (frontend design skill, website only) is vendored in `.agent/skills/impeccable/`. Two hooks in `.agents/hooks.json` (`PostToolUse` after file edits, `Stop` at the end of a turn) run `node .agents/run-impeccable-hook.mjs`, which starts the design detector and needs Node.js on the `PATH`. Shared settings are in the committed `.impeccable/config.json`; `.impeccable/config.local.json` and `.impeccable/hook.cache.json` are git-ignored local state. Manage it with `.agent/skills/impeccable/scripts/impeccable hooks <status|on|off>`.
 
 See `AGENTS.md` for agent notes.
 
