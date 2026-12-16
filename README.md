@@ -22,7 +22,7 @@ See `AGENTS.md` for agent notes.
 
 ## Structure
 
-- `/` detects the browser language in the client and redirects to `/ro/` or `/en/`. Without JavaScript it shows links to both.
+- `/` is redirected by the Worker, by `Accept-Language`, to `/ro/` or `/en/`. The contact form posts to the Worker at `/api/inquiry`.
 - `/ro/`, `/en/` are the same page rendered from a per-language dictionary (`src/lib/i18n/`). Section ids are shared, so `#faq` works on both.
 - `src/lib/components/` holds one component per page block, in the order they appear.
 - `src/lib/styles/` holds the design tokens, self-hosted fonts and base styles. The design direction is in `docs/style-direction.md`.
@@ -45,9 +45,24 @@ The site is hosted on **Cloudflare Workers Static Assets** at **https://lareonse
 - The site is served at the root (`paths.base: ''` in `vite.config.ts`). Links and asset URLs in the components go through `resolve()` and `asset()` from `$app/paths`. `trailingSlash: 'always'` in `src/routes/+layout.ts` emits `ro/index.html` and `en/index.html` for clean `/ro/` and `/en/` URLs.
 - To check the static build locally, run `pnpm run build` and `pnpm run preview`, then open `http://localhost:4173/`.
 
+## Contact form
+
+The form in `WhoWeAre.svelte` sends the message by email. It posts JSON to `POST /api/inquiry`, a route in the Worker (`worker/index.ts`) that validates the submission, applies spam traps and a per-IP rate limit, and relays it through the Cloudflare `send_email` binding to the two co-founders' mailboxes, from `contact@lareonsense.com`. The site stays static. The endpoint and the honeypot field name are shared with the form through `src/lib/inquiry.ts`, and the tests are in `worker/index.test.mjs` (`pnpm run test`).
+
+- `pnpm run preview` serves only the static build, so the form answers a failed send there. To test it with the Worker, run `pnpm run build` and then `pnpm exec wrangler dev`, which serves `build/` and the Worker on `http://localhost:8787`.
+- `wrangler dev` does not send real email: it records the call in the local log instead. Only the deployed Worker delivers.
+- To test live, submit the form on https://lareonsense.com and check that both mailboxes receive one email each, with `Reply-To` set when the contact value is an email address.
+
 ## Before launch (Remaining Checklist)
 
-- **Contact form backend**: The contact form in `WhoWeAre.svelte` does not send yet. Connect it to a backend or form service, remove `draftNote`, and update Privacy §6 with the form processor (and EEA/non-EEA transfer safeguard if applicable).
+- **Contact form**: done. Verify after the first deploy that the `ratelimit` binding is accepted on the Workers Free plan; if it is not, the Worker falls back to its in-memory limit and the binding can be removed from `wrangler.jsonc`.
 - **Analytics & cookies**: The site is currently cookie-free. Before enabling cookie-based analytics (e.g. GA4), add an opt-in cookie consent banner and update the table in `src/lib/i18n/legal.ts` (RO & EN Cookie Policy).
 - **Newsletter (optional)**: Privacy §4–§5 already cover newsletter/launch-update opt-ins; if adding a newsletter later, add an unchecked consent checkbox on the form.
-- **Build checks**: Every build must pass `pnpm run check`, `pnpm run format:check`, and `pnpm run build`. CI runs these on every pull request.
+- **Build checks**: Every build must pass `pnpm run check`, `pnpm run test`, `pnpm run format:check`, and `pnpm run build`. CI runs these on every pull request.
+
+## Docs
+
+- [`docs/infrastructure.md`](docs/infrastructure.md): registrar, DNS, redirects, Worker routes and email.
+- [`docs/style-direction.md`](docs/style-direction.md): the design direction.
+- [`docs/adr/`](docs/adr/): architecture decision records. [0001](docs/adr/0001-keep-the-site-static.md) keeps the site static; [0002](docs/adr/0002-relay-inquiries-through-cloudflare-email-sending.md) relays inquiries through Cloudflare Email Sending.
+- [`GLOSSARY.md`](GLOSSARY.md): domain terms, including Inquiry, Sender and Audience.

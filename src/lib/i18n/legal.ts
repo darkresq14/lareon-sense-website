@@ -139,7 +139,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 									},
 									{
 										lead: 'Comunicarea prin WhatsApp și alte canale terțe:',
-										text: 'Dacă alegi să ne contactezi prin WhatsApp (folosind numărul de telefon publicat pe site) sau prin alte platforme terțe (de exemplu, LinkedIn sau link-uri de programare a apelurilor), comunicarea este supusă și politicii de confidențialitate a platformei respective (în cazul WhatsApp, WhatsApp Ireland Limited / Meta). Dacă preferi să nu folosești WhatsApp, ne poți contacta oricând prin email la contact@lareonsense.com sau telefonic.'
+										text: 'Dacă alegi să ne contactezi prin WhatsApp sau prin alte platforme terțe (de exemplu, LinkedIn sau link-uri de programare a apelurilor), comunicarea este supusă și politicii de confidențialitate a platformei respective (în cazul WhatsApp, WhatsApp Ireland Limited / Meta). Dacă preferi să nu folosești WhatsApp, ne poți contacta oricând prin email la contact@lareonsense.com.'
 									}
 								]
 							}
@@ -266,6 +266,10 @@ export const legalCopy: Record<Language, LegalCopy> = {
 							{
 								kind: 'paragraph',
 								text: 'Datele sunt stocate cu prioritate în Spațiul Economic European (SEE). Dacă un furnizor tehnic sau de comunicații implică un transfer în afara SEE, acesta se realizează exclusiv în baza garanțiilor prevăzute de GDPR (de exemplu, Cadrul UE-SUA privind confidențialitatea datelor sau Clauze Contractuale Standard).'
+							},
+							{
+								kind: 'paragraph',
+								text: 'Formularul de contact: mesajele trimise prin formularul de contact sunt preluate de Cloudflare (care găzduiește și site-ul) și transmise prin email către cutiile poștale personale ale fondatorilor BLZ LABS. Ele nu sunt stocate pe site; mesajul rămâne doar în acele cutii poștale, pentru a putea răspunde solicitării tale.'
 							}
 						]
 					},
@@ -357,7 +361,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Acest site (lareonsense.com / lareonsense.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com, telefon / WhatsApp: +40 771 405 377.'
+								text: 'Acest site (lareonsense.com / lareonsense.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com.'
 							},
 							{
 								kind: 'paragraph',
@@ -666,7 +670,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 									},
 									{
 										lead: 'Communication via WhatsApp and other third-party channels:',
-										text: 'If you choose to contact us via WhatsApp (using the phone number published on the website) or other third-party platforms (for example, LinkedIn or call-scheduling links), communication is also subject to the privacy policy of that platform (in the case of WhatsApp, WhatsApp Ireland Limited / Meta). If you prefer not to use WhatsApp, you can always reach us by email at contact@lareonsense.com or by phone.'
+										text: 'If you choose to contact us via WhatsApp or other third-party platforms (for example, LinkedIn or call-scheduling links), communication is also subject to the privacy policy of that platform (in the case of WhatsApp, WhatsApp Ireland Limited / Meta). If you prefer not to use WhatsApp, you can always reach us by email at contact@lareonsense.com.'
 									}
 								]
 							}
@@ -793,6 +797,10 @@ export const legalCopy: Record<Language, LegalCopy> = {
 							{
 								kind: 'paragraph',
 								text: 'Data is stored primarily within the European Economic Area (EEA). If a technical or communication provider involves a transfer outside the EEA, it takes place strictly under GDPR safeguards (such as the EU–US Data Privacy Framework or Standard Contractual Clauses).'
+							},
+							{
+								kind: 'paragraph',
+								text: 'Contact form: messages submitted through the contact form are relayed by Cloudflare (which also hosts the website) by email to the co-founders’ personal mailboxes. They are not stored on the website; the message stays only in those mailboxes, so that we can answer your request.'
 							}
 						]
 					},
@@ -886,7 +894,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'This website (lareonsense.com / lareonsense.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com, phone / WhatsApp: +40 771 405 377.'
+								text: 'This website (lareonsense.com / lareonsense.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com.'
 							},
 							{
 								kind: 'paragraph',
