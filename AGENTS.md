@@ -38,6 +38,14 @@ The wrapper script only launches `.agent/skills/impeccable/scripts/impeccable` (
 
 **Managing it.** Use `.agent/skills/impeccable/scripts/impeccable hooks <status|on|off|ignore-rule|ignore-file|ignore-value>` rather than editing the config by hand; `IMPECCABLE_HOOK_DISABLED=1` is a one-shot disable that follows the shell.
 
+## Shell rules on Windows
+
+- Never use a heredoc, and never pipe text into an interpreter (`python -`, `python - <<EOF`, `node -`, `uv run -`). On Windows this opens an interactive prompt that waits for input forever, and the worker is lost.
+- Create and edit files with the agent's file write and edit tools, not with shell redirection that feeds an interpreter.
+- When a command needs multi-line text, write it to a file first and pass that file (`--body-file`, `--text-file`, `-F`, or a script path).
+- Run Python only as a file or with `-c`, for example `uv run python tools/check_docs.py`.
+- Give each shell command one purpose, and give long commands a timeout.
+
 ## Working on the site
 
 - All copy lives in `src/lib/i18n/ro.ts` and `src/lib/i18n/en.ts`. Add new keys to `src/lib/i18n/types.ts` first.
