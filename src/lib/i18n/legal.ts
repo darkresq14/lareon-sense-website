@@ -139,7 +139,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 									},
 									{
 										lead: 'Comunicarea prin WhatsApp și alte canale terțe:',
-										text: 'Dacă alegi să ne contactezi prin WhatsApp sau prin alte platforme terțe (de exemplu, LinkedIn sau link-uri de programare a apelurilor), comunicarea este supusă și politicii de confidențialitate a platformei respective (în cazul WhatsApp, WhatsApp Ireland Limited / Meta). Dacă preferi să nu folosești WhatsApp, ne poți contacta oricând prin email la contact@lareonsense.com.'
+										text: 'Dacă alegi să ne contactezi prin WhatsApp (folosind numărul de telefon publicat pe site) sau prin alte platforme terțe (de exemplu, LinkedIn sau link-uri de programare a apelurilor), comunicarea este supusă și politicii de confidențialitate a platformei respective (în cazul WhatsApp, WhatsApp Ireland Limited / Meta). Dacă preferi să nu folosești WhatsApp, ne poți contacta oricând prin email la contact@lareonsense.com sau telefonic.'
 									}
 								]
 							}
@@ -361,7 +361,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'Acest site (lareonsense.com / lareonsense.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com.'
+								text: 'Acest site (lareonsense.com / lareonsense.ro) este administrat de BLZ LABS S.R.L., cu sediul social în Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, România, înregistrată la Registrul Comerțului sub nr. J2026059612007 (EUID: ROONRC.J2026059612007), CUI 55763271, email: contact@lareonsense.com, telefon / WhatsApp: +40 771 405 377.'
 							},
 							{
 								kind: 'paragraph',
@@ -670,7 +670,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 									},
 									{
 										lead: 'Communication via WhatsApp and other third-party channels:',
-										text: 'If you choose to contact us via WhatsApp or other third-party platforms (for example, LinkedIn or call-scheduling links), communication is also subject to the privacy policy of that platform (in the case of WhatsApp, WhatsApp Ireland Limited / Meta). If you prefer not to use WhatsApp, you can always reach us by email at contact@lareonsense.com.'
+										text: 'If you choose to contact us via WhatsApp (using the phone number published on the website) or other third-party platforms (for example, LinkedIn or call-scheduling links), communication is also subject to the privacy policy of that platform (in the case of WhatsApp, WhatsApp Ireland Limited / Meta). If you prefer not to use WhatsApp, you can always reach us by email at contact@lareonsense.com or by phone.'
 									}
 								]
 							}
@@ -894,7 +894,7 @@ export const legalCopy: Record<Language, LegalCopy> = {
 						blocks: [
 							{
 								kind: 'paragraph',
-								text: 'This website (lareonsense.com / lareonsense.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com.'
+								text: 'This website (lareonsense.com / lareonsense.ro) is operated by BLZ LABS S.R.L., with its registered office at Loc. Cisnădie, Oraș Cisnădie, Jud. Sibiu, Str. Constantin Lepadatu, Nr. 23, Romania, registered with the Trade Register under no. J2026059612007 (EUID: ROONRC.J2026059612007), Tax ID (CUI) 55763271, email: contact@lareonsense.com, phone / WhatsApp: +40 771 405 377.'
 							},
 							{
 								kind: 'paragraph',
