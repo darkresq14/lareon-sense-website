@@ -207,13 +207,6 @@ export interface Dictionary {
 		madeIn: string;
 		contactTitle: string;
 		contactIntro: string;
-		draftNote: string;
-		phoneLabel: string;
-		phoneValue: string;
-		phoneNote?: string;
-		whatsappLabel: string;
-		whatsappHref: string;
-		whatsappAction: string;
 		emailLabel: string;
 		emailValue: string;
 		form: {
@@ -224,15 +217,21 @@ export interface Dictionary {
 			audience: string;
 			audiencePlaceholder: string;
 			audienceOptions: string[];
+			/** Decoy label of the hidden honeypot field; never shown to people. */
+			websiteLabel: string;
 			message: string;
 			messagePlaceholder: string;
 			submit: string;
+			sending: string;
 			privacyNoticeLead: string;
 			privacyLinkLabel: string;
 			errorSummary: string;
 			errors: { name: string; contact: string; audience: string };
 			confirmationTitle: string;
 			confirmationText: string;
+			failedTitle: string;
+			failedText: string;
+			retry: string;
 			again: string;
 		};
 	};

@@ -425,12 +425,6 @@ export const ro: Dictionary = {
 		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
 			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
-		draftNote: 'SITE ÎN LUCRU: ACEST FORMULAR NU TRIMITE ÎNCĂ NIMIC.',
-		phoneLabel: 'Telefon',
-		phoneValue: '+40 771 405 377',
-		whatsappLabel: 'WhatsApp',
-		whatsappHref: 'https://wa.me/40771405377',
-		whatsappAction: 'Scrie-ne pe WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		form: {
@@ -445,9 +439,11 @@ export const ro: Dictionary = {
 				'Pentru un cămin de seniori (program pilot)',
 				'Altă întrebare'
 			],
+			websiteLabel: 'Website',
 			message: 'Mesajul tău',
 			messagePlaceholder: 'Spune-ne pe scurt despre situația ta sau numărul de camere',
 			submit: 'Trimite mesajul',
+			sending: 'Se trimite…',
 			privacyNoticeLead: 'Prin trimiterea mesajului, confirmi că ai citit ',
 			privacyLinkLabel: 'Politica de confidențialitate',
 			errorSummary: 'Mesajul nu a fost trimis. Verifică câmpurile marcate.',
@@ -456,9 +452,12 @@ export const ro: Dictionary = {
 				contact: 'Introdu o adresă de email sau un număr de telefon.',
 				audience: 'Alege o opțiune.'
 			},
-			confirmationTitle: 'Mulțumim. Mesajul tău este notat.',
-			confirmationText:
-				'Acest formular nu trimite încă nimic: este o primă versiune a site-ului. Scrie-ne direct la contact@lareonsense.com.',
+			confirmationTitle: 'Mulțumim. Mesajul tău a fost primit.',
+			confirmationText: 'Ți-am primit mesajul și îl vom citi.',
+			failedTitle: 'Mesajul nu a fost trimis',
+			failedText:
+				'A apărut o eroare și e posibil ca mesajul tău să nu fi ajuns la noi. Încearcă din nou sau scrie-ne direct la contact@lareonsense.com.',
+			retry: 'Încearcă din nou',
 			again: 'Scrie alt mesaj'
 		}
 	},

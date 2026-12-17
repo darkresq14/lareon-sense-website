@@ -3,6 +3,7 @@
 	import { asset, resolve } from '$app/paths';
 	import type { Dictionary, Language } from '#lib/i18n';
 	import { sectionIds } from '#lib/i18n';
+	import { INQUIRY_HONEYPOT_FIELD, INQUIRY_PATH } from '../inquiry';
 	import { tick } from 'svelte';
 
 	let { lang, t }: { lang: Language; t: Dictionary } = $props();
@@ -11,13 +12,36 @@
 	let contact = $state('');
 	let audience = $state('');
 	let message = $state('');
+	let honeypot = $state('');
 	let errors = $state<{ name?: string; contact?: string; audience?: string }>({});
-	let submitted = $state(false);
+	let status = $state<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 	let form: HTMLFormElement | undefined = $state();
 	let panel: HTMLDivElement | undefined = $state();
+	let submitButton: HTMLButtonElement | undefined = $state();
+
+	/**
+	 * When the visitor first touched the form, as a plain variable on purpose: nothing on the page
+	 * depends on it, so it does not need to be reactive. Null until that first interaction. The
+	 * Worker rejects `fillMs` below a minimum, so it is measured from this moment and not from page
+	 * load, which would lock out anyone who keeps the tab open for a while before writing.
+	 */
+	let startedAt: number | null = null;
 
 	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 	const phonePattern = /^\+?[\d\s().-]{6,}$/;
+
+	// The option labels are the submitted values and each language has its own, so a choice made in
+	// one language is not a valid value in the other. Same for the error texts. The component instance
+	// survives a language switch (same route, new data), so clear both whenever `lang` changes.
+	$effect(() => {
+		lang;
+		audience = '';
+		errors = {};
+	});
+
+	function markStarted() {
+		if (startedAt === null) startedAt = Date.now();
+	}
 
 	function validate() {
 		const next: typeof errors = {};
@@ -26,12 +50,13 @@
 		if (!value || (!emailPattern.test(value) && !phonePattern.test(value))) {
 			next.contact = t.who.form.errors.contact;
 		}
-		if (!audience) next.audience = t.who.form.errors.audience;
+		if (!t.who.form.audienceOptions.includes(audience)) next.audience = t.who.form.errors.audience;
 		return next;
 	}
 
-	function submit(event: SubmitEvent) {
+	async function submit(event: SubmitEvent) {
 		event.preventDefault();
+		if (status === 'sending') return;
 		errors = validate();
 		const keys = Object.keys(errors);
 		if (keys.length > 0) {
@@ -39,9 +64,39 @@
 			first?.focus();
 			return;
 		}
-		// Nothing is sent anywhere in this first version of the site.
-		submitted = true;
+
+		const fillMs = startedAt === null ? 0 : Math.max(0, Math.round(Date.now() - startedAt));
+		status = 'sending';
+		try {
+			const response = await fetch(INQUIRY_PATH, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					name,
+					contact,
+					audience,
+					message,
+					lang,
+					fillMs,
+					[INQUIRY_HONEYPOT_FIELD]: honeypot
+				}),
+				credentials: 'same-origin'
+			});
+			status = response.ok ? 'sent' : 'failed';
+		} catch {
+			status = 'failed';
+		}
 		void tick().then(() => panel?.focus());
+	}
+
+	/** Sent only after a failed send, so the person can retry with everything still filled in. */
+	function retry() {
+		status = 'idle';
+		errors = {};
+		// The Worker requires a minimum fill time; backdate the start so an immediate retry is accepted.
+		startedAt = Date.now() - 2000;
+		// The button that had focus is unmounted with the failure panel, so move focus into the form.
+		void tick().then(() => submitButton?.focus());
 	}
 
 	function reset() {
@@ -49,8 +104,10 @@
 		contact = '';
 		audience = '';
 		message = '';
+		honeypot = '';
 		errors = {};
-		submitted = false;
+		status = 'idle';
+		startedAt = null;
 	}
 
 	function clearError(field: 'name' | 'contact' | 'audience') {
@@ -186,30 +243,6 @@
 				<p class="contact__intro">{t.who.contactIntro}</p>
 				<dl class="contact__details">
 					<div class="contact__item">
-						<dt>{t.who.phoneLabel}</dt>
-						<dd>
-							<a class="contact__value" href="tel:{t.who.phoneValue.replace(/\s+/g, '')}">
-								{t.who.phoneValue}
-							</a>
-							{#if t.who.phoneNote}
-								<span class="mono">{t.who.phoneNote}</span>
-							{/if}
-						</dd>
-					</div>
-					<div class="contact__item">
-						<dt>{t.who.whatsappLabel}</dt>
-						<dd>
-							<a
-								class="contact__value"
-								href={t.who.whatsappHref}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{t.who.whatsappAction}
-							</a>
-						</dd>
-					</div>
-					<div class="contact__item">
 						<dt>{t.who.emailLabel}</dt>
 						<dd>
 							<a class="contact__value" href="mailto:{t.who.emailValue}">{t.who.emailValue}</a>
@@ -219,7 +252,7 @@
 			</div>
 
 			<div class="contact__form-wrap">
-				{#if submitted}
+				{#if status === 'sent'}
 					<div class="confirmation" role="status" tabindex="-1" bind:this={panel}>
 						<h3 class="confirmation__title">{t.who.form.confirmationTitle}</h3>
 						<p>{t.who.form.confirmationText}</p>
@@ -227,12 +260,38 @@
 							{t.who.form.again}
 						</button>
 					</div>
+				{:else if status === 'failed'}
+					<div class="confirmation" role="alert" tabindex="-1" bind:this={panel}>
+						<h3 class="confirmation__title">{t.who.form.failedTitle}</h3>
+						<p>{t.who.form.failedText}</p>
+						<button type="button" class="button button--secondary" onclick={retry}>
+							{t.who.form.retry}
+						</button>
+					</div>
 				{:else}
-					<p class="mono draft-note">{t.who.draftNote}</p>
-					<form bind:this={form} novalidate onsubmit={submit}>
+					<form
+						bind:this={form}
+						novalidate
+						onsubmit={submit}
+						onfocusin={markStarted}
+						oninput={markStarted}
+					>
 						{#if Object.keys(errors).length > 0}
 							<p class="error-summary" role="alert">{t.who.form.errorSummary}</p>
 						{/if}
+
+						<!-- Honeypot: hidden from people, tab order and screen readers. A bot that fills it is rejected. -->
+						<div class="hp-field" aria-hidden="true">
+							<label for="f-website">{t.who.form.websiteLabel}</label>
+							<input
+								id="f-website"
+								name={INQUIRY_HONEYPOT_FIELD}
+								type="text"
+								tabindex="-1"
+								autocomplete="off"
+								bind:value={honeypot}
+							/>
+						</div>
 
 						<div class="field">
 							<label for="f-name">{t.who.form.name}</label>
@@ -296,7 +355,14 @@
 								bind:value={message}></textarea>
 						</div>
 
-						<button type="submit" class="button button--primary">{t.who.form.submit}</button>
+						<button
+							type="submit"
+							class="button button--primary"
+							disabled={status === 'sending'}
+							bind:this={submitButton}
+						>
+							{status === 'sending' ? t.who.form.sending : t.who.form.submit}
+						</button>
 						<p class="form-privacy">
 							{t.who.form.privacyNoticeLead}<a
 								href={resolve('/[lang]/[doc]', { lang, doc: 'privacy' }) + '/'}
@@ -710,11 +776,13 @@
 		box-shadow: 0 10px 26px rgba(27, 36, 34, 0.05);
 	}
 
-	.draft-note {
-		margin-bottom: var(--space-5);
-		padding: var(--space-2) var(--space-3);
-		background: var(--color-sand);
-		border-radius: var(--radius-control);
+	/* Honeypot: out of the flow and out of view, never with display:none, which some bots skip. */
+	.hp-field {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
 	}
 
 	form {

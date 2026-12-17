@@ -36,12 +36,45 @@ All DNS, static hosting, redirects, and inbound email routing run on the **BLZ L
 
 ### Edge Root Language Redirect (`/`)
 
-The Worker script [`worker/index.ts`](../worker/index.ts) runs ahead of static assets only on `/` (`assets.run_worker_first: ["/"]` with `assets.binding: "ASSETS"` in [`wrangler.jsonc`](../wrangler.jsonc)):
+The Worker script [`worker/index.ts`](../worker/index.ts) runs ahead of static assets only on `/` and `/api/inquiry` (`assets.run_worker_first: ["/", "/api/inquiry"]` with `assets.binding: "ASSETS"` in [`wrangler.jsonc`](../wrangler.jsonc)). Every other path and method passes through directly to static assets (`env.ASSETS.fetch(request)`).
 
-- **Scope**: Intercepts `GET` and `HEAD` requests to `/`. All other paths and HTTP methods pass through directly to static assets (`env.ASSETS.fetch(request)`).
+- **Scope**: Intercepts `GET` and `HEAD` requests to `/` only.
 - **Language resolution**: Parses `Accept-Language` with q-weight precedence (ignoring `q=0` and preserving header order on ties). Redirects to `/ro/` when `ro` ranks higher than `en` (or only `ro` is present); defaults to `/en/` for `en`, other languages, or missing/malformed headers.
 - **Response headers**: Returns `302 Found` with `Location` (`/ro/` or `/en/`, preserving any query string such as UTM parameters), `Vary: Accept-Language`, and `Cache-Control: private, no-store`.
 - **Privacy**: Zero cookies are read or set, and no GeoIP lookup (`cf.country`) is performed.
+
+### Contact form: `POST /api/inquiry`
+
+The contact form (`src/lib/components/WhoWeAre.svelte`) posts JSON to the Worker, which relays it by email. The site itself stays static (see [`docs/adr/`](adr/)).
+
+- **Route**: `POST /api/inquiry`, handled by `handleInquiry` in [`worker/index.ts`](../worker/index.ts). Any other method on that path is refused with `405`; every other path passes through to the assets.
+- **Hardening**: POST only, same-origin check on the `Origin` header, JSON only, a 16 KB body cap, per-field length caps, and server-side validation that repeats the form's own rules. The Audience must be one of the fixed option labels of the site, in either language. The body cap is enforced on `Content-Length` before the body is read and again on the bytes actually read; a request without a valid `Content-Length` (for example `Transfer-Encoding: chunked`) is refused with `413`. Browsers send `Content-Length` for the form's JSON body.
+- **Spam protection**: a honeypot field, a time trap, and a rate limit of 5 inquiries per IP address per 60 seconds. The time trap is a duration, `fillMs`, sent by the form: a submission that took under 2 seconds (or whose `fillMs` is not a non-negative integer) is refused, and there is no maximum. No client clock is compared with the Worker's. The rate limit uses the `INQUIRY_RATE_LIMIT` ratelimit binding in `wrangler.jsonc`; when the binding is missing or its call rejects (plan not entitled, service error), the Worker logs the failure and falls back to an in-memory per-isolate counter, so a broken binding never costs an Inquiry. Cloudflare does not document whether the binding is available on the Free plan, so this is to be confirmed after the first deploy.
+- **Responses**: `200` when both emails were sent; `502` with `relay-failed` when an email could not be sent, so the form can offer a retry; `429` when rate limited; `400`/`403`/`405`/`413`/`415` for the refusals above. Responses are JSON with `Cache-Control: no-store`.
+- **Nothing is stored**: no database, no log of the message content, no auto-reply. An Inquiry exists only as an email in the two destination mailboxes.
+- **Local testing**: `pnpm run test` covers the handler with a mocked binding. `pnpm exec wrangler dev` after `pnpm run build` runs the route locally but does not deliver real email.
+
+### Email Sending (`send_email` binding)
+
+Outbound mail for the contact form goes through the `SEND_EMAIL` binding declared in [`wrangler.jsonc`](../wrangler.jsonc). The binding is locked:
+
+| Setting | Value |
+| --- | --- |
+| `allowed_sender_addresses` | `contact@lareonsense.com` |
+| `allowed_destination_addresses` | `razvan.bielz@gmail.com`, `daniela.bielz1990@gmail.com` |
+
+The Worker sends one email per Inquiry to each destination, with `From: contact@lareonsense.com`, a fixed subject that includes only the Audience label, and `Reply-To` set to the Sender's address only when it is a strictly validated email. If a send is refused because of the `Reply-To`, the Worker retries that destination once without it; the address stays in the body. Line breaks in the message are kept in both mail parts. The sender and the recipients are never taken from the request.
+
+The `lareonsense.com` zone is enabled for **Cloudflare Email Sending**, with these DNS records in place:
+
+| Record | Purpose |
+| --- | --- |
+| MX | Mail exchanger for the zone, required by Email Sending |
+| SPF (TXT) | Authorises Cloudflare to send for `lareonsense.com` |
+| DKIM (TXT on `cf-bounce`) | Signs outgoing mail |
+| DMARC (TXT), `p=reject` | Tells receiving mail servers to refuse unsigned mail |
+
+Do not change these records without also reviewing the sending setup.
 
 ### Email Routing
 

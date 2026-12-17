@@ -420,12 +420,6 @@ export const en: Dictionary = {
 		contactTitle: 'Talk directly with us',
 		contactIntro:
 			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us, with no call centre and no obligation.',
-		draftNote: 'DRAFT SITE: THIS FORM DOES NOT SEND YET.',
-		phoneLabel: 'Phone',
-		phoneValue: '+40 771 405 377',
-		whatsappLabel: 'WhatsApp',
-		whatsappHref: 'https://wa.me/40771405377',
-		whatsappAction: 'Message us on WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		form: {
@@ -440,9 +434,11 @@ export const en: Dictionary = {
 				'For a senior care home (pilot program)',
 				'Another question'
 			],
+			websiteLabel: 'Website',
 			message: 'Your message',
 			messagePlaceholder: 'Tell us briefly about your situation or number of rooms',
 			submit: 'Send message',
+			sending: 'Sending…',
 			privacyNoticeLead: 'By submitting this form, you confirm you have read our ',
 			privacyLinkLabel: 'Privacy Policy',
 			errorSummary: 'The message was not sent. Check the marked fields.',
@@ -451,9 +447,12 @@ export const en: Dictionary = {
 				contact: 'Enter an email address or a phone number.',
 				audience: 'Choose an option.'
 			},
-			confirmationTitle: 'Thank you. Your message is noted.',
-			confirmationText:
-				'This form does not send anything yet: this is a first version of the site. Write to us directly at contact@lareonsense.com.',
+			confirmationTitle: 'Thank you. Your message has been received.',
+			confirmationText: 'We have received your message and will read it.',
+			failedTitle: 'Your message was not sent',
+			failedText:
+				'Something went wrong and your message may not have reached us. Please try again, or write to us directly at contact@lareonsense.com.',
+			retry: 'Try again',
 			again: 'Write another message'
 		}
 	},

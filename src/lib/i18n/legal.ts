@@ -266,6 +266,10 @@ export const legalCopy: Record<Language, LegalCopy> = {
 							{
 								kind: 'paragraph',
 								text: 'Datele sunt stocate cu prioritate în Spațiul Economic European (SEE). Dacă un furnizor tehnic sau de comunicații implică un transfer în afara SEE, acesta se realizează exclusiv în baza garanțiilor prevăzute de GDPR (de exemplu, Cadrul UE-SUA privind confidențialitatea datelor sau Clauze Contractuale Standard).'
+							},
+							{
+								kind: 'paragraph',
+								text: 'Formularul de contact: mesajele trimise prin formularul de contact sunt preluate de Cloudflare (care găzduiește și site-ul) și transmise prin email către cutiile poștale personale ale fondatorilor BLZ LABS. Ele nu sunt stocate pe site; mesajul rămâne doar în acele cutii poștale, pentru a putea răspunde solicitării tale.'
 							}
 						]
 					},
@@ -793,6 +797,10 @@ export const legalCopy: Record<Language, LegalCopy> = {
 							{
 								kind: 'paragraph',
 								text: 'Data is stored primarily within the European Economic Area (EEA). If a technical or communication provider involves a transfer outside the EEA, it takes place strictly under GDPR safeguards (such as the EU–US Data Privacy Framework or Standard Contractual Clauses).'
+							},
+							{
+								kind: 'paragraph',
+								text: 'Contact form: messages submitted through the contact form are relayed by Cloudflare (which also hosts the website) by email to the co-founders’ personal mailboxes. They are not stored on the website; the message stays only in those mailboxes, so that we can answer your request.'
 							}
 						]
 					},
