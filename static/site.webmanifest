@@ -1,0 +1,26 @@
+{
+	"name": "Lareon Sense",
+	"short_name": "Lareon Sense",
+	"start_url": "/",
+	"display": "browser",
+	"theme_color": "#F6F1E7",
+	"background_color": "#F6F1E7",
+	"icons": [
+		{
+			"src": "/icons/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/icons/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "/icons/icon-512-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
