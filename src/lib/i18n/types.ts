@@ -73,6 +73,7 @@ export interface Dictionary {
 	meta: {
 		title: string;
 		description: string;
+		ogImageAlt: string;
 		langSwitchLabel: string;
 	};
 	skipLink: string;
