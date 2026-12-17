@@ -243,6 +243,27 @@
 				<p class="contact__intro">{t.who.contactIntro}</p>
 				<dl class="contact__details">
 					<div class="contact__item">
+						<dt>{t.who.phoneLabel}</dt>
+						<dd>
+							<a class="contact__value" href="tel:{t.who.phoneValue.replace(/\s+/g, '')}">
+								{t.who.phoneValue}
+							</a>
+						</dd>
+					</div>
+					<div class="contact__item">
+						<dt>{t.who.whatsappLabel}</dt>
+						<dd>
+							<a
+								class="contact__value"
+								href={t.who.whatsappHref}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t.who.whatsappAction}
+							</a>
+						</dd>
+					</div>
+					<div class="contact__item">
 						<dt>{t.who.emailLabel}</dt>
 						<dd>
 							<a class="contact__value" href="mailto:{t.who.emailValue}">{t.who.emailValue}</a>

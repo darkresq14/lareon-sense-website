@@ -207,6 +207,11 @@ export interface Dictionary {
 		madeIn: string;
 		contactTitle: string;
 		contactIntro: string;
+		phoneLabel: string;
+		phoneValue: string;
+		whatsappLabel: string;
+		whatsappHref: string;
+		whatsappAction: string;
 		emailLabel: string;
 		emailValue: string;
 		form: {

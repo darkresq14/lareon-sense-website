@@ -425,6 +425,11 @@ export const ro: Dictionary = {
 		contactTitle: 'Vorbește direct cu noi',
 		contactIntro:
 			'Ai întrebări despre cum ar funcționa Lareon Sense acasă la părinții tăi sau în căminul pe care îl administrezi? Când ne scrii, vorbești direct cu unul dintre noi, fără call center și fără obligații.',
+		phoneLabel: 'Telefon',
+		phoneValue: '+40 771 405 377',
+		whatsappLabel: 'WhatsApp',
+		whatsappHref: 'https://wa.me/40771405377',
+		whatsappAction: 'Scrie-ne pe WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		form: {

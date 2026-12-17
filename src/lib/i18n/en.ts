@@ -420,6 +420,11 @@ export const en: Dictionary = {
 		contactTitle: 'Talk directly with us',
 		contactIntro:
 			'Have questions about how Lareon Sense would work at your parents’ home or in the care home you run? When you write to us, you speak directly with one of us, with no call centre and no obligation.',
+		phoneLabel: 'Phone',
+		phoneValue: '+40 771 405 377',
+		whatsappLabel: 'WhatsApp',
+		whatsappHref: 'https://wa.me/40771405377',
+		whatsappAction: 'Message us on WhatsApp',
 		emailLabel: 'Email',
 		emailValue: 'contact@lareonsense.com',
 		form: {
