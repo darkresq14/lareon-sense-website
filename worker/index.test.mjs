@@ -279,6 +279,24 @@ describe('POST /api/inquiry validation', () => {
 		}
 	});
 
+	it('accepts an apostrophe in the local part and uses the address for Reply-To', async () => {
+		for (const contact of ["o'brien@example.com", "d'angelo.smith@example.ro"]) {
+			const { res, sent } = await postInquiry(validPayload({ contact }));
+			assert.equal(res.status, 200, contact);
+			assert.equal(sent[0].replyTo, contact);
+			assert.equal(sent[1].replyTo, contact);
+		}
+	});
+
+	it('still rejects a double quote in either part of the address', async () => {
+		for (const contact of ['"john"@example.com', 'jo"hn@example.com', 'o\'brien@exa"mple.com']) {
+			const { res, body, sent } = await postInquiry(validPayload({ contact }));
+			assert.equal(res.status, 400, contact);
+			assert.equal(body.error, 'invalid-inquiry', contact);
+			assert.equal(sent.length, 0, contact);
+		}
+	});
+
 	it('accepts a phone number as contact and an empty message', async () => {
 		const { res, sent } = await postInquiry(
 			validPayload({ contact: '+40 740 123 456', message: '' })

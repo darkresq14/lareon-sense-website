@@ -74,14 +74,15 @@ export const INQUIRY_LIMITS = {
 } as const;
 
 /**
- * Local part: runs of letters and digits joined by single separators, none at an edge.
+ * Local part: runs of letters, digits and apostrophes joined by single separators, none at an edge.
  * Domain: labels that neither start nor end with a dot or a hyphen, and a letter-only TLD.
  * The address goes into the Reply-To header, and a value that Cloudflare refuses fails the send
  * on every retry, so this is deliberately stricter than "something@something.tld": it admits no
- * leading or trailing dot, no consecutive dots, and no `<>;,"` in either part.
+ * leading or trailing dot, no consecutive dots, and no `<>;,"` in either part. The apostrophe is
+ * allowed anywhere in the local part (O'Brien), kept simple on purpose.
  */
 const EMAIL_RE =
-	/^[A-Za-z0-9]+(?:[._%+-][A-Za-z0-9]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+	/^[A-Za-z0-9']+(?:[._%+-][A-Za-z0-9']+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
 const PHONE_RE = /^\+?[\d\s().-]{6,}$/;
 const CONTROL_CHARS_RE = /[\p{Cc}\p{Cf}]/gu;
 /** Control characters other than line feed (U+000A), which the message keeps. */
