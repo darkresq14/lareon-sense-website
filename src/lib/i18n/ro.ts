@@ -501,5 +501,19 @@ export const ro: Dictionary = {
 		disclaimer:
 			'Lareon Sense nu este dispozitiv medical și nu înlocuiește serviciile de alertare medicală sau apelurile de urgență.',
 		copyright: '© 2026 BLZ LABS S.R.L. · Lareon Sense. Toate drepturile rezervate.'
+	},
+	notFound: {
+		metaTitle: 'Pagina nu a fost găsită · Lareon Sense',
+		eyebrow: '404 · Pagina nu a fost găsită',
+		title: 'Această pagină nu există aici.',
+		description:
+			'Linkul a fost poate mutat sau adresa are o greșeală de scriere. Poți reveni pe pagina principală Lareon Sense sau ne poți scrie direct.',
+		homeCta: 'Înapoi la Lareon Sense',
+		contactCta: 'Vorbește cu noi',
+		errorMetaTitle: 'A apărut o eroare · Lareon Sense',
+		errorEyebrow: 'Eroare neașteptată',
+		errorTitle: 'A apărut o eroare.',
+		errorDescription:
+			'Pagina nu a putut fi încărcată acum. Poți reveni pe pagina principală Lareon Sense sau ne poți scrie direct.'
 	}
 };
