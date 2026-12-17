@@ -25,7 +25,7 @@ export const en: Dictionary = {
 		sub: 'Lareon Sense detects falls immediately and follows daily routine and wellbeing via discreet, camera-free radar, even for two seniors sharing the same room.',
 		primary: 'For homes',
 		secondary: 'For care homes',
-		tags: ['No wearables or buttons', 'Fully private data', '2-resident separation'],
+		tags: ['No wearables or buttons', 'Private data · Local Hub', '2-resident separation'],
 		tagsLabel: 'Key Lareon Sense capabilities',
 		mediaBadge: 'No cameras · Complete privacy',
 		videoLabel:
