@@ -111,11 +111,11 @@ export const en: Dictionary = {
 		steps: [
 			{
 				title: 'Learns their natural routine (individually for each senior)',
-				text: "Over the first few weeks, the system builds each person's everyday baseline: the 4 activity states, sleep rhythm, walking speed, nighttime visits, and other deviations from routine, automatically filtering out guests, caregivers, and pets."
+				text: "Over the first few weeks, the system builds each person's everyday baseline: the activity states, sleep rhythm, walking speed, nighttime visits, and other deviations from routine, automatically filtering out guests, caregivers, and pets."
 			},
 			{
 				title: 'Spots subtle changes over time',
-				text: 'Slower steps, more time spent resting, fragmented sleep, or a gradual decline in motor indicators are easy to miss during a quick phone call or a weekend visit.'
+				text: 'Slower steps, more sedentary time, fragmented sleep, or a gradual decline in motor indicators are easy to miss during a quick phone call or a weekend visit.'
 			},
 			{
 				title: 'Calculates a non-medical frailty index',
@@ -127,35 +127,42 @@ export const en: Dictionary = {
 			}
 		],
 		mockup: {
-			eyebrow: 'A/B SEPARATION · INDIVIDUAL PROFILE',
-			residentBadge: '2 RESIDENTS IN ROOM',
-			periodBadge: 'LAST 14 DAYS',
+			eyebrow: 'A/B SEPARATION · 2 RESIDENTS · 14 DAYS',
+			tabs: {
+				overview: 'Overview',
+				signals: 'Gait & Night',
+				routine: '24h Routine'
+			},
+			openChartHint: 'Open chart →',
+			openRoutineHint: 'Open 24h →',
+			routineNote: "Average 24h split compared against the resident's usual baseline.",
 			profiles: [
 				{
 					id: 'a',
-					tabLabel: 'Resident A (Ion)',
-					title: 'Resident A (Ion) · Daily routine',
+					tabLabel: 'Resident A (Mircea)',
+					title: 'Resident A (Mircea) · Daily routine',
 					tone: 'moss',
 					score: 88,
 					scoreLabel: 'Stability',
 					statusLabel: 'Stable routine',
 					deltaLabel: '+2 pts vs. baseline',
-					summary: "Ion's daily rhythm is steady, with brisk walking and restful sleep.",
+					summary: "Mircea's daily rhythm is steady, with consistent walking and restful sleep.",
 					gait: {
 						title: 'Walking speed',
-						value: '0.94',
+						value: '0.58',
 						unit: 'm/s',
 						delta: '+2%',
 						deltaTone: 'moss',
-						baselineLabel: 'Avg 0.92',
+						baselineLabel: 'Avg 0.57',
 						caption: 'Steady steps compared with usual baseline.',
-						points: [0.91, 0.92, 0.93, 0.92, 0.94, 0.93, 0.94, 0.94],
-						baselineValue: 0.92,
+						points: [0.56, 0.57, 0.57, 0.56, 0.58, 0.57, 0.58, 0.58],
+						baselineValue: 0.57,
 						xLabels: ['D1', 'D7', 'Today']
 					},
 					night: {
 						title: 'Night visits',
-						value: '1.4 / night',
+						value: '1',
+						unit: '/ night',
 						sleepDuration: '7h 45m sleep',
 						delta: 'Normal',
 						deltaTone: 'moss',
@@ -174,10 +181,12 @@ export const en: Dictionary = {
 					},
 					activityTitle: 'Activity split (24h)',
 					activityDelta: 'On track',
+					activitySummaryLabel: 'Sedentary (24h)',
+					activitySummaryValue: '50%',
+					activitySummaryDelta: 'On track',
 					activityStates: [
 						{ label: 'Active', pct: 41, hours: '9.8h', kind: 'active' },
-						{ label: 'Resting', pct: 36, hours: '8.6h', kind: 'rest' },
-						{ label: 'Stationary', pct: 14, hours: '3.4h', kind: 'still' },
+						{ label: 'Sedentary', pct: 50, hours: '12.0h', kind: 'sedentary' },
 						{ label: 'Away', pct: 9, hours: '2.2h', kind: 'away' }
 					],
 					recommendationLabel: 'Status',
@@ -195,19 +204,20 @@ export const en: Dictionary = {
 					summary: "Elena's pace has gradually slowed over the past 10 days.",
 					gait: {
 						title: 'Walking speed',
-						value: '0.74',
+						value: '0.38',
 						unit: 'm/s',
 						delta: '-16%',
 						deltaTone: 'terracotta',
-						baselineLabel: 'Avg 0.88',
-						caption: 'Slower walking pace than 0.88 m/s baseline.',
-						points: [0.89, 0.88, 0.87, 0.84, 0.81, 0.79, 0.76, 0.74],
-						baselineValue: 0.88,
+						baselineLabel: 'Avg 0.45',
+						caption: 'Slower walking pace than 0.45 m/s baseline.',
+						points: [0.46, 0.45, 0.44, 0.43, 0.42, 0.41, 0.39, 0.38],
+						baselineValue: 0.45,
 						xLabels: ['D1', 'D7', 'Today']
 					},
 					night: {
 						title: 'Night visits',
-						value: '3.8 / night',
+						value: '4',
+						unit: '/ night',
 						sleepDuration: '6h 10m sleep',
 						delta: '+1.9 / night',
 						deltaTone: 'ochre',
@@ -225,11 +235,13 @@ export const en: Dictionary = {
 						baselineCount: 2
 					},
 					activityTitle: 'Activity split (24h)',
-					activityDelta: 'Resting +14%',
+					activityDelta: 'Sedentary +14%',
+					activitySummaryLabel: 'Sedentary (24h)',
+					activitySummaryValue: '70%',
+					activitySummaryDelta: '+14%',
 					activityStates: [
 						{ label: 'Active', pct: 24, hours: '5.8h', kind: 'active' },
-						{ label: 'Resting', pct: 52, hours: '12.5h', kind: 'rest' },
-						{ label: 'Stationary', pct: 18, hours: '4.3h', kind: 'still' },
+						{ label: 'Sedentary', pct: 70, hours: '16.8h', kind: 'sedentary' },
 						{ label: 'Away', pct: 6, hours: '1.4h', kind: 'away' }
 					],
 					recommendationLabel: 'Recommendation',
@@ -468,7 +480,7 @@ export const en: Dictionary = {
 		items: [
 			{
 				q: 'What exactly does the sensor detect?',
-				a: 'Lareon Sense uses discreet radar waves (mmWave) to detect falls and follow movement patterns: activity states (Active, Resting, Stationary, Away), sleep rhythm, walking speed, night visits, and other deviations from normal routine. It never records images or captures audio.'
+				a: 'Lareon Sense uses discreet radar waves (mmWave) to detect falls and follow movement patterns: activity states (Active, Sedentary, Away), sleep rhythm, walking speed, night visits, and other deviations from normal routine. It never records images or captures audio.'
 			},
 			{
 				q: 'Where is it mounted and how is it installed?',

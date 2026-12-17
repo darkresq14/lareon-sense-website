@@ -49,6 +49,7 @@ export interface WellnessProfile {
 	night: {
 		title: string;
 		value: string;
+		unit: string;
 		sleepDuration: string;
 		delta: string;
 		deltaTone: 'moss' | 'ochre';
@@ -59,11 +60,14 @@ export interface WellnessProfile {
 	};
 	activityTitle: string;
 	activityDelta: string;
+	activitySummaryLabel: string;
+	activitySummaryValue: string;
+	activitySummaryDelta: string;
 	activityStates: {
 		label: string;
 		pct: number;
 		hours: string;
-		kind: 'active' | 'rest' | 'still' | 'away';
+		kind: 'active' | 'sedentary' | 'away';
 	}[];
 	recommendationLabel: string;
 	recommendationText: string;
@@ -153,8 +157,14 @@ export interface Dictionary {
 		steps: { title: string; text: string }[];
 		mockup: {
 			eyebrow: string;
-			residentBadge: string;
-			periodBadge: string;
+			tabs: {
+				overview: string;
+				signals: string;
+				routine: string;
+			};
+			openChartHint: string;
+			openRoutineHint: string;
+			routineNote: string;
 			profiles: WellnessProfile[];
 			footerNote: string;
 		};

@@ -111,11 +111,11 @@ export const ro: Dictionary = {
 		steps: [
 			{
 				title: 'Învață rutina firească (separat pentru fiecare senior)',
-				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: cele 4 stări de activitate, ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină, excluzând automat musafirii, îngrijitorii sau animalele de companie.'
+				text: 'În primele săptămâni, sistemul construiește profilul obișnuit al fiecărei persoane: stările de activitate, ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutină, excluzând automat musafirii, îngrijitorii sau animalele de companie.'
 			},
 			{
 				title: 'Observă schimbările subtile în timp',
-				text: 'Pași tot mai lenți, mai mult timp petrecut în repaus, nopți fragmentate sau degradarea treptată a unor indicatori motorii sunt semnale discrete, greu de surprins la un telefon scurt sau la o vizită de weekend.'
+				text: 'Pași tot mai lenți, mai mult timp petrecut sedentar, nopți fragmentate sau degradarea treptată a unor indicatori motorii sunt semnale discrete, greu de surprins la un telefon scurt sau la o vizită de weekend.'
 			},
 			{
 				title: 'Calculează indicele de fragilitate (non-medical)',
@@ -127,35 +127,42 @@ export const ro: Dictionary = {
 			}
 		],
 		mockup: {
-			eyebrow: 'SEPARARE A/B · PROFIL INDIVIDUAL',
-			residentBadge: '2 REZIDENȚI ÎN CAMERĂ',
-			periodBadge: 'ULTIMELE 14 ZILE',
+			eyebrow: 'SEPARARE A/B · 2 REZIDENȚI · 14 ZILE',
+			tabs: {
+				overview: 'Rezumat',
+				signals: 'Mers & Noapte',
+				routine: 'Rutină 24h'
+			},
+			openChartHint: 'Vezi graficul →',
+			openRoutineHint: 'Vezi 24h →',
+			routineNote: 'Distribuție medie pe 24h față de profilul obișnuit al rezidentului.',
 			profiles: [
 				{
 					id: 'a',
-					tabLabel: 'Rezidentul A (Ion)',
-					title: 'Rezidentul A (Ion) · Rutină zilnică',
+					tabLabel: 'Rezidentul A (Mircea)',
+					title: 'Rezidentul A (Mircea) · Rutină zilnică',
 					tone: 'moss',
 					score: 88,
 					scoreLabel: 'Stabilitate',
 					statusLabel: 'Rutină stabilă',
 					deltaLabel: '+2 pct vs. medie',
-					summary: 'Ritmul lui Ion este constant, cu mers vioi și somn odihnitor.',
+					summary: 'Ritmul lui Mircea este constant, cu mers stabil și somn odihnitor.',
 					gait: {
 						title: 'Viteză de mers',
-						value: '0,94',
+						value: '0,58',
 						unit: 'm/s',
 						delta: '+2%',
 						deltaTone: 'moss',
-						baselineLabel: 'Medie 0,92',
+						baselineLabel: 'Medie 0,57',
 						caption: 'Pași constanți față de profilul obișnuit.',
-						points: [0.91, 0.92, 0.93, 0.92, 0.94, 0.93, 0.94, 0.94],
-						baselineValue: 0.92,
+						points: [0.56, 0.57, 0.57, 0.56, 0.58, 0.57, 0.58, 0.58],
+						baselineValue: 0.57,
 						xLabels: ['Z1', 'Z7', 'Azi']
 					},
 					night: {
 						title: 'Vizite nocturne',
-						value: '1,4 / noapte',
+						value: '1',
+						unit: '/ noapte',
 						sleepDuration: '7h 45m somn',
 						delta: 'Normal',
 						deltaTone: 'moss',
@@ -174,10 +181,12 @@ export const ro: Dictionary = {
 					},
 					activityTitle: 'Distribuție activitate (24h)',
 					activityDelta: 'În grafic',
+					activitySummaryLabel: 'Sedentar (24h)',
+					activitySummaryValue: '50%',
+					activitySummaryDelta: 'În grafic',
 					activityStates: [
 						{ label: 'Activ', pct: 41, hours: '9,8h', kind: 'active' },
-						{ label: 'Repaus', pct: 36, hours: '8,6h', kind: 'rest' },
-						{ label: 'Staționar', pct: 14, hours: '3,4h', kind: 'still' },
+						{ label: 'Sedentar', pct: 50, hours: '12,0h', kind: 'sedentary' },
 						{ label: 'Absent', pct: 9, hours: '2,2h', kind: 'away' }
 					],
 					recommendationLabel: 'Stare',
@@ -196,19 +205,20 @@ export const ro: Dictionary = {
 					summary: 'Ritmul Elenei a încetinit treptat în ultimele 10 zile.',
 					gait: {
 						title: 'Viteză de mers',
-						value: '0,74',
+						value: '0,38',
 						unit: 'm/s',
 						delta: '-16%',
 						deltaTone: 'terracotta',
-						baselineLabel: 'Medie 0,88',
-						caption: 'Deplasare mai lentă decât media de 0,88 m/s.',
-						points: [0.89, 0.88, 0.87, 0.84, 0.81, 0.79, 0.76, 0.74],
-						baselineValue: 0.88,
+						baselineLabel: 'Medie 0,45',
+						caption: 'Deplasare mai lentă decât media de 0,45 m/s.',
+						points: [0.46, 0.45, 0.44, 0.43, 0.42, 0.41, 0.39, 0.38],
+						baselineValue: 0.45,
 						xLabels: ['Z1', 'Z7', 'Azi']
 					},
 					night: {
 						title: 'Vizite nocturne',
-						value: '3,8 / noapte',
+						value: '4',
+						unit: '/ noapte',
 						sleepDuration: '6h 10m somn',
 						delta: '+1,9 / noapte',
 						deltaTone: 'ochre',
@@ -226,11 +236,13 @@ export const ro: Dictionary = {
 						baselineCount: 2
 					},
 					activityTitle: 'Distribuție activitate (24h)',
-					activityDelta: 'Repaus +14%',
+					activityDelta: 'Sedentar +14%',
+					activitySummaryLabel: 'Sedentar (24h)',
+					activitySummaryValue: '70%',
+					activitySummaryDelta: '+14%',
 					activityStates: [
 						{ label: 'Activ', pct: 24, hours: '5,8h', kind: 'active' },
-						{ label: 'Repaus', pct: 52, hours: '12,5h', kind: 'rest' },
-						{ label: 'Staționar', pct: 18, hours: '4,3h', kind: 'still' },
+						{ label: 'Sedentar', pct: 70, hours: '16,8h', kind: 'sedentary' },
 						{ label: 'Absent', pct: 6, hours: '1,4h', kind: 'away' }
 					],
 					recommendationLabel: 'Recomandare',
@@ -473,7 +485,7 @@ export const ro: Dictionary = {
 		items: [
 			{
 				q: 'Ce detectează senzorul exact?',
-				a: 'Lareon Sense folosește unde radar discrete (mmWave) pentru a detecta căderile și pentru a observa tiparele de mișcare: stările de activitate (Activ, Repaus, Staționar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutina obișnuită. Nu înregistrează imagini și nu captează sunet.'
+				a: 'Lareon Sense folosește unde radar discrete (mmWave) pentru a detecta căderile și pentru a observa tiparele de mișcare: stările de activitate (Activ, Sedentar, Absent), ritmul somnului, viteza de mers, vizitele nocturne și alte deviații de la rutina obișnuită. Nu înregistrează imagini și nu captează sunet.'
 			},
 			{
 				q: 'Unde se montează și cum se instalează?',
