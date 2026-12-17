@@ -5,6 +5,8 @@ export const ro: Dictionary = {
 		title: 'Lareon Sense · Îngrijire ambientală inteligentă pentru seniori',
 		description:
 			'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește doi seniori în aceeași încăpere, fără camere video și cu procesare locală.',
+		ogImageAlt:
+			'Lareon Sense: Îngrijire ambientală inteligentă pentru seniori. Detecție radar discretă, fără camere video, fără brățări și cu procesare locală pe Hub, ilustrată cu doi părinți acasă.',
 		langSwitchLabel: 'Schimbă limba'
 	},
 	skipLink: 'Sari la conținut',

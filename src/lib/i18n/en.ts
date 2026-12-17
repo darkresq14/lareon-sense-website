@@ -5,6 +5,8 @@ export const en: Dictionary = {
 		title: 'Lareon Sense · Intelligent ambient care for seniors',
 		description:
 			'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and tells two seniors apart in the same room, camera-free and processed locally.',
+		ogImageAlt:
+			'Lareon Sense: Intelligent ambient care for seniors. Discreet camera-free radar sensing with no wearables and local Hub processing, illustrated with two parents at home.',
 		langSwitchLabel: 'Switch language'
 	},
 	skipLink: 'Skip to content',

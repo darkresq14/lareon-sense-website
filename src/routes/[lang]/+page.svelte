@@ -20,10 +20,11 @@
 	const t = $derived(data.t);
 	const other = $derived<'ro' | 'en'>(lang === 'ro' ? 'en' : 'ro');
 	const ogLocale = $derived(lang === 'ro' ? 'ro_RO' : 'en_US');
+	const ogLocaleAlternate = $derived(other === 'ro' ? 'ro_RO' : 'en_US');
 	const canonicalUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]', { lang })}/`);
 	const otherUrl = $derived(`${SITE_ORIGIN}${resolve('/[lang]', { lang: other })}/`);
 	const defaultUrl = `${SITE_ORIGIN}${resolve('/[lang]', { lang: 'en' })}/`;
-	const ogImage = `${SITE_ORIGIN}${asset('hero/hero-room-base.webp')}`;
+	const ogImage = $derived(`${SITE_ORIGIN}${asset(`og/og-${lang}.png`)}`);
 
 	$effect(() => {
 		document.documentElement.lang = lang;
@@ -36,14 +37,20 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Lareon Sense" />
 	<meta property="og:locale" content={ogLocale} />
+	<meta property="og:locale:alternate" content={ogLocaleAlternate} />
 	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:title" content={t.meta.title} />
 	<meta property="og:description" content={t.meta.description} />
 	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={t.meta.ogImageAlt} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={t.meta.title} />
 	<meta name="twitter:description" content={t.meta.description} />
 	<meta name="twitter:image" content={ogImage} />
+	<meta name="twitter:image:alt" content={t.meta.ogImageAlt} />
 	<link rel="canonical" href={canonicalUrl} />
 	<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 	<link rel="alternate" hreflang={other} href={otherUrl} />
