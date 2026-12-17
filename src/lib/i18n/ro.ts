@@ -25,7 +25,11 @@ export const ro: Dictionary = {
 		sub: 'Lareon Sense detectează imediat căderile și urmărește rutina zilnică și starea de bine prin unde radar discrete, fără camere video, chiar și pentru doi seniori în aceeași încăpere.',
 		primary: 'Pentru acasă',
 		secondary: 'Pentru cămine',
-		tags: ['Fără brățări sau butoane', 'Date private · Hub local', 'Separare 2 rezidenți'],
+		tags: [
+			'Fără brățări sau butoane',
+			'Date private · Procesare pe Hub local',
+			'Separare 2 rezidenți'
+		],
 		tagsLabel: 'Caracteristici cheie Lareon Sense',
 		mediaBadge: 'Fără camere video · Intimitate deplină',
 		videoLabel:
