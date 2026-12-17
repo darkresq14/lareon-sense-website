@@ -217,6 +217,8 @@ export interface Dictionary {
 			audience: string;
 			audiencePlaceholder: string;
 			audienceOptions: string[];
+			/** Decoy label of the hidden honeypot field; never shown to people. */
+			websiteLabel: string;
 			message: string;
 			messagePlaceholder: string;
 			submit: string;

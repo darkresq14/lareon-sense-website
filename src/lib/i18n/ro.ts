@@ -439,6 +439,7 @@ export const ro: Dictionary = {
 				'Pentru un cămin de seniori (program pilot)',
 				'Altă întrebare'
 			],
+			websiteLabel: 'Website',
 			message: 'Mesajul tău',
 			messagePlaceholder: 'Spune-ne pe scurt despre situația ta sau numărul de camere',
 			submit: 'Trimite mesajul',

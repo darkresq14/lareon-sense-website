@@ -434,6 +434,7 @@ export const en: Dictionary = {
 				'For a senior care home (pilot program)',
 				'Another question'
 			],
+			websiteLabel: 'Website',
 			message: 'Your message',
 			messagePlaceholder: 'Tell us briefly about your situation or number of rooms',
 			submit: 'Send message',

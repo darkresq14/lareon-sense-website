@@ -30,6 +30,7 @@ export interface Inquiry {
 	contact: string;
 	/** One of INQUIRY_AUDIENCES. */
 	audience: string;
+	/** Free text. Line breaks are kept and line endings are `\n`. */
 	message: string;
 	lang: 'ro' | 'en';
 }
@@ -60,18 +61,31 @@ export const INQUIRY_LIMITS = {
 	contact: 120,
 	audience: 100,
 	message: 2000,
-	/** A form submitted faster than this was not filled in by a person. */
+	/**
+	 * The time trap is a duration, `fillMs`, measured by the client between starting the form and
+	 * submitting it. No client clock is compared with the Worker clock, so a device whose clock is
+	 * off is not refused. Faster than this was not filled in by a person. There is no maximum: a
+	 * visitor may keep the tab open for days.
+	 */
 	minFillMs: 2000,
-	/** A form started longer than this ago is stale or forged. */
-	maxFillMs: 60 * 60 * 1000,
 	/** Inquiries per IP address per window, in the binding and in the in-memory fallback alike. */
 	rateCount: 5,
 	rateWindowMs: 60 * 1000
 } as const;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/**
+ * Local part: runs of letters and digits joined by single separators, none at an edge.
+ * Domain: labels that neither start nor end with a dot or a hyphen, and a letter-only TLD.
+ * The address goes into the Reply-To header, and a value that Cloudflare refuses fails the send
+ * on every retry, so this is deliberately stricter than "something@something.tld": it admits no
+ * leading or trailing dot, no consecutive dots, and no `<>;,"` in either part.
+ */
+const EMAIL_RE =
+	/^[A-Za-z0-9]+(?:[._%+-][A-Za-z0-9]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
 const PHONE_RE = /^\+?[\d\s().-]{6,}$/;
 const CONTROL_CHARS_RE = /[\p{Cc}\p{Cf}]/gu;
+/** Control characters other than line feed (U+000A), which the message keeps. */
+const MESSAGE_CONTROL_CHARS_RE = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\p{Cf}]/gu;
 
 export type InquiryRejection =
 	| 'method-not-allowed'
@@ -127,10 +141,7 @@ export function acceptedResponse(): Response {
  * Parse and validate the JSON body of an inquiry. Throws InquiryRejected.
  * Every client rule is repeated here, because the client cannot be trusted.
  */
-export function parseInquiry(
-	raw: string,
-	now: number = Date.now()
-): { inquiry: Inquiry; replyTo: string | null } {
+export function parseInquiry(raw: string): { inquiry: Inquiry; replyTo: string | null } {
 	let data: unknown;
 	try {
 		data = JSON.parse(raw);
@@ -147,27 +158,41 @@ export function parseInquiry(
 	if (typeof honeypot === 'string' ? honeypot.trim() !== '' : honeypot !== undefined) {
 		throw new InquiryRejected('rejected-as-spam');
 	}
-	const startedAt = record.startedAt;
+	// A duration measured by the client, so a wrong device clock cannot fail an honest visitor.
+	// Only the lower bound is enforced: a form may sit open for any length of time.
+	const fillMs = record.fillMs;
 	if (
-		typeof startedAt !== 'number' ||
-		!Number.isInteger(startedAt) ||
-		now - startedAt < INQUIRY_LIMITS.minFillMs ||
-		now - startedAt > INQUIRY_LIMITS.maxFillMs
+		typeof fillMs !== 'number' ||
+		!Number.isInteger(fillMs) ||
+		fillMs < INQUIRY_LIMITS.minFillMs
 	) {
 		throw new InquiryRejected('rejected-as-spam');
 	}
 
-	// Drop control characters (a line break would alter the email layout), collapse whitespace, cap length.
-	const field = (key: string, max: number): string => {
+	const singleLine = (key: string, max: number): string => {
 		const value = record[key];
 		if (typeof value !== 'string') return '';
+		// Drop control characters (a line break would alter the email layout), collapse whitespace, cap length.
 		return value.replace(CONTROL_CHARS_RE, '').replace(/\s+/g, ' ').trim().slice(0, max);
 	};
+	const multiLine = (key: string, max: number): string => {
+		const value = record[key];
+		if (typeof value !== 'string') return '';
+		return value
+			.replace(/\r\n?/g, '\n')
+			.replace(MESSAGE_CONTROL_CHARS_RE, '')
+			.split('\n')
+			.map((line) => line.replace(/\s+/g, ' ').trim())
+			.join('\n')
+			.replace(/\n{3,}/g, '\n\n')
+			.trim()
+			.slice(0, max);
+	};
 
-	const name = field('name', INQUIRY_LIMITS.name);
-	const contact = field('contact', INQUIRY_LIMITS.contact);
-	const audience = field('audience', INQUIRY_LIMITS.audience);
-	const message = field('message', INQUIRY_LIMITS.message);
+	const name = singleLine('name', INQUIRY_LIMITS.name);
+	const contact = singleLine('contact', INQUIRY_LIMITS.contact);
+	const audience = singleLine('audience', INQUIRY_LIMITS.audience);
+	const message = multiLine('message', INQUIRY_LIMITS.message);
 	const lang = record.lang === 'ro' || record.lang === 'en' ? record.lang : 'en';
 
 	const isEmail = EMAIL_RE.test(contact);
@@ -191,6 +216,8 @@ export function inquirySubject(inquiry: Inquiry): string {
 }
 
 export function inquiryText(inquiry: Inquiry): string {
+	// The message keeps its line breaks; the plain-text part uses CRLF throughout.
+	const message = inquiry.message.replaceAll('\n', '\r\n');
 	return [
 		`Sender: ${inquiry.name}`,
 		`Contact: ${inquiry.contact}`,
@@ -198,7 +225,7 @@ export function inquiryText(inquiry: Inquiry): string {
 		`Page language: ${inquiry.lang}`,
 		'',
 		'Message:',
-		inquiry.message === '' ? '(empty)' : inquiry.message,
+		message === '' ? '(empty)' : message,
 		'',
 		'--',
 		'Sent by the contact form on lareonsense.com. Reply to the Sender using the contact value above.'
@@ -235,38 +262,64 @@ export async function relayInquiry(
 	inquiry: Inquiry,
 	replyTo: string | null
 ): Promise<void> {
+	const message = {
+		from: INQUIRY_SENDER,
+		subject: inquirySubject(inquiry),
+		text: inquiryText(inquiry),
+		html: inquiryHtml(inquiry)
+	};
+	const send = (to: string, withReplyTo: boolean) =>
+		email.send({ to, ...message, ...(withReplyTo && replyTo !== null ? { replyTo } : {}) });
+
 	// Both emails are attempted, so one failing destination never hides the Inquiry from the other co-founder.
-	const results = await Promise.allSettled(
-		INQUIRY_DESTINATIONS.map((to) =>
-			email.send({
-				to,
-				from: INQUIRY_SENDER,
-				subject: inquirySubject(inquiry),
-				text: inquiryText(inquiry),
-				html: inquiryHtml(inquiry),
-				...(replyTo === null ? {} : { replyTo })
-			})
-		)
+	const results = await Promise.allSettled(INQUIRY_DESTINATIONS.map((to) => send(to, true)));
+
+	// Second layer behind the address validation: if a send with a Reply-To is refused, the Inquiry
+	// is still delivered once without it, rather than failing on every retry. The address stays in the body.
+	const failed = results.flatMap((result, index) =>
+		result.status === 'rejected' ? [{ to: INQUIRY_DESTINATIONS[index], reason: result.reason }] : []
 	);
-	const failed = results.filter((result) => result.status === 'rejected');
-	if (failed.length > 0) {
-		throw new Error(`${failed.length} of ${INQUIRY_DESTINATIONS.length} relay emails failed`, {
-			cause: failed[0]?.reason
+	if (failed.length === 0) return;
+	const retried = await Promise.all(
+		failed.map(async ({ to, reason }) => {
+			// The address itself is not logged.
+			console.error('Inquiry relay with Reply-To failed, retrying without it', to, reason);
+			try {
+				await send(to, false);
+				return { to, error: null };
+			} catch (error) {
+				return { to, error };
+			}
+		})
+	);
+	const stillFailed = retried.filter(({ error }) => error !== null);
+	if (stillFailed.length > 0) {
+		throw new Error(`${stillFailed.length} of ${INQUIRY_DESTINATIONS.length} relay emails failed`, {
+			cause: stillFailed[0]?.error
 		});
 	}
 }
 
-/* In-memory rate limit. Per isolate, so best effort; used only when the binding is not attached. */
+/* In-memory rate limit. Per isolate, so best effort; used when the binding is not attached or fails. */
 const memoryHits = new Map<string, number[]>();
 
+/**
+ * True when the IP has spent its allowance. The binding is used when it is attached and answers;
+ * when it is missing or its call rejects (plan not entitled, service error), the in-memory counter
+ * takes over, so a broken binding never costs an Inquiry.
+ */
 export async function isInquiryRateLimited(
 	rateLimit: RateLimitBinding | undefined,
 	ip: string,
 	now: number = Date.now()
 ): Promise<boolean> {
 	if (rateLimit) {
-		const { success } = await rateLimit.limit({ key: ip });
-		return !success;
+		try {
+			const { success } = await rateLimit.limit({ key: ip });
+			return !success;
+		} catch (error) {
+			console.error('Rate limit binding failed, falling back to the in-memory counter', error);
+		}
 	}
 	const { rateWindowMs, rateCount } = INQUIRY_LIMITS;
 	const hits = (memoryHits.get(ip) ?? []).filter((time) => now - time < rateWindowMs);
@@ -289,7 +342,7 @@ function hasSameOrigin(request: Request, url: URL): boolean {
 export interface InquiryEnv {
 	/** send_email binding, locked to INQUIRY_SENDER and INQUIRY_DESTINATIONS in wrangler.jsonc. */
 	SEND_EMAIL: SendEmailBinding;
-	/** Ratelimit binding keyed by IP address. Optional, so a missing binding falls back to the in-memory counter. */
+	/** Ratelimit binding keyed by IP address. Optional, so a missing or failing binding falls back to the in-memory counter. */
 	INQUIRY_RATE_LIMIT?: RateLimitBinding;
 }
 
@@ -305,17 +358,31 @@ export async function handleInquiry(
 	if (!contentType.toLowerCase().startsWith('application/json')) {
 		return rejectionResponse('unsupported-media-type');
 	}
-	if (Number(request.headers.get('Content-Length')) > INQUIRY_LIMITS.bodyBytes) {
+	// The declared size is checked before the body is read, so an oversized body is never buffered.
+	// A request without a usable Content-Length (absent, empty, not a plain integer) is refused with
+	// 413 for that reason. This includes `Transfer-Encoding: chunked`, whose size is unknown until
+	// it has been read. The form's own fetch sends a string body, which browsers send with
+	// Content-Length, so it is unaffected.
+	const declaredLength = request.headers.get('Content-Length');
+	if (
+		declaredLength === null ||
+		!/^\d+$/.test(declaredLength) ||
+		Number(declaredLength) > INQUIRY_LIMITS.bodyBytes
+	) {
 		return rejectionResponse('body-too-large');
 	}
 
+	// Second check on what was actually read, in bytes: the header is the client's claim, and a
+	// string's .length counts UTF-16 units, not bytes.
 	const raw = await request.text();
-	if (raw.length > INQUIRY_LIMITS.bodyBytes) return rejectionResponse('body-too-large');
+	if (new TextEncoder().encode(raw).byteLength > INQUIRY_LIMITS.bodyBytes) {
+		return rejectionResponse('body-too-large');
+	}
 
 	let inquiry: Inquiry;
 	let replyTo: string | null;
 	try {
-		({ inquiry, replyTo } = parseInquiry(raw, now));
+		({ inquiry, replyTo } = parseInquiry(raw));
 	} catch (error) {
 		if (!(error instanceof InquiryRejected)) throw error;
 		return rejectionResponse(error.reason);
@@ -353,7 +420,7 @@ export interface Env {
 	ASSETS: AssetFetcher;
 	/** send_email binding, locked to the sender and destinations declared in wrangler.jsonc. */
 	SEND_EMAIL: SendEmailBinding;
-	/** Ratelimit binding keyed by IP address. Optional, so a missing binding falls back to the in-memory counter. */
+	/** Ratelimit binding keyed by IP address. Optional, so a missing or failing binding falls back to the in-memory counter. */
 	INQUIRY_RATE_LIMIT?: RateLimitBinding;
 }
 

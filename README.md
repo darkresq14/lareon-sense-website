@@ -49,13 +49,17 @@ The site is hosted on **Cloudflare Workers Static Assets** at **https://lareonse
 
 The form in `WhoWeAre.svelte` sends the message by email. It posts JSON to `POST /api/inquiry`, a route in the Worker (`worker/index.ts`) that validates the submission, applies spam traps and a per-IP rate limit, and relays it through the Cloudflare `send_email` binding to the two co-founders' mailboxes, from `contact@lareonsense.com`. The site stays static. The endpoint and the honeypot field name are shared with the form through `src/lib/inquiry.ts`, and the tests are in `worker/index.test.mjs` (`pnpm run test`).
 
+- The time trap is a duration, not a clock reading: the form sends `fillMs`, the milliseconds between starting to fill and submitting, and the Worker refuses anything under 2 seconds (or not a non-negative integer). No client clock is compared with the Worker's, so a device with a wrong clock is never refused, and there is no maximum.
+- `Reply-To` is set only when the contact value is a strictly validated email address. If Cloudflare still refuses the send because of it, the Worker retries once without `Reply-To`; the address stays in the body.
+- The body cap of 16 KB is enforced on `Content-Length` before the body is read, and again on the bytes read. A request without a valid `Content-Length` (for example `Transfer-Encoding: chunked`) is refused with `413`; browsers send `Content-Length` for the form's JSON.
+- Line breaks in the message are kept, in the plain-text and the HTML part alike. The other fields are single-line.
 - `pnpm run preview` serves only the static build, so the form answers a failed send there. To test it with the Worker, run `pnpm run build` and then `pnpm exec wrangler dev`, which serves `build/` and the Worker on `http://localhost:8787`.
 - `wrangler dev` does not send real email: it records the call in the local log instead. Only the deployed Worker delivers.
 - To test live, submit the form on https://lareonsense.com and check that both mailboxes receive one email each, with `Reply-To` set when the contact value is an email address.
 
 ## Before launch (Remaining Checklist)
 
-- **Contact form**: done. Verify after the first deploy that the `ratelimit` binding is accepted on the Workers Free plan; if it is not, the Worker falls back to its in-memory limit and the binding can be removed from `wrangler.jsonc`.
+- **Contact form**: done. Verify after the first deploy that the `ratelimit` binding is accepted on the Workers Free plan. If it is not, the Worker logs the failed binding call on every inquiry and falls back to its in-memory limit, which is per isolate and best effort; remove the binding from `wrangler.jsonc` in that case.
 - **Analytics & cookies**: The site is currently cookie-free. Before enabling cookie-based analytics (e.g. GA4), add an opt-in cookie consent banner and update the table in `src/lib/i18n/legal.ts` (RO & EN Cookie Policy).
 - **Newsletter (optional)**: Privacy §4–§5 already cover newsletter/launch-update opt-ins; if adding a newsletter later, add an unchecked consent checkbox on the form.
 - **Build checks**: Every build must pass `pnpm run check`, `pnpm run test`, `pnpm run format:check`, and `pnpm run build`. CI runs these on every pull request.

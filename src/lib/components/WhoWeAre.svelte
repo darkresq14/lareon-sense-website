@@ -17,12 +17,31 @@
 	let status = $state<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 	let form: HTMLFormElement | undefined = $state();
 	let panel: HTMLDivElement | undefined = $state();
+	let submitButton: HTMLButtonElement | undefined = $state();
 
-	/** Set whenever the form is shown empty; the Worker rejects a submission that arrives too fast or too late. */
-	let startedAt = Date.now();
+	/**
+	 * When the visitor first touched the form, as a plain variable on purpose: nothing on the page
+	 * depends on it, so it does not need to be reactive. Null until that first interaction. The
+	 * Worker rejects `fillMs` below a minimum, so it is measured from this moment and not from page
+	 * load, which would lock out anyone who keeps the tab open for a while before writing.
+	 */
+	let startedAt: number | null = null;
 
 	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 	const phonePattern = /^\+?[\d\s().-]{6,}$/;
+
+	// The option labels are the submitted values and each language has its own, so a choice made in
+	// one language is not a valid value in the other. Same for the error texts. The component instance
+	// survives a language switch (same route, new data), so clear both whenever `lang` changes.
+	$effect(() => {
+		lang;
+		audience = '';
+		errors = {};
+	});
+
+	function markStarted() {
+		if (startedAt === null) startedAt = Date.now();
+	}
 
 	function validate() {
 		const next: typeof errors = {};
@@ -31,7 +50,7 @@
 		if (!value || (!emailPattern.test(value) && !phonePattern.test(value))) {
 			next.contact = t.who.form.errors.contact;
 		}
-		if (!audience) next.audience = t.who.form.errors.audience;
+		if (!t.who.form.audienceOptions.includes(audience)) next.audience = t.who.form.errors.audience;
 		return next;
 	}
 
@@ -46,6 +65,7 @@
 			return;
 		}
 
+		const fillMs = startedAt === null ? 0 : Math.max(0, Math.round(Date.now() - startedAt));
 		status = 'sending';
 		try {
 			const response = await fetch(INQUIRY_PATH, {
@@ -57,7 +77,7 @@
 					audience,
 					message,
 					lang,
-					startedAt,
+					fillMs,
 					[INQUIRY_HONEYPOT_FIELD]: honeypot
 				}),
 				credentials: 'same-origin'
@@ -73,6 +93,10 @@
 	function retry() {
 		status = 'idle';
 		errors = {};
+		// The Worker requires a minimum fill time; backdate the start so an immediate retry is accepted.
+		startedAt = Date.now() - 2000;
+		// The button that had focus is unmounted with the failure panel, so move focus into the form.
+		void tick().then(() => submitButton?.focus());
 	}
 
 	function reset() {
@@ -83,7 +107,7 @@
 		honeypot = '';
 		errors = {};
 		status = 'idle';
-		startedAt = Date.now();
+		startedAt = null;
 	}
 
 	function clearError(field: 'name' | 'contact' | 'audience') {
@@ -245,14 +269,20 @@
 						</button>
 					</div>
 				{:else}
-					<form bind:this={form} novalidate onsubmit={submit}>
+					<form
+						bind:this={form}
+						novalidate
+						onsubmit={submit}
+						onfocusin={markStarted}
+						oninput={markStarted}
+					>
 						{#if Object.keys(errors).length > 0}
 							<p class="error-summary" role="alert">{t.who.form.errorSummary}</p>
 						{/if}
 
 						<!-- Honeypot: hidden from people, tab order and screen readers. A bot that fills it is rejected. -->
 						<div class="hp-field" aria-hidden="true">
-							<label for="f-website">Website</label>
+							<label for="f-website">{t.who.form.websiteLabel}</label>
 							<input
 								id="f-website"
 								name={INQUIRY_HONEYPOT_FIELD}
@@ -325,7 +355,12 @@
 								bind:value={message}></textarea>
 						</div>
 
-						<button type="submit" class="button button--primary" disabled={status === 'sending'}>
+						<button
+							type="submit"
+							class="button button--primary"
+							disabled={status === 'sending'}
+							bind:this={submitButton}
+						>
 							{status === 'sending' ? t.who.form.sending : t.who.form.submit}
 						</button>
 						<p class="form-privacy">
