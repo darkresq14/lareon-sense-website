@@ -43,6 +43,16 @@ The Worker script [`worker/index.ts`](../worker/index.ts) runs ahead of static a
 - **Response headers**: Returns `302 Found` with `Location` (`/ro/` or `/en/`, preserving any query string such as UTM parameters), `Vary: Accept-Language`, and `Cache-Control: private, no-store`.
 - **Privacy**: Zero cookies are read or set, and no GeoIP lookup (`cf.country`) is performed.
 
+### Custom 404 Pages (`not_found_handling: "404-page"`)
+
+[`wrangler.jsonc`](../wrangler.jsonc) sets `assets.not_found_handling` to `"404-page"`, so Cloudflare Workers Static Assets responds with HTTP `404` and serves the nearest prerendered `404.html` for unknown paths:
+
+- `build/ro/404.html` for unknown paths under `/ro/` (Romanian copy, header, and footer).
+- `build/en/404.html` for unknown paths under `/en/` (English copy, header, and footer).
+- `build/404.html` for unknown root-level paths (bilingual fallback linking to `/ro/` and `/en/`).
+
+All three routes mark `<meta name="robots" content="noindex" />` and are omitted from `static/sitemap.xml`.
+
 ### Contact form: `POST /api/inquiry`
 
 The contact form (`src/lib/components/WhoWeAre.svelte`) posts JSON to the Worker, which relays it by email. The site itself stays static (see [`docs/adr/`](adr/)).

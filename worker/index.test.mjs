@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import worker from './index.ts';
 import {
@@ -881,5 +882,36 @@ describe('worker fetch handler', () => {
 		assert.equal(res.status, 200);
 		assert.equal(calls.length, 1);
 		assert.equal(calls[0], req);
+	});
+
+	it('lets unknown paths fall through to ASSETS.fetch for static 404 handling', async () => {
+		for (const path of ['/missing-page', '/ro/missing-page', '/en/missing-page']) {
+			const { env, calls, sent } = createMockEnv();
+			env.ASSETS = {
+				async fetch(input) {
+					calls.push(input);
+					return new Response('not-found-html', { status: 404 });
+				}
+			};
+			const req = new Request(`${ORIGIN}${path}`);
+			const res = await worker.fetch(req, env);
+
+			assert.equal(res.status, 404, path);
+			assert.equal(await res.text(), 'not-found-html', path);
+			assert.equal(calls.length, 1, path);
+			assert.equal(calls[0], req, path);
+			assert.equal(sent.length, 0, path);
+		}
+	});
+});
+
+describe('wrangler.jsonc assets configuration', () => {
+	it('configures 404-page not_found_handling for static assets', () => {
+		const raw = readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+		const stripped = raw.replace(/^\s*\/\/.*$/gm, '');
+		const config = JSON.parse(stripped);
+
+		assert.equal(config.assets?.not_found_handling, '404-page');
+		assert.deepEqual(config.assets?.run_worker_first, ['/', '/api/inquiry']);
 	});
 });

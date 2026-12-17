@@ -501,5 +501,19 @@ export const en: Dictionary = {
 		disclaimer:
 			'Lareon Sense is not a medical device and does not replace medical alert services or emergency calls.',
 		copyright: '© 2026 BLZ LABS S.R.L. · Lareon Sense. All rights reserved.'
+	},
+	notFound: {
+		metaTitle: 'Page not found · Lareon Sense',
+		eyebrow: '404 · Page not found',
+		title: 'This page is not here.',
+		description:
+			'The link may have moved or the address may have a typo. You can return to the Lareon Sense home page or write to us directly.',
+		homeCta: 'Back to Lareon Sense',
+		contactCta: 'Talk to us',
+		errorMetaTitle: 'Something went wrong · Lareon Sense',
+		errorEyebrow: 'Unexpected error',
+		errorTitle: 'Something went wrong.',
+		errorDescription:
+			'This page could not be loaded right now. You can return to the Lareon Sense home page or write to us directly.'
 	}
 };

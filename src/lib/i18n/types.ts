@@ -254,4 +254,16 @@ export interface Dictionary {
 		disclaimer: string;
 		copyright: string;
 	};
+	notFound: {
+		metaTitle: string;
+		eyebrow: string;
+		title: string;
+		description: string;
+		homeCta: string;
+		contactCta: string;
+		errorMetaTitle: string;
+		errorEyebrow: string;
+		errorTitle: string;
+		errorDescription: string;
+	};
 }
