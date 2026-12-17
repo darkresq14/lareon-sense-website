@@ -21,11 +21,11 @@ export const en: Dictionary = {
 		menuClose: 'Close menu'
 	},
 	hero: {
-		title: 'Intelligent ambient care for seniors: living alone or together.',
-		sub: 'Using discreet radar waves, Lareon Sense follows daily routine and wellbeing, detects falls, and gently distinguishes two seniors in the same room.',
+		title: 'Intelligent ambient care for seniors living alone or together.',
+		sub: 'Lareon Sense detects falls immediately and follows daily routine and wellbeing via discreet, camera-free radar, even for two seniors sharing the same room.',
 		primary: 'For homes',
 		secondary: 'For care homes',
-		tags: ['No wearables or buttons', 'Local Hub processing', '2-resident separation'],
+		tags: ['No wearables or buttons', 'Fully private data', '2-resident separation'],
 		tagsLabel: 'Key Lareon Sense capabilities',
 		mediaBadge: 'No cameras · Complete privacy',
 		videoLabel:
@@ -280,8 +280,8 @@ export const en: Dictionary = {
 	},
 	abroad: {
 		title: 'Far From Home?',
-		subtitle: 'Care knows no time zones.',
-		text: 'When you live thousands of kilometers away, an unanswered phone call can derail your entire day. Lareon Sense gives you the quiet reassurance that your parents are doing well, with complete respect for their independence and privacy.',
+		subtitle: "How do you know your loved ones are okay when you can't be there?",
+		text: 'Care knows no time zones. When you live thousands of kilometers away, an unanswered phone call can derail your entire day. Lareon Sense gives you the quiet reassurance that your parents are doing well, with complete respect for their independence and privacy.',
 		cards: [
 			{
 				title: "They don't pick up when you call",

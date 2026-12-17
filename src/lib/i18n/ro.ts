@@ -21,11 +21,11 @@ export const ro: Dictionary = {
 		menuClose: 'Închide meniul'
 	},
 	hero: {
-		title: 'Îngrijire ambientală inteligentă pentru seniori: singuri sau câte doi.',
-		sub: 'Prin unde radar discrete, Lareon Sense urmărește rutina zilnică și starea de bine, detectează căderile și deosebește cu grijă doi seniori în aceeași încăpere.',
+		title: 'Îngrijire ambientală inteligentă pentru seniorii care locuiesc singuri sau împreună.',
+		sub: 'Lareon Sense detectează imediat căderile și urmărește rutina zilnică și starea de bine prin unde radar discrete, fără camere video, chiar și pentru doi seniori în aceeași încăpere.',
 		primary: 'Pentru acasă',
 		secondary: 'Pentru cămine',
-		tags: ['Fără brățări sau butoane', 'Procesare locală pe Hub', 'Separare 2 rezidenți'],
+		tags: ['Fără brățări sau butoane', 'Date complet private', 'Separare 2 rezidenți'],
 		tagsLabel: 'Caracteristici cheie Lareon Sense',
 		mediaBadge: 'Fără camere video · Intimitate deplină',
 		videoLabel:
@@ -281,8 +281,8 @@ export const ro: Dictionary = {
 	},
 	abroad: {
 		title: 'Departe de România?',
-		subtitle: 'Grija nu ține cont de fusul orar.',
-		text: 'Când ești la mii de kilometri distanță, un telefon fără răspuns poate strica o zi întreagă. Lareon Sense îți oferă liniștea de a ști că părinții tăi sunt bine, cu respect deplin pentru independența și intimitatea lor.',
+		subtitle: 'Cum știi că cei dragi sunt bine atunci când nu ești lângă ei?',
+		text: 'Grija nu ține cont de fusul orar. Când ești la mii de kilometri distanță, un telefon fără răspuns poate strica o zi întreagă. Lareon Sense îți oferă liniștea de a ști că părinții tăi sunt bine, cu respect deplin pentru independența și intimitatea lor.',
 		cards: [
 			{
 				title: 'Nu răspunde la telefon când îl suni',
