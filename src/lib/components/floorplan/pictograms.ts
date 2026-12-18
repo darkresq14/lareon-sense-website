@@ -300,7 +300,10 @@ export function createMumReadingTexture(THREE: THREE): ThreeNS.CanvasTexture {
 /**
  * Senior man standing with mug in Deep Sanctuary Teal shirt (matches Hero Dad).
  */
-export function createDadWalkingTexture(THREE: THREE): ThreeNS.CanvasTexture {
+export function createDadWalkingTexture(
+	THREE: THREE,
+	shirtPalette: { main: string; accent: string } = { main: TEAL, accent: TEAL_LIGHT }
+): ThreeNS.CanvasTexture {
 	const { canvas, ctx } = makeCanvas(512);
 
 	// Shoes
@@ -332,8 +335,8 @@ export function createDadWalkingTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	ctx.fill();
 	ctx.stroke();
 
-	// Shirt torso (Deep Sanctuary Teal)
-	ctx.fillStyle = TEAL;
+	// Shirt torso
+	ctx.fillStyle = shirtPalette.main;
 	ctx.strokeStyle = INK;
 	ctx.lineWidth = 6;
 	ctx.beginPath();
@@ -346,7 +349,7 @@ export function createDadWalkingTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	ctx.stroke();
 
 	// Shirt highlight & collar
-	ctx.fillStyle = TEAL_LIGHT;
+	ctx.fillStyle = shirtPalette.accent;
 	drawRoundedRect(ctx, 266, 206, 32, 32, 5);
 	ctx.fill();
 	ctx.strokeStyle = INK;
@@ -354,7 +357,7 @@ export function createDadWalkingTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	ctx.stroke();
 
 	// Left arm hanging calmly
-	ctx.fillStyle = TEAL;
+	ctx.fillStyle = shirtPalette.main;
 	ctx.lineWidth = 6;
 	ctx.beginPath();
 	ctx.moveTo(188, 182);
@@ -372,7 +375,7 @@ export function createDadWalkingTexture(THREE: THREE): ThreeNS.CanvasTexture {
 	ctx.stroke();
 
 	// Right arm holding warm tea mug
-	ctx.fillStyle = TEAL;
+	ctx.fillStyle = shirtPalette.main;
 	ctx.beginPath();
 	ctx.moveTo(314, 184);
 	ctx.lineTo(348, 246);
@@ -895,6 +898,9 @@ export function createPictogramStandee(
 	sprite.scale.set(width, height, 1);
 	sprite.position.y = 0.02;
 	group.add(sprite);
+
+	group.userData.sprite = sprite;
+	group.userData.shadow = shadow;
 
 	return group;
 }

@@ -61,7 +61,7 @@ export const en: Dictionary = {
 		carePhoto: 'PHOTO · CARE HOME DOUBLE ROOM, TWO RESIDENTS, SENSOR ON WALL',
 		scene3d: {
 			homeAria:
-				'Animated 3D cutaway: home floorplan with radar sensors in bathroom, bedroom, and living room, two seniors, and a local Lareon Hub keeping all data private inside the home',
+				'Animated 3D cutaway: home floorplan with one senior who falls in the living room, radar sensor detecting the fall, local Lareon Hub verifying it privately, and an instant alert sent to your phone',
 			careAria:
 				'Animated 3D cutaway: senior care wing with single and double rooms, camera-free radar sensors, and an on-site Local Hub at the care station',
 			badgeLocal: 'LOCAL HUB PROCESSING',
@@ -72,6 +72,13 @@ export const en: Dictionary = {
 			homeBath: 'BATH · 0 CAMERAS',
 			homeDad: 'DAD · ACTIVE',
 			homeMum: 'MUM · RESTING',
+			homeAlert: 'FALL ALERT',
+			homePhoneLabel: 'YOUR PHONE',
+			homePhoneCalmTitle: 'All quiet · Living room',
+			homePhoneCalmSub: 'Processed on Home Hub',
+			homePhoneAlertTitle: 'Fall detected · Living room',
+			homePhoneAlertSub: 'Alert sent from Home Hub',
+			homePhoneTime: 'now',
 			careHub: 'LOCAL HUB · ON-SITE',
 			careHubSub: 'Processed locally',
 			careDouble: 'DOUBLE ROOM · A / B',

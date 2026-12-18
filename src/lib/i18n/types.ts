@@ -134,6 +134,13 @@ export interface Dictionary {
 			homeBath: string;
 			homeDad: string;
 			homeMum: string;
+			homeAlert: string;
+			homePhoneLabel: string;
+			homePhoneCalmTitle: string;
+			homePhoneCalmSub: string;
+			homePhoneAlertTitle: string;
+			homePhoneAlertSub: string;
+			homePhoneTime: string;
 			careHub: string;
 			careHubSub: string;
 			careDouble: string;

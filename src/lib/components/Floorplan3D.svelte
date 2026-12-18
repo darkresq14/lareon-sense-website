@@ -3,7 +3,7 @@
 	import type * as ThreeNS from 'three';
 	import type { Dictionary } from '#lib/i18n';
 	import { buildCareScene } from './floorplan/buildCareScene';
-	import { buildHomeScene } from './floorplan/buildHomeScene';
+	import { buildHomeScene, type HomeStoryPhase } from './floorplan/buildHomeScene';
 
 	let { variant, t }: { variant: 'home' | 'care'; t: Dictionary } = $props();
 
@@ -12,6 +12,7 @@
 	let playing = $state(true);
 	let webglError = $state(false);
 	let isVisible = $state(false);
+	let homePhase = $state<HomeStoryPhase>('phone');
 
 	interface SceneController {
 		startLoop: () => void;
@@ -44,6 +45,8 @@
 				return { title: s.homeHub, tone: 'hub' };
 			case 'bath':
 				return { title: s.homeBath, tone: 'teal' };
+			case 'homeAlert':
+				return { title: s.homeAlert, tone: 'alert' };
 			case 'doubleRoom':
 				return { title: s.careDouble, tone: 'teal' };
 			case 'alert':
@@ -144,6 +147,9 @@
 
 				const built = variant === 'home' ? buildHomeScene(THREE) : buildCareScene(THREE);
 				scene.add(built.root);
+				if (built.initialElapsed !== undefined) {
+					elapsed = built.initialElapsed;
+				}
 
 				const { target, distance, baseAzimuth, baseElevation } = built.cameraConfig;
 				const camera = new THREE.PerspectiveCamera(27, 16 / 11, 0.5, 80);
@@ -180,7 +186,10 @@
 
 				const renderFrame = (timeSec: number) => {
 					if (!renderer || !scene) return;
-					built.update(timeSec);
+					const nextState = built.update(timeSec);
+					if (nextState && nextState.phase !== homePhase) {
+						homePhase = nextState.phase;
+					}
 					renderer.render(scene, camera);
 				};
 
@@ -287,7 +296,12 @@
 				<div
 					class="fp3d__pill"
 					class:fp3d__pill--hub={info.tone === 'hub'}
+					class:fp3d__pill--hub-active={lbl.key === 'hub' &&
+						variant === 'home' &&
+						(homePhase === 'hub' || homePhase === 'phone')}
 					class:fp3d__pill--alert={info.tone === 'alert'}
+					class:fp3d__pill--hidden={lbl.key === 'homeAlert' &&
+						(homePhase === 'calm' || homePhase === 'falling')}
 					style="left: {lbl.x.toFixed(2)}%; top: {lbl.y.toFixed(2)}%;"
 					aria-hidden="true"
 				>
@@ -312,6 +326,67 @@
 				</div>
 			{/if}
 		{/each}
+
+		{#if variant === 'home'}
+			{@const isPhoneAlert = homePhase === 'phone'}
+			<div class="fp3d__phone" class:fp3d__phone--alert={isPhoneAlert} aria-hidden="true">
+				<div class="fp3d__phone-head">
+					<svg class="fp3d__phone-icon" width="12" height="12" viewBox="0 0 16 16" fill="none">
+						<rect
+							x="4.25"
+							y="1.5"
+							width="7.5"
+							height="13"
+							rx="1.6"
+							stroke="currentColor"
+							stroke-width="1.4"
+						/>
+						<path
+							d="M6.8 12.2h2.4"
+							stroke="currentColor"
+							stroke-width="1.4"
+							stroke-linecap="round"
+						/>
+					</svg>
+					<span class="fp3d__phone-label">{t.tiles.scene3d.homePhoneLabel}</span>
+					<span class="fp3d__phone-time">{t.tiles.scene3d.homePhoneTime}</span>
+				</div>
+				<div class="fp3d__phone-title">
+					<span
+						class="fp3d__dot"
+						class:fp3d__dot--alert={isPhoneAlert}
+						class:fp3d__dot--alert-pulse={isPhoneAlert}
+						class:fp3d__dot--moss={!isPhoneAlert}
+					></span>
+					<span>
+						{isPhoneAlert
+							? t.tiles.scene3d.homePhoneAlertTitle
+							: t.tiles.scene3d.homePhoneCalmTitle}
+					</span>
+				</div>
+				<div class="fp3d__phone-sub">
+					<svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+						<path
+							d="M8 1.6 13 3.5v4c0 3.1-2.1 5.7-5 6.8-2.9-1.1-5-3.7-5-6.8v-4L8 1.6Z"
+							fill="currentColor"
+							fill-opacity="0.16"
+							stroke="currentColor"
+							stroke-width="1.3"
+						/>
+						<path
+							d="M6.1 8.1 7.4 9.4 10.1 6.7"
+							stroke="currentColor"
+							stroke-width="1.4"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
+					<span>
+						{isPhoneAlert ? t.tiles.scene3d.homePhoneAlertSub : t.tiles.scene3d.homePhoneCalmSub}
+					</span>
+				</div>
+			</div>
+		{/if}
 
 		{#if webglError}
 			<div class="fp3d__fallback">
@@ -396,11 +471,31 @@
 		border-color: var(--color-teal);
 		color: var(--color-teal);
 		z-index: 3;
+		transition:
+			border-color 220ms ease,
+			background-color 220ms ease,
+			box-shadow 220ms ease;
+	}
+
+	.fp3d__pill--hub-active {
+		border-color: var(--color-terracotta);
+		color: var(--tint-terracotta-ink);
+		background: rgba(246, 224, 220, 0.96);
+		box-shadow: 0 6px 16px rgba(184, 74, 57, 0.16);
 	}
 
 	.fp3d__pill--alert {
 		border-color: var(--color-terracotta);
-		color: var(--color-terracotta);
+		color: var(--tint-terracotta-ink);
+		background: rgba(246, 224, 220, 0.95);
+		transition:
+			opacity 240ms ease,
+			transform 240ms ease;
+	}
+
+	.fp3d__pill--hidden {
+		opacity: 0;
+		transform: translate(-50%, -85%);
 	}
 
 	.fp3d__hub-icon {
@@ -418,8 +513,95 @@
 		background: var(--color-teal);
 	}
 
+	.fp3d__dot--moss {
+		background: var(--color-moss);
+	}
+
 	.fp3d__dot--alert {
 		background: var(--color-terracotta);
+	}
+
+	.fp3d__dot--alert-pulse {
+		box-shadow: 0 0 0 3px rgba(184, 74, 57, 0.24);
+	}
+
+	.fp3d__phone {
+		position: absolute;
+		left: 2.6%;
+		bottom: 3.4%;
+		z-index: 4;
+		display: grid;
+		gap: 3px;
+		max-width: min(56%, 248px);
+		padding: 8px 11px;
+		border-radius: var(--radius-control);
+		border: 1px solid rgba(46, 111, 94, 0.28);
+		background: rgba(250, 247, 242, 0.95);
+		box-shadow: 0 8px 20px rgba(27, 36, 34, 0.1);
+		color: var(--color-charcoal);
+		pointer-events: none;
+		transition:
+			background-color 240ms ease,
+			border-color 240ms ease,
+			box-shadow 240ms ease;
+	}
+
+	.fp3d__phone--alert {
+		background: var(--tint-terracotta);
+		border-color: var(--color-terracotta);
+		box-shadow: 0 10px 24px rgba(184, 74, 57, 0.18);
+		color: var(--tint-terracotta-ink);
+	}
+
+	.fp3d__phone-head {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		font-family: var(--font-mono);
+		font-weight: 600;
+		font-size: clamp(10px, 1.8cqi, 11px);
+		letter-spacing: 0.05em;
+		line-height: 1.2;
+		color: var(--color-olive);
+	}
+
+	.fp3d__phone--alert .fp3d__phone-head {
+		color: var(--tint-terracotta-ink);
+	}
+
+	.fp3d__phone-icon {
+		flex: none;
+	}
+
+	.fp3d__phone-time {
+		margin-left: auto;
+		font-weight: 500;
+		opacity: 0.85;
+	}
+
+	.fp3d__phone-title {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(11.5px, 2.15cqi, 13px);
+		line-height: 1.25;
+	}
+
+	.fp3d__phone-sub {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		font-family: var(--font-body);
+		font-weight: 500;
+		font-size: clamp(10.5px, 1.9cqi, 12px);
+		line-height: 1.25;
+		color: var(--tint-moss-ink);
+	}
+
+	.fp3d__phone--alert .fp3d__phone-sub {
+		color: var(--tint-terracotta-ink);
 	}
 
 	.fp3d__bar {
@@ -481,9 +663,17 @@
 		color: var(--color-olive);
 	}
 
-	@container (max-width: 420px) {
+	@container (max-width: 440px) {
 		.fp3d__pill {
-			padding: 3px 7px;
+			padding: 2px 6px;
+			gap: 4px;
+			font-size: 10.5px;
+		}
+
+		.fp3d__phone {
+			max-width: 60%;
+			padding: 6px 8px;
+			gap: 2px;
 		}
 	}
 </style>

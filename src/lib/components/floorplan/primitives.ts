@@ -375,6 +375,7 @@ export function buildCareStationDesk(THREE: THREE): ThreeNS.Group {
 export interface WallSensorHandle {
 	group: ThreeNS.Group;
 	coneMaterial: ThreeNS.ShaderMaterial;
+	ledMat: ThreeNS.MeshStandardMaterial;
 	sensorWorldPos: ThreeNS.Vector3;
 	phase: number;
 }
@@ -478,6 +479,7 @@ export function buildWallSensor(
 	return {
 		group,
 		coneMaterial,
+		ledMat,
 		sensorWorldPos: position.clone(),
 		phase
 	};
@@ -486,8 +488,9 @@ export function buildWallSensor(
 export interface HubHandle {
 	group: ThreeNS.Group;
 	pulseRings: ThreeNS.Mesh[];
+	ledMat: ThreeNS.MeshStandardMaterial;
 	anchorLocalPos: ThreeNS.Vector3;
-	update: (elapsed: number) => void;
+	update: (elapsed: number, alertIntensity?: number) => void;
 }
 
 /**
@@ -549,24 +552,46 @@ export function buildHomeHub(
 	}
 
 	const anchorLocalPos = new THREE.Vector3(0, 0.055 + h + 0.04, 0);
+	const calmLedColor = new THREE.Color(PALETTE.MOSS);
+	const tealRingColor = new THREE.Color(PALETTE.TEAL);
+	const alertColor = new THREE.Color(PALETTE.TERRACOTTA);
 
-	function update(elapsed: number) {
+	function update(elapsed: number, alertIntensity = 0) {
+		const intensity = Math.max(0, Math.min(1, alertIntensity));
+		ledMat.color.copy(calmLedColor).lerp(alertColor, intensity);
+		ledMat.emissive.copy(calmLedColor).lerp(alertColor, intensity);
+		ledMat.emissiveIntensity =
+			0.72 + Math.sin(elapsed * (2.2 + intensity * 3.4)) * 0.24 + intensity * 0.42;
+
 		pulseRings.forEach((ring, idx) => {
-			const cycle = (elapsed * 0.28 + idx * 0.5) % 1;
-			const scale = 0.92 + cycle * 1.15;
+			const speed = 0.28 + intensity * 0.22;
+			const cycle = (elapsed * speed + idx * 0.5) % 1;
+			const scale = 0.92 + cycle * (1.15 + intensity * 0.35);
 			ring.scale.set(scale, 1, scale);
 			const mat = ring.material as ThreeNS.MeshBasicMaterial;
-			mat.opacity = (1 - cycle) * 0.42;
+			mat.color.copy(idx === 0 ? calmLedColor : tealRingColor).lerp(alertColor, intensity);
+			mat.opacity = (1 - cycle) * (0.42 + intensity * 0.24);
 		});
-		ledMat.emissiveIntensity = 0.72 + Math.sin(elapsed * 2.2) * 0.24;
 	}
 
-	return { group, pulseRings, anchorLocalPos, update };
+	return { group, pulseRings, ledMat, anchorLocalPos, update };
 }
 
 export interface DataArcHandle {
 	group: ThreeNS.Group;
+	tubeMat: ThreeNS.MeshBasicMaterial;
+	beadMat: ThreeNS.MeshBasicMaterial;
+	beads: ThreeNS.Mesh[];
+	curve: ThreeNS.QuadraticBezierCurve3;
 	update: (elapsed: number) => void;
+	setFlow: (opts: {
+		tubeColor?: number;
+		pulseColor?: number;
+		tubeOpacity?: number;
+		beadOpacity?: number;
+		beadScale?: number;
+		progressFn?: (idx: number) => number;
+	}) => void;
 }
 
 /**
@@ -597,7 +622,11 @@ export function buildLocalDataArc(
 
 	const beads: ThreeNS.Mesh[] = [];
 	const beadGeo = new THREE.SphereGeometry(0.068, 12, 12);
-	const beadMat = new THREE.MeshBasicMaterial({ color: pulseColor });
+	const beadMat = new THREE.MeshBasicMaterial({
+		color: pulseColor,
+		transparent: true,
+		opacity: 1
+	});
 
 	for (let i = 0; i < 2; i++) {
 		const bead = new THREE.Mesh(beadGeo, beadMat);
@@ -614,11 +643,44 @@ export function buildLocalDataArc(
 		});
 	}
 
-	return { group, update };
+	function setFlow(opts: {
+		tubeColor?: number;
+		pulseColor?: number;
+		tubeOpacity?: number;
+		beadOpacity?: number;
+		beadScale?: number;
+		progressFn?: (idx: number) => number;
+	}) {
+		if (opts.tubeColor !== undefined) tubeMat.color.setHex(opts.tubeColor);
+		if (opts.pulseColor !== undefined) beadMat.color.setHex(opts.pulseColor);
+		if (opts.tubeOpacity !== undefined) tubeMat.opacity = opts.tubeOpacity;
+		if (opts.beadOpacity !== undefined) {
+			beadMat.opacity = opts.beadOpacity;
+			beads.forEach((b) => {
+				b.visible = opts.beadOpacity! > 0.02;
+			});
+		}
+		if (opts.progressFn) {
+			const baseScale = opts.beadScale ?? 1;
+			beads.forEach((bead, idx) => {
+				const t = Math.max(0, Math.min(1, opts.progressFn!(idx)));
+				curve.getPoint(t, bead.position);
+				const s = (0.75 + Math.sin(t * Math.PI) * 0.45) * baseScale;
+				bead.scale.setScalar(s);
+			});
+		}
+	}
+
+	return { group, tubeMat, beadMat, beads, curve, update, setFlow };
 }
 
 export interface PresenceRingHandle {
 	group: ThreeNS.Group;
+	fillMat: ThreeNS.MeshBasicMaterial;
+	outerMat: ThreeNS.MeshBasicMaterial;
+	innerMat: ThreeNS.MeshBasicMaterial;
+	outer: ThreeNS.Mesh;
+	inner: ThreeNS.Mesh;
 	update: (elapsed: number) => void;
 }
 
@@ -675,5 +737,5 @@ export function buildPresenceRing(
 		outerMat.opacity = 0.52 + Math.sin(elapsed * 1.5 + phase) * 0.18;
 	}
 
-	return { group, update };
+	return { group, fillMat, outerMat, innerMat, outer, inner, update };
 }

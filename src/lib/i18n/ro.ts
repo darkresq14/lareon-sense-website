@@ -61,7 +61,7 @@ export const ro: Dictionary = {
 		carePhoto: 'FOTO · CAMERĂ DUBLĂ DE CĂMIN, DOI REZIDENȚI, SENZOR PE PERETE',
 		scene3d: {
 			homeAria:
-				'Scenă 3D animată: planul unei locuințe cu senzori radar în baie, dormitor și sufragerie, doi seniori și Lareon Hub local care păstrează datele privat în casă',
+				'Scenă 3D animată: planul unei locuințe cu un senior care cade în sufragerie, senzorul radar care detectează căderea, Lareon Hub-ul local care verifică privat și alerta trimisă instant pe telefonul tău',
 			careAria:
 				'Scenă 3D animată: planul unui cămin de seniori cu camere simple și duble, senzori radar fără camere video și Hub Local la stația de îngrijire',
 			badgeLocal: 'PROCESARE LOCALĂ PE HUB',
@@ -72,6 +72,13 @@ export const ro: Dictionary = {
 			homeBath: 'BAIE · 0 CAMERE VIDEO',
 			homeDad: 'TATA · ACTIV',
 			homeMum: 'MAMA · REPAUS',
+			homeAlert: 'ALERTĂ CĂDERE',
+			homePhoneLabel: 'TELEFONUL TĂU',
+			homePhoneCalmTitle: 'Totul liniștit · Sufragerie',
+			homePhoneCalmSub: 'Procesat pe Hub local',
+			homePhoneAlertTitle: 'Cădere detectată · Sufragerie',
+			homePhoneAlertSub: 'Alertă trimisă din Hub local',
+			homePhoneTime: 'acum',
 			careHub: 'HUB LOCAL · CĂMIN',
 			careHubSub: 'Procesare pe loc',
 			careDouble: 'CAMERĂ DUBLĂ · A / B',
